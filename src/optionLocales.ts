@@ -176,8 +176,7 @@ const translations: Partial<Record<Language, Record<string, string>>> = {
     'Dificultades de regulación del comportamiento': 'Dificultats de regulació del comportament',
     'Acta de reunión': 'Acta de reunió',
     'Revisarlo antes de usarlo en clase': 'Revisar-lo abans d’usar-lo a classe',
-    'Convertirlo en una actividad de verificación para el alumnado':
-      'Convertir-lo en una activitat de verificació per a l’alumnat',
+    'Actividad para que el alumnado detecte si es fiable': 'Activitat perquè l’alumnat detecte si és fiable',
     'Noticia o artículo': 'Notícia o article',
     'Respuesta de una IA': 'Resposta d’una IA',
     'Publicación en redes sociales': 'Publicació en xarxes socials',
@@ -364,8 +363,7 @@ const translations: Partial<Record<Language, Record<string, string>>> = {
     'Dificultades de regulación del comportamiento': 'Dificultats de regulació del comportament',
     'Acta de reunión': 'Acta de reunió',
     'Revisarlo antes de usarlo en clase': 'Revisar-lo abans de fer-lo servir a classe',
-    'Convertirlo en una actividad de verificación para el alumnado':
-      'Convertir-lo en una activitat de verificació per a l’alumnat',
+    'Actividad para que el alumnado detecte si es fiable': 'Activitat perquè l’alumnat detecti si és fiable',
     'Noticia o artículo': 'Notícia o article',
     'Respuesta de una IA': 'Resposta d’una IA',
     'Publicación en redes sociales': 'Publicació a les xarxes socials',
@@ -552,8 +550,7 @@ const translations: Partial<Record<Language, Record<string, string>>> = {
     'Dificultades de regulación del comportamiento': 'Behaviour regulation difficulties',
     'Acta de reunión': 'Meeting minutes',
     'Revisarlo antes de usarlo en clase': 'Review it before using it in class',
-    'Convertirlo en una actividad de verificación para el alumnado':
-      'Turn it into a fact-checking activity for learners',
+    'Actividad para que el alumnado detecte si es fiable': 'Activity for learners to spot whether it is reliable',
     'Noticia o artículo': 'News item or article',
     'Respuesta de una IA': 'AI answer',
     'Publicación en redes sociales': 'Social media post',

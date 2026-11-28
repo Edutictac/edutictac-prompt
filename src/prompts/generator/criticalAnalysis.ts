@@ -4,7 +4,10 @@ import type { Language } from '../../types'
 // imagen o vídeo descritos, material didáctico). Idea tomada de la estrategia
 // «revisar críticamente» del curso «Uso crítico de la IA» del INTEF (CC BY-SA);
 // los textos están redactados de nuevo.
-export const CLASSROOM_PURPOSE = 'Convertirlo en una actividad de verificación para el alumnado'
+export const CLASSROOM_PURPOSE = 'Actividad para que el alumnado detecte si es fiable'
+// Nombre de la 1.6.0, que aún puede llegar en prompts guardados o enlaces compartidos.
+const LEGACY_CLASSROOM_PURPOSE = 'Convertirlo en una actividad de verificación para el alumnado'
+export const isClassroomPurpose = (value?: string) => value === CLASSROOM_PURPOSE || value === LEGACY_CLASSROOM_PURPOSE
 
 const texts: Record<
   Language,
@@ -58,6 +61,6 @@ export function criticalAnalysisTask(
   raw: Record<string, string>,
 ): string {
   const text = texts[language]
-  const purpose = raw.analysisPurpose === CLASSROOM_PURPOSE ? text.classroom : text.review
+  const purpose = isClassroomPurpose(raw.analysisPurpose) ? text.classroom : text.review
   return `${text.intro(value('contentType'), value('topic'))} ${purpose} ${text.common}`
 }

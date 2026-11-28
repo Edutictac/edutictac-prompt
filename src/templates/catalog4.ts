@@ -198,10 +198,7 @@ export const catalog4: PromptTemplate[] = [
       {
         id: 'analysisPurpose',
         type: 'select',
-        options: [
-          'Revisarlo antes de usarlo en clase',
-          'Convertirlo en una actividad de verificación para el alumnado',
-        ],
+        options: ['Revisarlo antes de usarlo en clase', 'Actividad para que el alumnado detecte si es fiable'],
       },
       {
         id: 'contentType',

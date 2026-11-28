@@ -61,7 +61,7 @@ export const examples5: Record<string, Example> = {
   'critical-analysis': {
     options: {
       level: 'ESO',
-      analysisPurpose: 'Convertirlo en una actividad de verificación para el alumnado',
+      analysisPurpose: 'Actividad para que el alumnado detecte si es fiable',
       contentType: 'Publicación en redes sociales',
     },
     es: {

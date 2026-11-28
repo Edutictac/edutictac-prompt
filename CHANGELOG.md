@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2 — 2026-11-28
+
+- La opción «Convertirlo en una actividad de verificación para el alumnado» pasa a llamarse «Actividad para que el alumnado detecte si es fiable». Los prompts guardados con el nombre anterior siguen generando la actividad.
+
 ## 1.6.1 — 2026-11-28
 
 - «Análisis crítico de un contenido» explica bajo el campo «Para qué lo quieres» qué produce cada opción: la revisión para el docente o la actividad en la que el alumnado detecta si el contenido es fiable.

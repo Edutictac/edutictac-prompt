@@ -52,6 +52,12 @@ describe('análisis crítico de un contenido', () => {
     expect(review).toContain('TEXTO-DUDOSO')
     expect(classroom).toContain('TEXTO-DUDOSO')
     expect(review).not.toEqual(classroom)
+    const legacy = generatePrompt(
+      template,
+      { sourceText: 'TEXTO-DUDOSO', analysisPurpose: 'Convertirlo en una actividad de verificación para el alumnado' },
+      language,
+    )
+    expect(legacy).toEqual(classroom)
     expect(classroom).toMatch(
       language === 'en' ? /six to eight/ : language === 'es' ? /seis y ocho/ : /sis i (huit|vuit)/,
     )
