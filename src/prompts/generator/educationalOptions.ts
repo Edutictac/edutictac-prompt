@@ -10,6 +10,8 @@ const instructions: Record<Language, Record<string, string>> = {
       'Prepara el instrumento para la coevaluación: usa criterios y descriptores observables comprensibles para el alumnado, e incorpora pautas breves para ofrecer comentarios constructivos basados en evidencias. El profesorado conserva la decisión de evaluación.',
     guidedQuestions:
       'Antes de generar, comprueba qué información esencial falta. Si falta alguna, formula unas pocas preguntas breves, sin repetir datos ya aportados, y espera la respuesta. Si no falta ninguna, genera directamente.',
+    studentAgency:
+      'Organiza la propuesta para que el alumnado piense antes de usar la IA: 1) una fase inicial sin IA en la que cada estudiante o grupo deja por escrito sus ideas, hipótesis o primer borrador; 2) una fase con IA como tutora, no como sustituta: incluye un prompt breve para el alumnado, listo para copiar, que pida a la IA hacer preguntas, señalar errores y pedir justificaciones sin dar la solución ni redactar el producto; 3) un cierre en el que el alumnado compare su primera versión con la final y explique qué ha cambiado y por qué. Evalúa ese proceso y la justificación, no solo el producto, y ofrece una alternativa sin IA para quien no pueda usarla.',
   },
   'ca-valencia': {
     lessonOpening:
@@ -20,6 +22,8 @@ const instructions: Record<Language, Record<string, string>> = {
       'Prepara l’instrument per a la coavaluació: usa criteris i descriptors observables comprensibles per a l’alumnat i incorpora pautes breus per a oferir comentaris constructius basats en evidències. El professorat conserva la decisió d’avaluació.',
     guidedQuestions:
       'Abans de generar, comprova quina informació essencial falta. Si en falta, formula unes poques preguntes breus, sense repetir dades ja aportades, i espera la resposta. Si no en falta cap, genera directament.',
+    studentAgency:
+      'Organitza la proposta perquè l’alumnat pense abans d’usar la IA: 1) una fase inicial sense IA en què cada estudiant o grup deixa per escrit les seues idees, hipòtesis o primer esborrany; 2) una fase amb la IA com a tutora, no com a substituta: inclou un prompt breu per a l’alumnat, a punt per a copiar, que demane a la IA fer preguntes, assenyalar errors i demanar justificacions sense donar la solució ni redactar el producte; 3) un tancament en què l’alumnat compare la primera versió amb la final i explique què ha canviat i per què. Avalua eixe procés i la justificació, no sols el producte, i oferix una alternativa sense IA per a qui no puga usar-la.',
   },
   ca: {
     lessonOpening:
@@ -30,6 +34,8 @@ const instructions: Record<Language, Record<string, string>> = {
       'Prepara l’instrument per a la coavaluació: usa criteris i descriptors observables comprensibles per a l’alumnat i incorpora pautes breus per oferir comentaris constructius basats en evidències. El professorat conserva la decisió d’avaluació.',
     guidedQuestions:
       'Abans de generar, comprova quina informació essencial falta. Si en falta, formula unes poques preguntes breus, sense repetir dades ja aportades, i espera la resposta. Si no en falta cap, genera directament.',
+    studentAgency:
+      'Organitza la proposta perquè l’alumnat pensi abans de fer servir la IA: 1) una fase inicial sense IA en què cada estudiant o grup deixa per escrit les seves idees, hipòtesis o primer esborrany; 2) una fase amb la IA com a tutora, no com a substituta: inclou un prompt breu per a l’alumnat, a punt per copiar, que demani a la IA fer preguntes, assenyalar errors i demanar justificacions sense donar la solució ni redactar el producte; 3) un tancament en què l’alumnat compari la primera versió amb la final i expliqui què ha canviat i per què. Avalua aquest procés i la justificació, no només el producte, i ofereix una alternativa sense IA per a qui no la pugui fer servir.',
   },
   en: {
     lessonOpening:
@@ -40,6 +46,8 @@ const instructions: Record<Language, Record<string, string>> = {
       'Prepare the instrument for peer assessment: use observable criteria and descriptors that learners can understand, and include brief guidance for constructive feedback based on evidence. The teacher retains the assessment decision.',
     guidedQuestions:
       'Before generating, check which essential information is missing. If any is missing, ask a few brief questions without repeating information already supplied and wait for the answers. Otherwise generate directly.',
+    studentAgency:
+      'Structure the activity so that learners think before using AI: 1) an initial phase without AI in which each learner or group writes down their ideas, hypotheses or first draft; 2) a phase with AI as a tutor, not a substitute: include a short prompt for learners, ready to copy, that asks the AI to pose questions, point out mistakes and ask for justifications without giving the solution or writing the product; 3) a closing phase in which learners compare their first version with the final one and explain what changed and why. Assess that process and the reasoning, not just the product, and offer a non-AI alternative for anyone who cannot use it.',
   },
 }
 

@@ -248,6 +248,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
             : language === 'ca'
               ? 'Ajuda’m a crear el meu prompt'
               : 'Ajuda’m a crear el meu prompt',
+      templateCriticalAnalysis:
+        language === 'en'
+          ? 'Critical analysis of content'
+          : language === 'es'
+            ? 'Análisis crítico de un contenido'
+            : language === 'ca'
+              ? 'Anàlisi crítica d’un contingut'
+              : 'Anàlisi crítica d’un contingut',
       templateCaseStudy:
         language === 'en'
           ? 'Case study'

@@ -101,6 +101,20 @@ for (const template of templates) {
   if (planning) template.fields.push({ id: 'priorKnowledge', type: 'select', options: ['Sí'] })
   if (assessment) template.fields.push({ id: 'peerAssessment', type: 'select', options: ['Sí'] })
   if (planning || assessment) template.fields.push({ id: 'guidedQuestions', type: 'select', options: ['Sí'] })
+  // Agencia del alumnado: solo en propuestas donde el alumnado puede usar la IA.
+  if (planning || template.category === 'activities')
+    template.fields.push({ id: 'studentAgency', type: 'select', options: ['Sí'] })
+}
+
+// Ejemplo de referencia de lo que el docente considera un buen resultado
+// (estrategia «usar ejemplos de lo aceptable», curso «Uso crítico de la IA»
+// del INTEF; idea reescrita). El asistente de prompts ya conversa y no lo usa.
+const referenceExampleField: TemplateField = { id: 'referenceExample', type: 'textarea' }
+for (const template of templates) {
+  if (template.id === 'prompt-coach') continue
+  const at = template.fields.findIndex((field) => field.id === 'qualityCriteria')
+  if (!template.fields.some((field) => field.id === referenceExampleField.id))
+    template.fields.splice(at < 0 ? template.fields.length : at + 1, 0, { ...referenceExampleField })
 }
 
 // Los formatos documentales se ofrecen en último lugar salvo en las plantillas

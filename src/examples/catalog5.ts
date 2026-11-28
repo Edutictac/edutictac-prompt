@@ -58,4 +58,33 @@ export const examples5: Record<string, Example> = {
       subject: 'Science',
     },
   },
+  'critical-analysis': {
+    options: {
+      level: 'ESO',
+      analysisPurpose: 'Convertirlo en una actividad de verificación para el alumnado',
+      contentType: 'Publicación en redes sociales',
+    },
+    es: {
+      subject: 'Ciencias',
+      topic: 'El cambio climático',
+      sourceText:
+        'URGENTE: un estudio demuestra que el hielo del Ártico ha aumentado un 60 % en los últimos años y que el calentamiento global es un invento. Los medios no quieren que lo sepas. ¡Compártelo antes de que lo borren!',
+    },
+    va: {
+      subject: 'Ciències',
+      topic: 'El canvi climàtic',
+      sourceText:
+        'URGENT: un estudi demostra que el gel de l’Àrtic ha augmentat un 60 % en els últims anys i que l’escalfament global és un invent. Els mitjans no volen que ho sàpies. Compartix-ho abans que ho esborren!',
+    },
+    ca: {
+      sourceText:
+        'URGENT: un estudi demostra que el gel de l’Àrtic ha augmentat un 60 % en els últims anys i que l’escalfament global és un invent. Els mitjans no volen que ho sàpigues. Comparteix-ho abans que ho esborrin!',
+    },
+    en: {
+      subject: 'Science',
+      topic: 'Climate change',
+      sourceText:
+        'BREAKING: a study proves Arctic ice has grown 60% in recent years and that global warming is a hoax. The media do not want you to know. Share this before it gets deleted!',
+    },
+  },
 }

@@ -237,4 +237,8 @@ export const valencianTips: Record<string, TemplateTip> = {
     use: 'Prepara una conversa amb una IA per a crear o millorar un prompt educatiu.',
     tip: 'Escriu la teua idea o pega un prompt. Copia el resultat i conversa amb la IA que preferisques; la conversa ocorre allí.',
   },
+  'critical-analysis': {
+    use: 'Revisa una notícia, una publicació, una imatge o una resposta de la IA abans d’usar-la, o convertix-la en una activitat de verificació.',
+    tip: 'Apega el contingut complet i tria per a què el vols. La IA separarà el que està comprovat del que és dubtós; contrasta tu les fonts abans de portar-lo a l’aula.',
+  },
 }

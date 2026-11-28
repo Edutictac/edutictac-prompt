@@ -57,6 +57,7 @@ export const templateNameKeys: Record<string, string> = {
   'activity-evidence': 'templateActivityEvidence',
   flashcards: 'templateFlashcards',
   'prompt-coach': 'templatePromptCoach',
+  'critical-analysis': 'templateCriticalAnalysis',
   free: 'templateFree',
 }
 export const fieldNameKeys: Record<string, string> = {
@@ -66,6 +67,10 @@ export const fieldNameKeys: Record<string, string> = {
   priorKnowledge: 'priorKnowledge',
   peerAssessment: 'peerAssessment',
   guidedQuestions: 'guidedQuestions',
+  studentAgency: 'studentAgency',
+  referenceExample: 'referenceExample',
+  contentType: 'contentType',
+  analysisPurpose: 'analysisPurpose',
   level: 'level',
   course: 'course',
   subject: 'subject',

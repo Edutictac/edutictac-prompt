@@ -7,6 +7,19 @@ import { HomeView } from './HomeView'
 import { translations } from '../locales'
 import { getTemplateName } from '../prompts/form/labels'
 
+// La portada muestra solo las tres primeras novedades; las pruebas fijan las
+// dos que comprueban para no depender del orden de cada versión.
+vi.mock('../news', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../news')>()
+  return {
+    ...actual,
+    news: [
+      actual.news.find((item) => 'templateId' in item && item.templateId === 'three-levels')!,
+      actual.news.find((item) => 'view' in item && item.view === 'library')!,
+    ],
+  }
+})
+
 function Harness() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')

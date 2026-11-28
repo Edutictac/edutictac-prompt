@@ -23,6 +23,8 @@ const localizedKeys = new Set([
   'theme',
   'profile',
   'documentType',
+  'contentType',
+  'analysisPurpose',
   'printFinish',
   'sheetLanguage',
 ])

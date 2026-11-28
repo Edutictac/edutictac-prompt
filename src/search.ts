@@ -154,6 +154,18 @@ const keywords: Record<string, string[]> = {
   'activity-evidence': ['evidencias', 'observación', 'evaluación formativa', 'evidence', 'assessment'],
   flashcards: ['tarjetas', 'memoria', 'repaso', 'recuperación', 'targetes', 'flashcards', 'retrieval'],
   'prompt-coach': ['crear prompt', 'mejorar prompt', 'asistente', 'ayuda', 'idea', 'prompt designer', 'assistant'],
+  'critical-analysis': [
+    'bulos',
+    'noticias falsas',
+    'fake news',
+    'deepfake',
+    'desinformacion',
+    'verificar',
+    'fuentes',
+    'alfabetizacion mediatica',
+    'pensamiento critico',
+    'respuesta de la ia',
+  ],
 }
 
 export function normalizeSearchText(value: string): string {

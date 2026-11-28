@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2026-11-28
+
+- Nueva herramienta «Análisis crítico de un contenido»: revisa una noticia, una publicación, una imagen descrita o una respuesta de la IA antes de usarla en clase, o la convierte en una actividad de verificación para el alumnado con señales de alerta y actividades de contraste. Separa lo comprobado de lo dudoso y no inventa fuentes.
+- Campo opcional «Ejemplo de lo que considero un buen resultado» en todas las herramientas (salvo el asistente de prompts): sirve de modelo de nivel, tono y estructura, sin copiarlo.
+- Opción «El alumnado empieza sin IA» en planificación y actividades: fase previa sin IA, la IA como tutora que pregunta sin resolver, con un prompt para el alumnado, y cierre comparando la primera versión con la final.
+- Ideas tomadas de las estrategias de formulación de consultas del curso «Uso crítico de la IA» de Aula en Abierto (INTEF, CC BY-SA 4.0); los textos se han redactado de nuevo.
+
 ## 1.5.0 — 2026-11-28
 
 - «Un material, tres niveles» permite elegir versiones y apoyos, conserva el objetivo y propone una evaluación común o equivalente. Se corrige la instrucción cuando se aporta una actividad.
@@ -88,12 +95,10 @@
 - Corregido el objetivo de la herramienta LaTeX: pide fórmulas renderizadas dentro del contenido, sin devolver código fuente ni bloques de código. En Word/DOCX solicita ecuaciones nativas editables (OMML).
 - Añadidos DOCX, ODT y PDF; pistas, ejemplos y novedades ajustados para pedir material terminado. La editabilidad depende de que la IA pueda crear el documento solicitado.
 
-
 ## 0.39.0 — 2026-11-26
 
 - Nueva herramienta «Fórmulas y cálculos en LaTeX editable» en Contenidos, en los cuatro idiomas, con ejemplo, búsqueda, enlace directo y modos guiado/avanzado.
 - Solicita código fuente copiable para todas las expresiones y pasos, comprobación de cálculos y adaptación al editor de destino (Word, Moodle/Aules u Overleaf). La conversión conserva el original y solo resuelve si se pide. Salida Texto/Markdown para conservar la fuente editable.
-
 
 ## 0.38.0 - Rúbrica CSV para Aules
 
@@ -132,6 +137,7 @@
 - Nueva herramienta **Documentos del centro (actas, informes y memorias)** (Comunicación; `#template/school-document`): acta de reunión, memoria de actividad, informe de seguimiento del alumnado, plan de refuerzo o recuperación, solicitud o propuesta a dirección y respuesta a una reclamación. Cada tipo tiene su estructura; el prompt usa solo el contexto y las notas aportadas, deja huecos `[ ]` cuando falta un dato y recuerda revisar y firmar antes de presentar.
 - Ambas herramientas añaden textos en castellano, valenciano, catalán e inglés, ejemplo, pistas de uso, sinónimos de búsqueda, opciones traducidas y salidas de referencia.
 - Ideas inspiradas en la biblioteca de prompts de Sandra Fortanet (CC BY-NC): solo se han reutilizado las ideas; los textos se han redactado de nuevo.
+
 ## 0.34.1 - Licencia aclarada
 
 - El código se declara **AGPL-3.0-or-later** (`package.json`, README y pie de la aplicación).
@@ -332,6 +338,7 @@
 - Añade «Educación de personas adultas» como nivel en todas las plantillas, con traducción a valenciano, catalán e inglés.
 - Con este nivel, el contexto del prompt pide trato adulto sin infantilizar, situaciones reales de la vida cotidiana y del trabajo, aprovechar la experiencia previa y materiales legibles en el móvil.
 - Sugerencias propias de FPA para tema, contexto, barreras, condiciones y objetivos (factura de la luz, cita médica, nómina, prueba GES…), mostradas antes de las generales.
+
 ## 0.9.0 - Formatos de documento
 
 - Añade PDF, ODT y DOCX a los formatos de salida de las plantillas compatibles.
@@ -350,7 +357,6 @@
 - Importación/exportación JSON versionada y exportación Markdown.
 - Idiomas es, ca-valencia, ca y en.
 - Docker y documentación inicial.
-
 
 ## 0.15.0 — Skills
 

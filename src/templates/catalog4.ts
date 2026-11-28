@@ -188,4 +188,37 @@ export const catalog4: PromptTemplate[] = [
       { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
     ],
   },
+  {
+    id: 'critical-analysis',
+    category: 'content',
+    icon: '🔍',
+    // Estrategia «revisar críticamente» del curso «Uso crítico de la IA» del
+    // INTEF (CC BY-SA): solo la idea; los textos son propios.
+    fields: [
+      {
+        id: 'analysisPurpose',
+        type: 'select',
+        options: [
+          'Revisarlo antes de usarlo en clase',
+          'Convertirlo en una actividad de verificación para el alumnado',
+        ],
+      },
+      {
+        id: 'contentType',
+        type: 'select',
+        options: [
+          'Noticia o artículo',
+          'Respuesta de una IA',
+          'Publicación en redes sociales',
+          'Imagen o vídeo (descrito)',
+          'Material didáctico',
+        ],
+      },
+      { id: 'level', type: 'select', options: ['Infantil', 'Primaria', 'ESO', 'Bachillerato', 'FP'] },
+      { id: 'subject', type: 'text' },
+      { id: 'topic', type: 'text' },
+      { id: 'sourceText', type: 'textarea' },
+      { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
+    ],
+  },
 ]

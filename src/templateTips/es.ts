@@ -237,4 +237,8 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Prepara una conversación con una IA para crear o mejorar un prompt educativo.',
     tip: 'Escribe tu idea o pega un prompt. Copia el resultado y conversa con la IA que prefieras; la conversación ocurre allí.',
   },
+  'critical-analysis': {
+    use: 'Revisa una noticia, una publicación, una imagen o una respuesta de la IA antes de usarla, o conviértela en una actividad de verificación.',
+    tip: 'Pega el contenido completo y elige para qué lo quieres. La IA separará lo comprobado de lo dudoso; contrasta tú las fuentes antes de llevarlo al aula.',
+  },
 }

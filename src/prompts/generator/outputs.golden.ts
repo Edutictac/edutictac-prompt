@@ -1,4 +1,4 @@
-// Generado con «npm run golden:update» (versión 1.5.0). No editar a mano.
+// Generado con «npm run golden:update» (versión 1.6.0). No editar a mano.
 export const goldenOutputs: Record<string, string> = {
   'learning-situation:es:empty': 'f646393a145c172b',
   'learning-situation:es:example': '6636d01ae8f2c505',
@@ -472,4 +472,12 @@ export const goldenOutputs: Record<string, string> = {
   'prompt-coach:ca:example': '2997cf37ad2e0457',
   'prompt-coach:en:empty': 'f979c110b6cb8813',
   'prompt-coach:en:example': '3f776cbfd3d5af7a',
+  'critical-analysis:es:empty': '013d974d7a5974b9',
+  'critical-analysis:es:example': '5a116cdfdba299ba',
+  'critical-analysis:ca-valencia:empty': '41133b7902abc576',
+  'critical-analysis:ca-valencia:example': 'f3fe0704f9d04fab',
+  'critical-analysis:ca:empty': '022a9391e54114c4',
+  'critical-analysis:ca:example': '95cd90a5b8d45caa',
+  'critical-analysis:en:empty': 'e401e84e0af3170d',
+  'critical-analysis:en:example': '3199d941a4796098',
 }

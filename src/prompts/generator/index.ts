@@ -4,6 +4,7 @@ import { ADULT_LEVEL } from '../../templates'
 import type { Language, PromptTemplate } from '../../types'
 import { fileFormatInstructionFor, returnTextFor } from './formats'
 import { buildRoleDefault } from './roles'
+import { referenceExampleSection } from './referenceExample'
 import { buildTask } from './tasks'
 import {
   accessibilityTexts,
@@ -76,6 +77,8 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
       lines.push(
         `## ${key === 'levels' && template.id === 'written-test' ? a.maxScore : l[key as LabelKey]}\n${value(key)}`,
       )
+  if (value('referenceExample') && template.fields.some((field) => field.id === 'referenceExample'))
+    lines.push(referenceExampleSection(value('referenceExample'), language))
   if (curriculumValue('curriculumCriteria'))
     lines.push(`## ${l.assessmentCriteria}\n${curriculumValue('curriculumCriteria')}`)
   if (curriculumValue('curriculumKnowledge'))

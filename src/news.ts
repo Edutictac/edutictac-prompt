@@ -4,12 +4,22 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.5.0'
+export const newsVersion = '1.6.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'critical-analysis',
+    text: {
+      es: 'Analiza con espíritu crítico una noticia o una respuesta de la IA, o conviértela en una actividad de verificación. Ahora también puedes aportar un ejemplo de buen resultado y pedir que el alumnado empiece sin IA.',
+      'ca-valencia':
+        'Analitza amb esperit crític una notícia o una resposta de la IA, o convertix-la en una activitat de verificació. Ara també pots aportar un exemple de bon resultat i demanar que l’alumnat comence sense IA.',
+      ca: 'Analitza amb esperit crític una notícia o una resposta de la IA, o converteix-la en una activitat de verificació. Ara també pots aportar un exemple de bon resultat i demanar que l’alumnat comenci sense IA.',
+      en: 'Critically analyse a news item or an AI answer, or turn it into a fact-checking activity. You can now also add an example of a good result and ask learners to start without AI.',
+    },
+  },
   {
     templateId: 'three-levels',
     text: {

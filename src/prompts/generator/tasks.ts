@@ -4,6 +4,7 @@ import { codingActivityTask } from './codingActivity'
 import { illustratedWorksheetTask } from './illustratedWorksheet'
 import { profileAdaptationTask } from './profileAdaptation'
 import { schoolDocumentTask } from './schoolDocument'
+import { criticalAnalysisTask } from './criticalAnalysis'
 import { localizeOption } from '../../optionLocales'
 import type { Language } from '../../types'
 import type { AssessmentTexts, DefaultTexts, GameTexts, UdlTexts } from './texts'
@@ -211,6 +212,7 @@ export function buildTask({
           ? `Ajuda el professorat a dissenyar o millorar un prompt educatiu reutilitzable, sense executar la tasca de fons. Informació aportada:\n${input || '[Encara no s’ha facilitat cap idea ni prompt]'}\nPrimer identifica quina informació essencial falta per a aquest objectiu, tenint en compte les dades ja aportades. Si cal, formula un màxim de tres preguntes concises, una cada vegada, i espera cada resposta; evita repetir la informació ja facilitada. Si no falta res essencial, continua directament. Si hi ha un prompt existent, conserva la intenció, els detalls útils i les condicions. Després entrega un prompt complet per a copiar en una conversa nova, amb context pertinent, tasca, condicions, format i comprovació de l’exactitud. Evita inventar requisits curriculars o dades de l’alumnat. Separa el prompt final d’una explicació breu dels canvis principals. Evita fer la tasca de fons si el professorat no ho demana després.`
           : `Ayuda al profesorado a diseñar o mejorar un prompt educativo reutilizable, sin realizar la tarea de fondo. Información aportada:\n${input || '[Todavía no se ha facilitado ninguna idea ni prompt]'}\nPrimero identifica qué información esencial falta para este objetivo, teniendo en cuenta los datos ya aportados. Si hace falta, formula un máximo de tres preguntas breves, una cada vez, y espera cada respuesta; no repitas información ya facilitada. Si no falta nada esencial, continúa directamente. Si hay un prompt existente, conserva su intención, los detalles útiles y las condiciones. Después entrega un prompt completo para copiar en una conversación nueva, con contexto pertinente, tarea, condiciones, formato y comprobación de exactitud. No inventes requisitos curriculares ni datos del alumnado. Separa el prompt final de una explicación breve de los cambios principales. No realices la tarea de fondo salvo que el profesorado lo pida después.`
     },
+    'critical-analysis': () => criticalAnalysisTask(language, value, raw),
   }
 
   return (taskBuilders[templateId] || (() => value('task') || `${d.design} ${topic}.`))()

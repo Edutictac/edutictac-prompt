@@ -71,6 +71,14 @@ export const translations: Record<Language, Record<string, string>> = {
     priorKnowledge: 'Incluir conocimientos previos y cómo comprobarlos',
     peerAssessment: 'Preparar para coevaluación entre iguales',
     guidedQuestions: 'Pedir aclaraciones breves si faltan datos esenciales',
+    studentAgency: 'El alumnado empieza sin IA y la usa como tutor, no para que le haga la tarea',
+    referenceExample: 'Ejemplo de lo que considero un buen resultado (opcional)',
+    placeholderReferenceExample:
+      'Pega un material, un fragmento o una actividad que te guste. Servirá de modelo de nivel, tono y estructura; no se copiará.',
+    contentType: 'Tipo de contenido',
+    analysisPurpose: 'Para qué lo quieres',
+    'placeholderSourceText-critical-analysis':
+      'Pega aquí la noticia, el texto, la publicación o la respuesta de la IA. Si es una imagen o un vídeo, descríbelo y añade el enlace.',
     app: 'EduTicTac Prompt',
     tagline: 'Crea mejores prompts educativos, sin complicaciones.',
     toolsCount: '24 herramientas educativas en evolución',
@@ -191,6 +199,14 @@ export const translations: Record<Language, Record<string, string>> = {
     priorKnowledge: 'Incloure coneixements previs i com comprovar-los',
     peerAssessment: 'Preparar per a la coavaluació entre iguals',
     guidedQuestions: 'Demanar aclariments breus si falten dades essencials',
+    studentAgency: 'L’alumnat comença sense IA i la usa com a tutora, no perquè li faça la tasca',
+    referenceExample: 'Exemple del que considere un bon resultat (opcional)',
+    placeholderReferenceExample:
+      'Apega un material, un fragment o una activitat que t’agrade. Servirà de model de nivell, to i estructura; no es copiarà.',
+    contentType: 'Tipus de contingut',
+    analysisPurpose: 'Per a què el vols',
+    'placeholderSourceText-critical-analysis':
+      'Apega ací la notícia, el text, la publicació o la resposta de la IA. Si és una imatge o un vídeo, descriu-lo i afig l’enllaç.',
     app: 'EduTicTac Prompt',
     tagline: 'Crea millors prompts educatius, sense complicacions.',
     toolsCount: '24 ferramentes educatives en evolució',
@@ -310,6 +326,14 @@ export const translations: Record<Language, Record<string, string>> = {
     priorKnowledge: 'Incloure coneixements previs i com comprovar-los',
     peerAssessment: 'Preparar per a la coavaluació entre iguals',
     guidedQuestions: 'Demanar aclariments breus si falten dades essencials',
+    studentAgency: 'L’alumnat comença sense IA i la fa servir com a tutora, no perquè li faci la tasca',
+    referenceExample: 'Exemple del que considero un bon resultat (opcional)',
+    placeholderReferenceExample:
+      'Enganxa un material, un fragment o una activitat que t’agradi. Servirà de model de nivell, to i estructura; no es copiarà.',
+    contentType: 'Tipus de contingut',
+    analysisPurpose: 'Per a què el vols',
+    'placeholderSourceText-critical-analysis':
+      'Enganxa aquí la notícia, el text, la publicació o la resposta de la IA. Si és una imatge o un vídeo, descriu-lo i afegeix l’enllaç.',
     app: 'EduTicTac Prompt',
     tagline: 'Crea millors prompts educatius, sense complicacions.',
     toolsCount: '24 eines educatives en evolució',
@@ -430,6 +454,14 @@ export const translations: Record<Language, Record<string, string>> = {
     priorKnowledge: 'Include prior knowledge and how to check it',
     peerAssessment: 'Prepare for peer assessment',
     guidedQuestions: 'Ask brief clarifying questions if essential details are missing',
+    studentAgency: 'Students start without AI and use it as a tutor, not to do the task for them',
+    referenceExample: 'Example of what I consider a good result (optional)',
+    placeholderReferenceExample:
+      'Paste a material, excerpt or activity you like. It will be used as a model for level, tone and structure; it will not be copied.',
+    contentType: 'Content type',
+    analysisPurpose: 'What you need it for',
+    'placeholderSourceText-critical-analysis':
+      'Paste the news item, text, post or AI answer here. For an image or video, describe it and add the link.',
     app: 'EduTicTac Prompt',
     tagline: 'Create better educational prompts, simply.',
     toolsCount: '24 educational tools and growing',

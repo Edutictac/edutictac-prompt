@@ -65,6 +65,8 @@ const transformed = new Set([
   'priorKnowledge',
   'peerAssessment',
   'guidedQuestions',
+  'studentAgency',
+  'analysisPurpose',
 ])
 
 describe('cobertura de plantillas', () => {

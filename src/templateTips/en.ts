@@ -237,4 +237,8 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Prepare a conversation with an AI to create or improve an educational prompt.',
     tip: 'Write your idea or paste a prompt. Copy the result and talk to your chosen AI; the conversation happens there.',
   },
+  'critical-analysis': {
+    use: 'Review a news item, post, image or AI answer before using it, or turn it into a fact-checking activity.',
+    tip: 'Paste the full content and choose what you need it for. The AI will separate what is verified from what is doubtful; check the sources yourself before taking it to class.',
+  },
 }
