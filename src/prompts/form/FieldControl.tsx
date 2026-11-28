@@ -3,6 +3,7 @@ import { suggestionsFor } from '../../suggestions'
 import { localizeOption } from '../../optionLocales'
 import type { Language, TemplateField } from '../../types'
 import { getFieldName, getFieldPlaceholder } from './labels'
+import { CLASSROOM_PURPOSE } from '../generator/criticalAnalysis'
 
 export function FieldControl({
   field,
@@ -31,6 +32,13 @@ export function FieldControl({
         {field.id === 'udl' && <small>{t.udlHint}</small>}
         {field.id === 'accessibility' && <small>{t.accessibilityHint}</small>}
         {field.id === 'barriers' && <small>{t.barriersHint}</small>}
+        {field.id === 'analysisPurpose' && (
+          <small>
+            {values.analysisPurpose === CLASSROOM_PURPOSE
+              ? t.analysisPurposeHintClassroom
+              : t.analysisPurposeHintReview}
+          </small>
+        )}
         {field.type === 'textarea' ? (
           <textarea
             value={values[field.id] || ''}

@@ -77,6 +77,10 @@ export const translations: Record<Language, Record<string, string>> = {
       'Pega un material, un fragmento o una actividad que te guste. Servirá de modelo de nivel, tono y estructura; no se copiará.',
     contentType: 'Tipo de contenido',
     analysisPurpose: 'Para qué lo quieres',
+    analysisPurposeHintReview:
+      'Para ti: la IA te dice qué afirma el contenido, qué hay que comprobar, qué errores o sesgos tiene y qué partes puedes usar en clase.',
+    analysisPurposeHintClassroom:
+      'Para tu alumnado: la IA prepara una actividad en la que el alumnado busca señales de que el contenido es falso o engañoso (dato sin fuente, titular alarmista, imagen retocada…), lo contrasta con otras fuentes y justifica si se fía o no. Incluye las respuestas para ti.',
     'placeholderSourceText-critical-analysis':
       'Pega aquí la noticia, el texto, la publicación o la respuesta de la IA. Si es una imagen o un vídeo, descríbelo y añade el enlace.',
     app: 'EduTicTac Prompt',
@@ -205,6 +209,10 @@ export const translations: Record<Language, Record<string, string>> = {
       'Apega un material, un fragment o una activitat que t’agrade. Servirà de model de nivell, to i estructura; no es copiarà.',
     contentType: 'Tipus de contingut',
     analysisPurpose: 'Per a què el vols',
+    analysisPurposeHintReview:
+      'Per a tu: la IA et diu què afirma el contingut, què cal comprovar, quins errors o biaixos té i quines parts pots usar a classe.',
+    analysisPurposeHintClassroom:
+      'Per al teu alumnat: la IA prepara una activitat en què l’alumnat busca senyals que el contingut és fals o enganyós (dada sense font, titular alarmista, imatge retocada…), el contrasta amb altres fonts i justifica si se’n fia o no. Inclou les respostes per a tu.',
     'placeholderSourceText-critical-analysis':
       'Apega ací la notícia, el text, la publicació o la resposta de la IA. Si és una imatge o un vídeo, descriu-lo i afig l’enllaç.',
     app: 'EduTicTac Prompt',
@@ -332,6 +340,10 @@ export const translations: Record<Language, Record<string, string>> = {
       'Enganxa un material, un fragment o una activitat que t’agradi. Servirà de model de nivell, to i estructura; no es copiarà.',
     contentType: 'Tipus de contingut',
     analysisPurpose: 'Per a què el vols',
+    analysisPurposeHintReview:
+      'Per a tu: la IA et diu què afirma el contingut, què cal comprovar, quins errors o biaixos té i quines parts pots fer servir a classe.',
+    analysisPurposeHintClassroom:
+      'Per al teu alumnat: la IA prepara una activitat en què l’alumnat busca senyals que el contingut és fals o enganyós (dada sense font, titular alarmista, imatge retocada…), el contrasta amb altres fonts i justifica si se’n fia o no. Inclou les respostes per a tu.',
     'placeholderSourceText-critical-analysis':
       'Enganxa aquí la notícia, el text, la publicació o la resposta de la IA. Si és una imatge o un vídeo, descriu-lo i afegeix l’enllaç.',
     app: 'EduTicTac Prompt',
@@ -460,6 +472,10 @@ export const translations: Record<Language, Record<string, string>> = {
       'Paste a material, excerpt or activity you like. It will be used as a model for level, tone and structure; it will not be copied.',
     contentType: 'Content type',
     analysisPurpose: 'What you need it for',
+    analysisPurposeHintReview:
+      'For you: the AI tells you what the content claims, what needs checking, what errors or bias it has and which parts you can use in class.',
+    analysisPurposeHintClassroom:
+      'For your learners: the AI prepares an activity in which learners look for signs that the content is false or misleading (unsourced data, alarmist headline, edited image…), compare it with other sources and justify whether they trust it. Includes the answers for you.',
     'placeholderSourceText-critical-analysis':
       'Paste the news item, text, post or AI answer here. For an image or video, describe it and add the link.',
     app: 'EduTicTac Prompt',

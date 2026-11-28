@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 — 2026-11-28
+
+- «Análisis crítico de un contenido» explica bajo el campo «Para qué lo quieres» qué produce cada opción: la revisión para el docente o la actividad en la que el alumnado detecta si el contenido es fiable.
+
 ## 1.6.0 — 2026-11-28
 
 - Nueva herramienta «Análisis crítico de un contenido»: revisa una noticia, una publicación, una imagen descrita o una respuesta de la IA antes de usarla en clase, o la convierte en una actividad de verificación para el alumnado con señales de alerta y actividades de contraste. Separa lo comprobado de lo dudoso y no inventa fuentes.
