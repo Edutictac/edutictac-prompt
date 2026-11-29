@@ -14,8 +14,24 @@ vi.mock('../news', async (importOriginal) => {
   return {
     ...actual,
     news: [
-      actual.news.find((item) => 'templateId' in item && item.templateId === 'three-levels')!,
-      actual.news.find((item) => 'view' in item && item.view === 'library')!,
+      {
+        templateId: 'three-levels',
+        text: {
+          es: 'Adapta una actividad con los apoyos',
+          'ca-valencia': 'Adapta una activitat',
+          ca: 'Adapta una activitat',
+          en: 'Adapt an activity',
+        },
+      },
+      {
+        view: 'library',
+        text: {
+          es: 'Filtra tu biblioteca',
+          'ca-valencia': 'Filtra la biblioteca',
+          ca: 'Filtra la biblioteca',
+          en: 'Filter your library',
+        },
+      },
     ],
   }
 })
