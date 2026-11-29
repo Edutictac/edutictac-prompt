@@ -62,6 +62,17 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
     raw: values,
   })
   lines.push(`## ${l.task}\n${task}`)
+  if (values.testVersions === 'Sí' && ['written-test', 'multiple-choice'].includes(template.id)) {
+    const versions: Record<Language, string> = {
+      es: 'Crea dos versiones A y B equivalentes en objetivos, contenidos, duración, puntuación y dificultad. Cambia el orden o los datos cuando proceda sin alterar lo evaluado. Incluye solucionarios separados y una tabla de correspondencia entre preguntas y criterios aportados; no inventes criterios. Comprueba las soluciones y señala cualquier diferencia de dificultad para revisión docente.',
+      'ca-valencia':
+        'Crea dos versions A i B equivalents en objectius, continguts, duració, puntuació i dificultat. Canvia l’ordre o les dades quan siga adequat sense alterar el que s’avalua. Inclou solucionaris separats i una taula de correspondència entre preguntes i criteris aportats; no inventes criteris. Comprova les solucions i assenyala qualsevol diferència de dificultat per a la revisió docent.',
+      ca: 'Crea dues versions A i B equivalents en objectius, continguts, durada, puntuació i dificultat. Canvia l’ordre o les dades quan sigui adequat sense alterar el que s’avalua. Inclou solucionaris separats i una taula de correspondència entre preguntes i criteris aportats; no inventis criteris. Comprova les solucions i assenyala qualsevol diferència de dificultat per a la revisió docent.',
+      en: 'Create two A and B versions equivalent in objectives, content, duration, marks and difficulty. Change order or data where appropriate without changing what is assessed. Include separate answer keys and a mapping of questions to supplied criteria; do not invent criteria. Check the answers and flag any differences in difficulty for teacher review.',
+    }
+    lines.push(versions[language])
+  }
+
   if (value('sourceText')) lines.push(`## ${l.sourceText}\n${value('sourceText')}`)
   for (const key of [
     'objectives',

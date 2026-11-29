@@ -66,6 +66,7 @@ const transformed = new Set([
   'peerAssessment',
   'guidedQuestions',
   'studentAgency',
+  'testVersions',
   'analysisPurpose',
 ])
 

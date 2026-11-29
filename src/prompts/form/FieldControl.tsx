@@ -28,6 +28,9 @@ export function FieldControl({
     <>
       <Field className="form-field">
         {getFieldName(field.id, t)}
+        {field.id === 'sourceText' && ['group-error-analysis', 'unit-reflection'].includes(templateId) && (
+          <small>{templateId === 'group-error-analysis' ? t.groupErrorInputHint : t.unitReflectionInputHint}</small>
+        )}
         {field.id === 'topic' && <small>{t.topicHint}</small>}
         {field.id === 'udl' && <small>{t.udlHint}</small>}
         {field.id === 'accessibility' && <small>{t.accessibilityHint}</small>}

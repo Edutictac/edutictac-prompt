@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0 — 2026-11-29
+
+- Nuevas herramientas de análisis de errores del grupo y reflexión tras una unidad; opción de versiones equivalentes A/B en pruebas escritas y tipo test. Ideas a partir del [pack de Corrigiendo.es](https://corrigiendo.es/recursos/pack-prompts-profesores), con textos redactados de nuevo.
+
 ## 1.6.3 — 2026-11-29
 
 - Los botones para compartir el formulario y mostrar su QR aparecen solo en el modo avanzado; cargar un ejemplo sigue disponible en ambos modos.

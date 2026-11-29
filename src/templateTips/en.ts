@@ -241,4 +241,12 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Review a news item, post, image or AI answer before using it, or turn it into a fact-checking activity.',
     tip: 'Paste the full content and choose what you need it for. The AI will separate what is verified from what is doubtful; check the sources yourself before taking it to class.',
   },
+  'group-error-analysis': {
+    use: 'Analyse common group errors and plan targeted practice.',
+    tip: 'Describe aggregate results and observations without personal data.',
+  },
+  'unit-reflection': {
+    use: 'Reflect on a completed unit and decide practical improvements.',
+    tip: 'Note what happened, the evidence observed and the time available.',
+  },
 }

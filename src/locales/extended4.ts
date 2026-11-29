@@ -256,6 +256,36 @@ export function applyExtended4(translations: Record<Language, Record<string, str
             : language === 'ca'
               ? 'Anàlisi crítica d’un contingut'
               : 'Anàlisi crítica d’un contingut',
+      templateGroupErrorAnalysis:
+        language === 'en'
+          ? 'Group error analysis'
+          : language === 'es'
+            ? 'Análisis de errores del grupo'
+            : 'Anàlisi d’errors del grup',
+      templateUnitReflection:
+        language === 'en'
+          ? 'Reflection after a unit'
+          : language === 'es'
+            ? 'Reflexión tras una unidad'
+            : 'Reflexió després d’una unitat',
+      groupErrorInputHint:
+        language === 'en'
+          ? 'Describe observed errors or aggregate results without personal data.'
+          : language === 'es'
+            ? 'Describe los errores observados o resultados agregados, sin datos personales.'
+            : 'Descriu els errors observats o els resultats agregats, sense dades personals.',
+      unitReflectionInputHint:
+        language === 'en'
+          ? 'Describe what happened, what worked and any difficulties, without personal data.'
+          : language === 'es'
+            ? 'Describe qué ocurrió, qué funcionó y qué dificultades hubo, sin datos personales.'
+            : 'Descriu què ha passat, què ha funcionat i les dificultats, sense dades personals.',
+      testVersions:
+        language === 'en'
+          ? 'Create equivalent A/B versions'
+          : language === 'es'
+            ? 'Crear versiones A/B equivalentes'
+            : 'Crear versions A/B equivalents',
       templateCaseStudy:
         language === 'en'
           ? 'Case study'

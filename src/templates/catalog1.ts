@@ -222,6 +222,7 @@ export const catalog1: PromptTemplate[] = [
       { id: 'activity', type: 'text' },
       { id: 'criteria', type: 'textarea' },
       { id: 'levels', type: 'select', options: ['10', '20', '100'] },
+      { id: 'testVersions', type: 'select', options: ['Sí'] },
       { id: 'outputFormat', type: 'select', options: ['Tabla Markdown', 'Texto'] },
     ],
   },

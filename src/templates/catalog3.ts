@@ -79,6 +79,7 @@ export const catalog3: PromptTemplate[] = [
       { id: 'topic', type: 'text' },
       { id: 'objectives', type: 'textarea' },
       { id: 'task', type: 'textarea' },
+      { id: 'testVersions', type: 'select', options: ['Sí'] },
       { id: 'outputFormat', type: 'select', options: ['Markdown', 'Tabla', 'Texto'] },
     ],
   },

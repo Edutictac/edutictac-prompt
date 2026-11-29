@@ -166,6 +166,8 @@ const keywords: Record<string, string[]> = {
     'pensamiento critico',
     'respuesta de la ia',
   ],
+  'group-error-analysis': ['errores frecuentes', 'refuerzo', 'resultados del grupo', 'misconceptions'],
+  'unit-reflection': ['reflexión docente', 'reflexión práctica', 'mejora unidad', 'teacher reflection'],
 }
 
 export function normalizeSearchText(value: string): string {

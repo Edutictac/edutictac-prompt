@@ -25,6 +25,7 @@ const fieldBlocks: Record<string, GuidedBlock> = {
   peerAssessment: 'criteria',
   guidedQuestions: 'limits',
   studentAgency: 'design',
+  testVersions: 'design',
   referenceExample: 'criteria',
   contentType: 'topic',
   analysisPurpose: 'task',

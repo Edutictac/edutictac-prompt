@@ -87,4 +87,57 @@ export const examples5: Record<string, Example> = {
         'BREAKING: a study proves Arctic ice has grown 60% in recent years and that global warming is a hoax. The media do not want you to know. Share this before it gets deleted!',
     },
   },
+  'group-error-analysis': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Matemáticas',
+      topic: 'Fracciones',
+      sourceText:
+        'En 18 ejercicios, 12 respuestas sumaron numeradores y denominadores; 4 fueron correctas y 2 quedaron en blanco.',
+      objectives: 'Comprender la suma de fracciones',
+      constraints: 'Una sesión de 30 minutos',
+    },
+    va: {
+      subject: 'Matemàtiques',
+      topic: 'Fraccions',
+      sourceText:
+        'En 18 exercicis, 12 respostes han sumat numeradors i denominadors; 4 han sigut correctes i 2 han quedat en blanc.',
+      objectives: 'Comprendre la suma de fraccions',
+      constraints: 'Una sessió de 30 minuts',
+    },
+    en: {
+      subject: 'Mathematics',
+      topic: 'Fractions',
+      sourceText: 'Of 18 answers, 12 added numerators and denominators; 4 were correct and 2 were blank.',
+      objectives: 'Understand fraction addition',
+      constraints: 'One 30-minute lesson',
+    },
+  },
+  'unit-reflection': {
+    options: { level: 'Primaria' },
+    es: {
+      subject: 'Ciencias',
+      topic: 'El ciclo del agua',
+      sourceText:
+        'Las maquetas ayudaron a explicar la evaporación; varias explicaciones confundían condensación y precipitación. Faltó tiempo para el cierre.',
+      objectives: 'Explicar el ciclo del agua',
+      constraints: 'Próxima unidad: cuatro sesiones',
+    },
+    va: {
+      subject: 'Ciències',
+      topic: 'El cicle de l’aigua',
+      sourceText:
+        'Les maquetes han ajudat a explicar l’evaporació; algunes explicacions confonien condensació i precipitació. Ha faltat temps per al tancament.',
+      objectives: 'Explicar el cicle de l’aigua',
+      constraints: 'Pròxima unitat: quatre sessions',
+    },
+    en: {
+      subject: 'Science',
+      topic: 'The water cycle',
+      sourceText:
+        'Models helped explain evaporation; several explanations confused condensation with precipitation. There was too little time for the closing discussion.',
+      objectives: 'Explain the water cycle',
+      constraints: 'Next unit: four lessons',
+    },
+  },
 }

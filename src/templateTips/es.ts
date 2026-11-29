@@ -241,4 +241,12 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Revisa una noticia, una publicación, una imagen o una respuesta de la IA antes de usarla, o conviértela en una actividad de verificación.',
     tip: 'Pega el contenido completo y elige para qué lo quieres. La IA separará lo comprobado de lo dudoso; contrasta tú las fuentes antes de llevarlo al aula.',
   },
+  'group-error-analysis': {
+    use: 'Analiza errores frecuentes del grupo y prepara un refuerzo.',
+    tip: 'Describe resultados agregados y observaciones, sin datos personales.',
+  },
+  'unit-reflection': {
+    use: 'Reflexiona sobre una unidad terminada y decide mejoras concretas.',
+    tip: 'Anota qué ocurrió, qué evidencias observaste y qué tiempo tendrás.',
+  },
 }

@@ -1,4 +1,4 @@
-// Generado con «npm run golden:update» (versión 1.6.1). No editar a mano.
+// Generado con «npm run golden:update» (versión 1.6.3). No editar a mano.
 export const goldenOutputs: Record<string, string> = {
   'learning-situation:es:empty': 'f646393a145c172b',
   'learning-situation:es:example': '6636d01ae8f2c505',
@@ -480,4 +480,20 @@ export const goldenOutputs: Record<string, string> = {
   'critical-analysis:ca:example': '95cd90a5b8d45caa',
   'critical-analysis:en:empty': 'e401e84e0af3170d',
   'critical-analysis:en:example': '3199d941a4796098',
+  'group-error-analysis:es:empty': 'f1b78cdd8689da53',
+  'group-error-analysis:es:example': 'bcc7d5c1b6c26a9a',
+  'group-error-analysis:ca-valencia:empty': '807a038f343e87ae',
+  'group-error-analysis:ca-valencia:example': '5eb8e1bdabfe105c',
+  'group-error-analysis:ca:empty': '65ff82ffff82bc00',
+  'group-error-analysis:ca:example': '3818b534b770183a',
+  'group-error-analysis:en:empty': 'ce3ee600d033382e',
+  'group-error-analysis:en:example': '50a0de15b233d9f2',
+  'unit-reflection:es:empty': '88f7c5522025c783',
+  'unit-reflection:es:example': '79f8817120a74496',
+  'unit-reflection:ca-valencia:empty': 'b6ffeab32897a7e6',
+  'unit-reflection:ca-valencia:example': 'e3d1363a43974646',
+  'unit-reflection:ca:empty': '8e789cbfaca04f58',
+  'unit-reflection:ca:example': 'da76ef115f05f800',
+  'unit-reflection:en:empty': '3628170124092779',
+  'unit-reflection:en:example': '2b5fd7b95cdad2cf',
 }

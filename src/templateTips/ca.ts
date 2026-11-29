@@ -241,4 +241,12 @@ export const caTips: Record<string, TemplateTip> = {
     use: 'Revisa una notícia, una publicació, una imatge o una resposta de la IA abans de fer-la servir, o converteix-la en una activitat de verificació.',
     tip: 'Enganxa el contingut complet i tria per a què el vols. La IA separarà el que està comprovat del que és dubtós; contrasta tu les fonts abans de portar-lo a l’aula.',
   },
+  'group-error-analysis': {
+    use: 'Analitza errors freqüents del grup i prepara un reforç.',
+    tip: 'Descriu resultats agregats i observacions, sense dades personals.',
+  },
+  'unit-reflection': {
+    use: 'Reflexiona sobre una unitat acabada i decideix millores concretes.',
+    tip: 'Anota què ha passat, quines evidències has observat i quin temps tindràs.',
+  },
 }

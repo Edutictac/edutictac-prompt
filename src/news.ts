@@ -4,29 +4,29 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.6.3'
+export const newsVersion = '1.7.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
   {
-    templateId: 'prompt-coach',
+    templateId: 'group-error-analysis',
     text: {
-      es: 'El modo paso a paso es más sencillo: compartir el formulario y mostrar su QR están ahora en Avanzado.',
-      'ca-valencia': 'El mode pas a pas és més senzill: compartir el formulari i mostrar el QR estan ara en Avançat.',
-      ca: 'El mode pas a pas és més senzill: compartir el formulari i mostrar el QR són ara a Avançat.',
-      en: 'Step-by-step mode is simpler: sharing the form and showing its QR code are now in Advanced.',
+      es: 'Analiza errores frecuentes del grupo y prepara actividades de refuerzo y una comprobación posterior.',
+      'ca-valencia': 'Analitza errors freqüents del grup i prepara activitats de reforç i una comprovació posterior.',
+      ca: 'Analitza errors freqüents del grup i prepara activitats de reforç i una comprovació posterior.',
+      en: 'Analyse common group errors and plan targeted practice and a follow-up check.',
     },
   },
   {
-    templateId: 'critical-analysis',
+    templateId: 'unit-reflection',
     text: {
-      es: 'Analiza con espíritu crítico una noticia o una respuesta de la IA, o conviértela en una actividad de verificación. Ahora también puedes aportar un ejemplo de buen resultado y pedir que el alumnado empiece sin IA.',
+      es: 'Reflexiona sobre una unidad terminada y concreta mejoras. Las pruebas escritas y tipo test también ofrecen versiones A y B.',
       'ca-valencia':
-        'Analitza amb esperit crític una notícia o una resposta de la IA, o convertix-la en una activitat de verificació. Ara també pots aportar un exemple de bon resultat i demanar que l’alumnat comence sense IA.',
-      ca: 'Analitza amb esperit crític una notícia o una resposta de la IA, o converteix-la en una activitat de verificació. Ara també pots aportar un exemple de bon resultat i demanar que l’alumnat comenci sense IA.',
-      en: 'Critically analyse a news item or an AI answer, or turn it into a fact-checking activity. You can now also add an example of a good result and ask learners to start without AI.',
+        'Reflexiona sobre una unitat acabada i concreta millores. Les proves escrites i tipus test també oferixen versions A i B.',
+      ca: 'Reflexiona sobre una unitat acabada i concreta millores. Les proves escrites i de tipus test també ofereixen versions A i B.',
+      en: 'Reflect on a completed unit and plan improvements. Written and multiple-choice tests now offer A and B versions.',
     },
   },
   {

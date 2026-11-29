@@ -218,4 +218,32 @@ export const catalog4: PromptTemplate[] = [
       { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
     ],
   },
+  {
+    id: 'group-error-analysis',
+    category: 'assessment',
+    icon: '◇',
+    fields: [
+      { id: 'level', type: 'select', options: ['Infantil', 'Primaria', 'ESO', 'Bachillerato', 'FP'] },
+      { id: 'subject', type: 'text' },
+      { id: 'topic', type: 'text' },
+      { id: 'sourceText', type: 'textarea' },
+      { id: 'objectives', type: 'textarea' },
+      { id: 'constraints', type: 'textarea' },
+      { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
+    ],
+  },
+  {
+    id: 'unit-reflection',
+    category: 'planning',
+    icon: '◇',
+    fields: [
+      { id: 'level', type: 'select', options: ['Infantil', 'Primaria', 'ESO', 'Bachillerato', 'FP'] },
+      { id: 'subject', type: 'text' },
+      { id: 'topic', type: 'text' },
+      { id: 'sourceText', type: 'textarea' },
+      { id: 'objectives', type: 'textarea' },
+      { id: 'constraints', type: 'textarea' },
+      { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
+    ],
+  },
 ]
