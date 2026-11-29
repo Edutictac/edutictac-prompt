@@ -22,6 +22,7 @@ type FormMode = 'advanced' | 'guided'
 // Cada vez que se abre una herramienta se empieza en «Paso a paso»; «Avanzado» se elige
 // a mano y no se recuerda entre visitas (el modo «Sencillo» desapareció en la 0.28.0).
 const defaultFormMode: FormMode = 'guided'
+const showEduCreaButton = false
 
 export function CreateView({
   t,
@@ -350,9 +351,11 @@ export function CreateView({
           >
             {t.copy}
           </button>
-          <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
-            {t.useInEduCrea}
-          </button>
+          {showEduCreaButton && (
+            <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
+              {t.useInEduCrea}
+            </button>
+          )}
           {copyState && (
             <span className="copy-status" role="status">
               {copyState}

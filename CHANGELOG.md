@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1 — 2026-11-29
+
+- Se oculta temporalmente el botón «Usar en EduCrea» del formulario de prompts.
+
 ## 1.8.0 — 2026-11-29
 
 - Tres herramientas: alternativas para demostrar lo aprendido, revisión de un aula virtual y actividad de uso crítico de la IA. Ideas inspiradas en [100 prompts para educación](https://adrianvillegasd.com/100-prompts-para-educacion-desde-el-metodo-rafa/), con textos propios.
