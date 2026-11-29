@@ -249,4 +249,16 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Reflect on a completed unit and decide practical improvements.',
     tip: 'Note what happened, the evidence observed and the time available.',
   },
+  'expression-options': {
+    use: 'Suggest different ways to demonstrate the same learning.',
+    tip: 'Add the activity, objectives and criteria to preserve.',
+  },
+  'virtual-classroom-review': {
+    use: 'Review the organisation and clarity of a virtual classroom.',
+    tip: 'Describe its sections, materials and tasks.',
+  },
+  'ai-literacy-activity': {
+    use: 'Prepare an activity for critical use of AI.',
+    tip: 'Specify the level and a topic relevant to learners.',
+  },
 }

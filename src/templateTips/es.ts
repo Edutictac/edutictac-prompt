@@ -249,4 +249,16 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Reflexiona sobre una unidad terminada y decide mejoras concretas.',
     tip: 'Anota qué ocurrió, qué evidencias observaste y qué tiempo tendrás.',
   },
+  'expression-options': {
+    use: 'Propón formas distintas de demostrar un mismo aprendizaje.',
+    tip: 'Añade la actividad, los objetivos y los criterios que deben conservarse.',
+  },
+  'virtual-classroom-review': {
+    use: 'Revisa la organización y claridad de un aula virtual.',
+    tip: 'Describe las secciones, los materiales y las tareas disponibles.',
+  },
+  'ai-literacy-activity': {
+    use: 'Prepara una actividad para aprender a usar la IA de forma crítica.',
+    tip: 'Indica el nivel y un tema cercano al alumnado.',
+  },
 }

@@ -140,4 +140,64 @@ export const examples5: Record<string, Example> = {
       constraints: 'Next unit: four lessons',
     },
   },
+  'expression-options': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Ciencias',
+      activity: 'Explicar el ciclo del agua',
+      objectives: 'Explicar los cambios de estado',
+      criteria: 'Precisión y relaciones entre procesos',
+    },
+    va: {
+      subject: 'Ciències',
+      activity: 'Explicar el cicle de l’aigua',
+      objectives: 'Explicar els canvis d’estat',
+      criteria: 'Precisió i relacions entre processos',
+    },
+    en: {
+      subject: 'Science',
+      activity: 'Explain the water cycle',
+      objectives: 'Explain changes of state',
+      criteria: 'Accuracy and relationships between processes',
+    },
+  },
+  'virtual-classroom-review': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Ciencias',
+      sourceText: 'Unidad con diez PDF, tres tareas sin fechas y enlaces sin descripción.',
+      objectives: 'Comprender los ecosistemas',
+    },
+    va: {
+      subject: 'Ciències',
+      sourceText: 'Unitat amb deu PDF, tres tasques sense dates i enllaços sense descripció.',
+      objectives: 'Comprendre els ecosistemes',
+    },
+    en: {
+      subject: 'Science',
+      sourceText: 'A unit with ten PDFs, three tasks without dates and undescribed links.',
+      objectives: 'Understand ecosystems',
+    },
+  },
+  'ai-literacy-activity': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Ciencias',
+      topic: 'Cambio climático',
+      objectives: 'Contrastar afirmaciones con fuentes fiables',
+      duration: '45 minutos',
+    },
+    va: {
+      subject: 'Ciències',
+      topic: 'Canvi climàtic',
+      objectives: 'Contrastar afirmacions amb fonts fiables',
+      duration: '45 minuts',
+    },
+    en: {
+      subject: 'Science',
+      topic: 'Climate change',
+      objectives: 'Check claims against reliable sources',
+      duration: '45 minutes',
+    },
+  },
 }

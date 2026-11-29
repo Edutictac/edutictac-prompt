@@ -167,6 +167,9 @@ const keywords: Record<string, string[]> = {
     'respuesta de la ia',
   ],
   'group-error-analysis': ['errores frecuentes', 'refuerzo', 'resultados del grupo', 'misconceptions'],
+  'expression-options': ['dua', 'alternativas evaluación', 'demostrar aprendizaje', 'multiple means of expression'],
+  'virtual-classroom-review': ['aules', 'moodle', 'aula virtual', 'carga de trabajo', 'lms'],
+  'ai-literacy-activity': ['alfabetización ia', 'sesgos', 'verificar ia', 'ai literacy'],
   'unit-reflection': ['reflexión docente', 'reflexión práctica', 'mejora unidad', 'teacher reflection'],
 }
 

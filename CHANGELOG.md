@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 — 2026-11-29
+
+- Tres herramientas: alternativas para demostrar lo aprendido, revisión de un aula virtual y actividad de uso crítico de la IA. Ideas inspiradas en [100 prompts para educación](https://adrianvillegasd.com/100-prompts-para-educacion-desde-el-metodo-rafa/), con textos propios.
+
 ## 1.7.0 — 2026-11-29
 
 - Nuevas herramientas de análisis de errores del grupo y reflexión tras una unidad; opción de versiones equivalentes A/B en pruebas escritas y tipo test. Ideas a partir del [pack de Corrigiendo.es](https://corrigiendo.es/recursos/pack-prompts-profesores), con textos redactados de nuevo.

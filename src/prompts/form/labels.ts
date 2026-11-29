@@ -60,6 +60,9 @@ export const templateNameKeys: Record<string, string> = {
   'critical-analysis': 'templateCriticalAnalysis',
   'group-error-analysis': 'templateGroupErrorAnalysis',
   'unit-reflection': 'templateUnitReflection',
+  'expression-options': 'templateExpressionOptions',
+  'virtual-classroom-review': 'templateVirtualClassroomReview',
+  'ai-literacy-activity': 'templateAiLiteracyActivity',
   free: 'templateFree',
 }
 export const fieldNameKeys: Record<string, string> = {

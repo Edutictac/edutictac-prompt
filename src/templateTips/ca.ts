@@ -249,4 +249,16 @@ export const caTips: Record<string, TemplateTip> = {
     use: 'Reflexiona sobre una unitat acabada i decideix millores concretes.',
     tip: 'Anota què ha passat, quines evidències has observat i quin temps tindràs.',
   },
+  'expression-options': {
+    use: 'Proposa maneres diferents de demostrar un mateix aprenentatge.',
+    tip: 'Afegeix l’activitat, els objectius i els criteris que cal conservar.',
+  },
+  'virtual-classroom-review': {
+    use: 'Revisa l’organització i la claredat d’una aula virtual.',
+    tip: 'Descriu les seccions, els materials i les tasques disponibles.',
+  },
+  'ai-literacy-activity': {
+    use: 'Prepara una activitat per aprendre a fer servir la IA de manera crítica.',
+    tip: 'Indica el nivell i un tema proper a l’alumnat.',
+  },
 }

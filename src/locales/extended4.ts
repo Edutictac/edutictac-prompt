@@ -268,6 +268,24 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           : language === 'es'
             ? 'Reflexión tras una unidad'
             : 'Reflexió després d’una unitat',
+      templateExpressionOptions:
+        language === 'en'
+          ? 'Alternative ways to demonstrate learning'
+          : language === 'es'
+            ? 'Alternativas para demostrar lo aprendido'
+            : 'Alternatives per a demostrar el que s’ha aprés',
+      templateVirtualClassroomReview:
+        language === 'en'
+          ? 'Review a virtual classroom'
+          : language === 'es'
+            ? 'Revisar un aula virtual'
+            : 'Revisar una aula virtual',
+      templateAiLiteracyActivity:
+        language === 'en'
+          ? 'Critical AI literacy activity'
+          : language === 'es'
+            ? 'Actividad de uso crítico de la IA'
+            : 'Activitat d’ús crític de la IA',
       groupErrorInputHint:
         language === 'en'
           ? 'Describe observed errors or aggregate results without personal data.'
