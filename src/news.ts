@@ -48,14 +48,4 @@ export const news: NewsItem[] = [
       en: 'Edit prompts visually by headings, paragraphs and lists, with access to the original text.',
     },
   },
-  {
-    view: 'library',
-    text: {
-      es: 'Filtra tu biblioteca, edita los datos y marca favoritos; comprueba qué prompts están sincronizados.',
-      'ca-valencia':
-        'Filtra la biblioteca, edita les dades i marca favorits; comprova quins prompts estan sincronitzats.',
-      ca: 'Filtra la biblioteca, edita les dades i marca preferits; comprova quins prompts estan sincronitzats.',
-      en: 'Filter your library, edit details and mark favorites; check which prompts are synced.',
-    },
-  },
 ]
