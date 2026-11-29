@@ -4,12 +4,21 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.6.2'
+export const newsVersion = '1.6.3'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'prompt-coach',
+    text: {
+      es: 'El modo paso a paso es más sencillo: compartir el formulario y mostrar su QR están ahora en Avanzado.',
+      'ca-valencia': 'El mode pas a pas és més senzill: compartir el formulari i mostrar el QR estan ara en Avançat.',
+      ca: 'El mode pas a pas és més senzill: compartir el formulari i mostrar el QR són ara a Avançat.',
+      en: 'Step-by-step mode is simpler: sharing the form and showing its QR code are now in Advanced.',
+    },
+  },
   {
     templateId: 'critical-analysis',
     text: {

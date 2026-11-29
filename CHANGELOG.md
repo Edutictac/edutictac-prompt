@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.3 — 2026-11-29
+
+- Los botones para compartir el formulario y mostrar su QR aparecen solo en el modo avanzado; cargar un ejemplo sigue disponible en ambos modos.
+
 ## 1.6.2 — 2026-11-28
 
 - La opción «Convertirlo en una actividad de verificación para el alumnado» pasa a llamarse «Actividad para que el alumnado detecte si es fiable». Los prompts guardados con el nombre anterior siguen generando la actividad.

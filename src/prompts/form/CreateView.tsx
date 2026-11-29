@@ -173,12 +173,16 @@ export function CreateView({
           <button type="button" className="example-button" onClick={loadExample}>
             💡 {t.loadExample}
           </button>
-          <button type="button" className="example-button" onClick={shareForm}>
-            🔗 {t.shareForm}
-          </button>
-          <button type="button" className="example-button" onClick={showQr}>
-            ▦ {t.showQr}
-          </button>
+          {mode === 'advanced' && (
+            <>
+              <button type="button" className="example-button" onClick={shareForm}>
+                🔗 {t.shareForm}
+              </button>
+              <button type="button" className="example-button" onClick={showQr}>
+                ▦ {t.showQr}
+              </button>
+            </>
+          )}
         </div>
         {qrUrl && (
           <QrDialog
@@ -189,7 +193,7 @@ export function CreateView({
             onClose={closeQr}
           />
         )}
-        {shareState && (
+        {mode === 'advanced' && shareState && (
           <p className="share-state" role="status">
             {shareState}
           </p>
