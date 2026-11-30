@@ -73,7 +73,7 @@ header{padding:0 max(24px,calc((100% - 1560px)/2))}
 .ett-footer{max-width:1180px;margin-inline:auto;padding-inline:24px}
 @media(max-width:800px){.ett-footer{padding-inline:16px}}
 
-/* Modo paso a paso: un bloque por pantalla, progreso visible y resumen final */
+/* Modo paso a paso: un bloque por pantalla, progreso visible */
 .guided-progress{margin:2px 0 14px}
 .guided-progress-text{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#536276;margin-bottom:6px}
 .guided-progress-text strong{color:#123c69}
@@ -193,3 +193,5 @@ header{padding:0 max(24px,calc((100% - 1560px)/2))}
 .prompt-list-actions{display:flex;flex:none;gap:2px}.prompt-list-actions button{width:28px;height:30px;border-radius:5px;color:var(--text);font-size:18px}.prompt-list-actions button:hover,.prompt-list-actions button:focus-visible{background:var(--bg);outline:2px solid var(--accent-2)}
 
 .help-quick{margin:24px 0}.help-quick h2{margin-bottom:4px}.help-quick>p{color:var(--muted)}.help-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.help-actions button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}.help-actions button:hover,.help-actions button:focus-visible{border-color:var(--accent-2);outline-offset:3px}.help-actions button span{color:var(--muted);line-height:1.45}@media(max-width:640px){.help-actions{grid-template-columns:1fr}}
+
+.workspace.workspace-form-only{grid-template-columns:minmax(0,900px);justify-content:center}

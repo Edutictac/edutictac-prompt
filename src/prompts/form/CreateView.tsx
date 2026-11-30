@@ -12,7 +12,7 @@ import type { Language, PromptTemplate } from '../../types'
 import { CurriculumElementsSelector } from './CurriculumSelector'
 import { FieldControl } from './FieldControl'
 import { PromptEditor } from './PromptEditor'
-import { GuidedSummary, stepHelp, stepTitle } from './GuidedSummary'
+import { stepHelp, stepTitle } from './GuidedSummary'
 import { getTemplateName } from './labels'
 import { templateTip } from '../../templateTips'
 import { preferredInitialValues, reconcileCurriculum } from './defaultFormat'
@@ -61,6 +61,7 @@ export function CreateView({
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [mode, setMode] = useState<FormMode>(defaultFormMode)
   const [stepIndex, setStepIndex] = useState(0)
+  const [showPreview, setShowPreview] = useState(Boolean(prompt))
   const steps = guidedSteps(selected)
   const changeMode = (next: FormMode) => setMode(next)
   useEffect(() => {
@@ -73,6 +74,7 @@ export function CreateView({
     const example = exampleValues(selected.id, language)
     setValues(reconcileCurriculum({ ...preferredInitialValues(selected.id, language), ...example }))
     setPrompt('')
+    setShowPreview(false)
   }
   const [shareState, setShareState] = useState('')
   useEffect(() => setShareState(''), [selected.id])
@@ -99,10 +101,10 @@ export function CreateView({
   }
   const totalSteps = steps.length
   const canGenerateNow = essentialsReady(selected, values) && stepIndex + 1 < totalSteps
-  const atSummary = stepIndex >= totalSteps
   const currentStep = steps[Math.min(stepIndex, totalSteps - 1)]
-  const generateFromSummary = async () => {
+  const generateAndShow = async () => {
     await generate()
+    setShowPreview(true)
     if (window.matchMedia?.('(max-width:800px)').matches)
       window.setTimeout(
         () => document.querySelector('.preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
@@ -142,7 +144,7 @@ export function CreateView({
     setCopyState(copied ? t.useInEduCreaCopied : t.useInEduCreaCopyFailed)
   }
   return (
-    <main className="workspace">
+    <main className={`workspace${showPreview ? '' : ' workspace-form-only'}`}>
       <aside className="form-panel">
         <button className="back" onClick={goHome}>
           ← {t.choose}
@@ -200,59 +202,48 @@ export function CreateView({
           </p>
         )}
         {mode === 'guided' ? (
-          atSummary ? (
-            <GuidedSummary
-              t={t}
-              language={language}
-              selected={selected}
-              values={values}
-              steps={steps}
-              onEdit={setStepIndex}
-            />
-          ) : (
-            <section className="guided-step">
-              <div className="guided-progress">
-                <div className="guided-progress-text">
-                  <strong>
-                    {t.stepOf.replace('{current}', String(stepIndex + 1)).replace('{total}', String(totalSteps))}
-                  </strong>
-                  <span>
-                    {stepIndex + 1 === totalSteps
-                      ? t.lastStep
-                      : t.stepsLeft.replace('{count}', String(totalSteps - stepIndex - 1))}
-                  </span>
-                </div>
-                <div
-                  className="guided-bar"
-                  role="progressbar"
-                  aria-valuemin={1}
-                  aria-valuemax={totalSteps}
-                  aria-valuenow={stepIndex + 1}
-                >
-                  <i style={{ width: `${((stepIndex + 1) / totalSteps) * 100}%` }} />
-                </div>
+          <section className="guided-step">
+            <div className="guided-progress">
+              <div className="guided-progress-text">
+                <strong>
+                  {t.stepOf.replace('{current}', String(stepIndex + 1)).replace('{total}', String(totalSteps))}
+                </strong>
+                <span>
+                  {stepIndex + 1 === totalSteps
+                    ? t.lastStep
+                    : t.stepsLeft.replace('{count}', String(totalSteps - stepIndex - 1))}
+                </span>
               </div>
-              <h2 className="guided-title">{stepTitle(currentStep, t)}</h2>
-              {stepHelp(currentStep, t) && <p className="guided-help">{stepHelp(currentStep, t)}</p>}
-              {currentStep.fields.includes('level') && (
-                <CurriculumElementsSelector t={t} language={language} values={values} setValues={setValues} />
-              )}
-              {currentStep.fields.map((id) => {
-                const field = selected.fields.find((item) => item.id === id)!
-                return (
-                  <FieldControl
-                    key={id}
-                    field={field}
-                    t={t}
-                    language={language}
-                    values={values}
-                    setValues={setValues}
-                    templateId={selected.id}
-                  />
-                )
-              })}
-            </section>
-          )
+              <div
+                className="guided-bar"
+                role="progressbar"
+                aria-valuemin={1}
+                aria-valuemax={totalSteps}
+                aria-valuenow={stepIndex + 1}
+              >
+                <i style={{ width: `${((stepIndex + 1) / totalSteps) * 100}%` }} />
+              </div>
+            </div>
+            <h2 className="guided-title">{stepTitle(currentStep, t)}</h2>
+            {stepHelp(currentStep, t) && <p className="guided-help">{stepHelp(currentStep, t)}</p>}
+            {currentStep.fields.includes('level') && (
+              <CurriculumElementsSelector t={t} language={language} values={values} setValues={setValues} />
+            )}
+            {currentStep.fields.map((id) => {
+              const field = selected.fields.find((item) => item.id === id)!
+              return (
+                <FieldControl
+                  key={id}
+                  field={field}
+                  t={t}
+                  language={language}
+                  values={values}
+                  setValues={setValues}
+                  templateId={selected.id}
+                />
+              )
+            })}
+          </section>
         ) : (
           <>
             <CurriculumElementsSelector t={t} language={language} values={values} setValues={setValues} />
@@ -273,37 +264,30 @@ export function CreateView({
         <p className="warning">ⓘ {t.warning}</p>
         <div className="actions">
           {mode === 'guided' ? (
-            atSummary ? (
-              <>
-                <button className="primary" onClick={generateFromSummary}>
-                  {t.generate}
+            <>
+              <button
+                className="primary"
+                onClick={stepIndex + 1 === totalSteps ? generateAndShow : () => setStepIndex((index) => index + 1)}
+              >
+                {stepIndex + 1 === totalSteps ? t.generate : t.next}
+              </button>
+              {canGenerateNow && (
+                <button
+                  type="button"
+                  className="secondary generate-now"
+                  onClick={() => {
+                    void generateAndShow()
+                  }}
+                >
+                  ⚡ {t.generateNow}
                 </button>
-                <button className="secondary" onClick={() => setStepIndex(totalSteps - 1)}>
+              )}
+              {stepIndex > 0 && (
+                <button className="secondary" onClick={() => setStepIndex((index) => index - 1)}>
                   {t.back}
                 </button>
-              </>
-            ) : (
-              <>
-                <button className="primary" onClick={() => setStepIndex((index) => Math.min(index + 1, totalSteps))}>
-                  {stepIndex + 1 === totalSteps ? t.seeSummary : t.next}
-                </button>
-                {canGenerateNow && (
-                  <button
-                    type="button"
-                    className="secondary generate-now"
-                    onClick={() => {
-                      setStepIndex(totalSteps)
-                      generateFromSummary()
-                    }}
-                  >
-                    ⚡ {t.generateNow}
-                  </button>
-                )}
-                {stepIndex > 0 && (
-                  <button className="secondary" onClick={() => setStepIndex((index) => index - 1)}>
-                    {t.back}
-                  </button>
-                )}
+              )}
+              {stepIndex + 1 < totalSteps && (
                 <button
                   type="button"
                   className="skip-link"
@@ -311,113 +295,127 @@ export function CreateView({
                 >
                   {t.skip}
                 </button>
-              </>
-            )
+              )}
+            </>
           ) : (
             <>
-              <button className="primary" onClick={generate}>
+              <button className="primary" onClick={generateAndShow}>
                 {t.generate}
               </button>
-              <button className="secondary" onClick={clear}>
+              <button
+                className="secondary"
+                onClick={() => {
+                  clear()
+                  setShowPreview(false)
+                }}
+              >
                 {t.clear}
               </button>
             </>
           )}
         </div>
       </aside>
-      <section className={`preview${isFullscreen ? ' is-fullscreen' : ''}`}>
-        <div className="preview-head">
-          <div>
-            <p className="eyebrow">{t.preview}</p>
-            <h2>{getTemplateName(selected.id, t)}</h2>
-            <small>{t.editableHint}</small>
+      {showPreview && (
+        <section className={`preview${isFullscreen ? ' is-fullscreen' : ''}`}>
+          <div className="preview-head">
+            <div>
+              <p className="eyebrow">{t.preview}</p>
+              <h2>{getTemplateName(selected.id, t)}</h2>
+              <small>{t.editableHint}</small>
+            </div>
+            <div className="preview-tools">
+              <span className="status-dot">{t.localStatus}</span>
+              <button
+                className="secondary"
+                onClick={() => setIsFullscreen((value) => !value)}
+                aria-label={isFullscreen ? t.exitFullscreen : t.fullscreen}
+              >
+                {isFullscreen ? '↙' : '↗'} {isFullscreen ? t.exitFullscreen : t.fullscreen}
+              </button>
+            </div>
           </div>
-          <div className="preview-tools">
-            <span className="status-dot">{t.localStatus}</span>
+          <PromptEditor value={prompt} onChange={setPrompt} t={t} />
+          <div className="preview-actions">
             <button
               className="secondary"
-              onClick={() => setIsFullscreen((value) => !value)}
-              aria-label={isFullscreen ? t.exitFullscreen : t.fullscreen}
+              onClick={async () => setCopyState((await copyPrompt(prompt)) ? t.copied : t.copyFailed)}
             >
-              {isFullscreen ? '↙' : '↗'} {isFullscreen ? t.exitFullscreen : t.fullscreen}
+              {t.copy}
             </button>
+            {showEduCreaButton && (
+              <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
+                {t.useInEduCrea}
+              </button>
+            )}
+            {copyState && (
+              <span className="copy-status" role="status">
+                {copyState}
+              </span>
+            )}
+            {editingTitle ? (
+              <>
+                <button className="primary" disabled={!prompt} onClick={update}>
+                  {t.update}
+                </button>
+                <button className="secondary" disabled={!prompt} onClick={() => setModal(true)}>
+                  {t.saveAsNew}
+                </button>
+              </>
+            ) : (
+              <button className="primary" disabled={!prompt} onClick={() => setModal(true)}>
+                {t.save}
+              </button>
+            )}
           </div>
-        </div>
-        <PromptEditor value={prompt} onChange={setPrompt} t={t} />
-        <div className="preview-actions">
-          <button
-            className="secondary"
-            onClick={async () => setCopyState((await copyPrompt(prompt)) ? t.copied : t.copyFailed)}
-          >
-            {t.copy}
-          </button>
-          {showEduCreaButton && (
-            <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
-              {t.useInEduCrea}
-            </button>
+          {editingTitle && (
+            <p className="editing-label">
+              {t.editing} <strong>{editingTitle}</strong>
+            </p>
           )}
-          {copyState && (
-            <span className="copy-status" role="status">
-              {copyState}
-            </span>
-          )}
-          {editingTitle ? (
-            <>
-              <button className="primary" disabled={!prompt} onClick={update}>
-                {t.update}
-              </button>
-              <button className="secondary" disabled={!prompt} onClick={() => setModal(true)}>
-                {t.saveAsNew}
-              </button>
-            </>
-          ) : (
-            <button className="primary" disabled={!prompt} onClick={() => setModal(true)}>
-              {t.save}
-            </button>
-          )}
-        </div>
-        {editingTitle && (
-          <p className="editing-label">
-            {t.editing} <strong>{editingTitle}</strong>
-          </p>
-        )}
-        {prompt && (
-          <div className="after-prompt">
-            {continuationTargets(selected).length > 0 && (
+          {prompt && (
+            <div className="after-prompt">
+              {continuationTargets(selected).length > 0 && (
+                <div className="follow-ups">
+                  <p className="eyebrow">{t.continueActivity}</p>
+                  <small>{t.continueActivityHint}</small>
+                  <div className="follow-up-list">
+                    {continuationTargets(selected).map((id) => (
+                      <button type="button" key={id} onClick={() => continueWith(id)}>
+                        {id === 'rubric' ? t.createRubric : t.prepareEvidence}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="ai-launch">
+                <p className="eyebrow">{t.openIn}</p>
+                <AiButtons
+                  t={t}
+                  prompt={prompt}
+                  aiTool={values.aiTool}
+                  copyPrompt={copyPrompt}
+                  onStatus={setCopyState}
+                />
+              </div>
               <div className="follow-ups">
-                <p className="eyebrow">{t.continueActivity}</p>
-                <small>{t.continueActivityHint}</small>
+                <p className="eyebrow">{t.followUps}</p>
+                <small>{t.followUpsHint}</small>
                 <div className="follow-up-list">
-                  {continuationTargets(selected).map((id) => (
-                    <button type="button" key={id} onClick={() => continueWith(id)}>
-                      {id === 'rubric' ? t.createRubric : t.prepareEvidence}
+                  {followUps(selected.id, selected.category, language).map((text) => (
+                    <button
+                      type="button"
+                      key={text}
+                      onClick={async () => setCopyState((await copyPrompt(text)) ? t.followUpCopied : t.copyFailed)}
+                    >
+                      {text}
                     </button>
                   ))}
                 </div>
               </div>
-            )}
-            <div className="ai-launch">
-              <p className="eyebrow">{t.openIn}</p>
-              <AiButtons t={t} prompt={prompt} aiTool={values.aiTool} copyPrompt={copyPrompt} onStatus={setCopyState} />
             </div>
-            <div className="follow-ups">
-              <p className="eyebrow">{t.followUps}</p>
-              <small>{t.followUpsHint}</small>
-              <div className="follow-up-list">
-                {followUps(selected.id, selected.category, language).map((text) => (
-                  <button
-                    type="button"
-                    key={text}
-                    onClick={async () => setCopyState((await copyPrompt(text)) ? t.followUpCopied : t.copyFailed)}
-                  >
-                    {text}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </section>
+          )}
+        </section>
+      )}
     </main>
   )
 }

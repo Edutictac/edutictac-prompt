@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0 — 2026-11-30
+
+- El editor aparece al generar el prompt y el modo paso a paso genera directamente desde el último bloque, sin pantalla de resumen.
+
 ## 1.9.0 — 2026-11-30
 
 - Con la sesión de EduTicTac iniciada, toda la Configuración viaja con la cuenta: perfil curricular, formato predeterminado, IA preferida, idioma y tema se aplican en cualquier dispositivo. Requiere `edutictac-prompt-api` con preferencias genéricas.

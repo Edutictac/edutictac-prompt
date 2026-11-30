@@ -73,12 +73,9 @@ it('recorre el formulario bloque a bloque, deja saltar pasos y genera desde el r
     await user.click(screen.getByRole('button', { name: 'Saltar' }))
   }
 
-  await user.click(screen.getByRole('button', { name: 'Ver resumen' }))
-  expect(screen.getByRole('heading', { name: 'Resumen del prompt', level: 2 })).toBeTruthy()
-  expect(screen.getByText('Primaria')).toBeTruthy()
-
-  await user.click(screen.getByRole('button', { name: 'Texto original' }))
+  expect(screen.queryByRole('button', { name: 'Texto original' })).toBeNull()
   await user.click(screen.getByRole('button', { name: 'Generar prompt' }))
+  await user.click(await screen.findByRole('button', { name: 'Texto original' }))
   const preview = screen.getByRole('textbox', { name: 'Vista previa del prompt' }) as HTMLTextAreaElement
   expect(preview.value).toContain('Primaria')
   expect(preview.value).toContain('Cultura científica · Iniciación a la actividad científica')
@@ -125,8 +122,8 @@ it('ofrece «Generar ya» al rellenar nivel y tema, y genera sin recorrer el res
   expect(screen.queryByRole('button', { name: /Generar ya/ })).toBeNull()
   await user.click(screen.getByRole('button', { name: 'Siguiente' }))
   await user.type(screen.getByRole('textbox', { name: /Tema/ }), 'El ciclo del agua')
-  await user.click(screen.getByRole('button', { name: 'Texto original' }))
   await user.click(screen.getByRole('button', { name: /Generar ya/ }))
+  await user.click(await screen.findByRole('button', { name: 'Texto original' }))
   await waitFor(() =>
     expect((screen.getByRole('textbox', { name: /prompt/i }) as HTMLTextAreaElement).value).toContain(
       'El ciclo del agua',

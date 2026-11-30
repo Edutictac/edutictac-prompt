@@ -4,12 +4,21 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.8.1'
+export const newsVersion = '1.10.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'prompt-coach',
+    text: {
+      es: 'Crear prompts es más sencillo: el editor aparece al generarlos y ya no hay un paso de resumen.',
+      'ca-valencia': 'Crear prompts és més senzill: l’editor apareix en generar-los i ja no hi ha un pas de resum.',
+      ca: 'Crear prompts és més senzill: l’editor apareix en generar-los i ja no hi ha un pas de resum.',
+      en: 'Creating prompts is simpler: the editor appears after generation, with no summary step.',
+    },
+  },
   {
     templateId: 'expression-options',
     text: {

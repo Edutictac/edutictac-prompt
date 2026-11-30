@@ -93,7 +93,6 @@ describe('recorridos de la biblioteca', () => {
       if (!next) break
       await user.click(next)
     }
-    await user.click(screen.getByRole('button', { name: 'Ver resumen' }))
     await user.click(screen.getByRole('button', { name: 'Generar prompt' }))
     const saveButton = await screen.findByRole('button', { name: 'Guardar' })
     await waitFor(() => expect((saveButton as HTMLButtonElement).disabled).toBe(false))
