@@ -24,8 +24,8 @@ it('abre LaTeX por enlace, carga un ejemplo y pide fórmulas renderizadas para e
   const destination = screen.getByRole('textbox', { name: 'Editor de destino' })
   await user.clear(destination)
   await user.type(destination, 'Word 365')
-  await user.click(screen.getByRole('button', { name: 'Texto original' }))
   await user.click(screen.getByRole('button', { name: 'Generar prompt' }))
+  await user.click(await screen.findByRole('button', { name: 'Texto original' }))
   await waitFor(() => {
     const prompt = (screen.getByRole('textbox', { name: 'Vista previa del prompt' }) as HTMLTextAreaElement).value
     expect(prompt).toContain('Editor de destino: Word 365')
