@@ -1,4 +1,5 @@
 import type { Language } from './types'
+import { notifyPreferenceChange } from './app/preferenceEvents'
 
 // Asistentes en los que se puede abrir el prompt. Los que aceptan el texto en
 // el enlace lo reciben ya escrito; en el resto se copia y se abre la web para
@@ -35,13 +36,16 @@ export function explicitAiTarget(): string {
     return ''
   }
 }
-export function setPreferredAiTarget(id: string) {
+export function setPreferredAiTarget(id: string, source: 'user' | 'remote' = 'user') {
   try {
     if (aiTargets.some((target) => target.id === id)) localStorage.setItem(preferredTargetKey, id)
     else localStorage.removeItem(preferredTargetKey)
   } catch {
     /* preferencia opcional */
   }
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new CustomEvent('prompt:preferred-ai', { detail: { source } }))
+  if (source === 'user') notifyPreferenceChange('preferredAi', explicitAiTarget())
 }
 export function lastAiTarget(): string {
   try {

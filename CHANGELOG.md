@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — 2026-11-30
+
+- Con la sesión de EduTicTac iniciada, toda la Configuración viaja con la cuenta: perfil curricular, formato predeterminado, IA preferida, idioma y tema se aplican en cualquier dispositivo. Requiere `edutictac-prompt-api` con preferencias genéricas.
+
 ## 1.8.1 — 2026-11-29
 
 - Se oculta temporalmente el botón «Usar en EduCrea» del formulario de prompts.

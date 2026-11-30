@@ -1,3 +1,4 @@
+import type { PreferenceName, PreferenceValues } from './app/preferenceEvents'
 import type { SavedPrompt } from './types'
 
 const API_URL = (import.meta.env.VITE_PROMPT_API_URL || '').replace(/\/$/, '')
@@ -40,9 +41,9 @@ export const putRemotePrompt = (prompt: SavedPrompt) =>
 export const deleteRemotePrompt = (id: string) =>
   apiRequest<void>(`/api/prompts/${encodeURIComponent(id)}`, { method: 'DELETE' })
 
-export const getPreferences = () => apiRequest<{ defaultOutputFormat: string | null }>('/api/preferences')
-export const putPreferences = (format: string) =>
-  apiRequest<{ defaultOutputFormat: string }>('/api/preferences', {
+export const getPreferences = () => apiRequest<Partial<Record<PreferenceName, string | null>>>('/api/preferences')
+export const putPreferences = (values: PreferenceValues) =>
+  apiRequest<PreferenceValues>('/api/preferences', {
     method: 'PUT',
-    body: JSON.stringify({ defaultOutputFormat: format }),
+    body: JSON.stringify(values),
   })

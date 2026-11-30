@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ThemeMode } from '../app/usePreferences'
-import { getFormatSyncStatus } from '../app/useDefaultFormatSync'
+import { getPreferenceSyncStatus, preferenceSyncEvent } from '../app/useAccountPreferencesSync'
 import { valencianProfiles } from '../curriculum'
 import { aiTargets, explicitAiTarget, setPreferredAiTarget } from '../followUps'
 import { localizeOption } from '../optionLocales'
@@ -33,20 +33,35 @@ export function SettingsView({
   const [format, setFormat] = useState(readDefaultFormat)
   const [profile, setProfile] = useState(readDefaultCurriculum)
   const [ai, setAi] = useState(explicitAiTarget)
-  const [status, setStatus] = useState(getFormatSyncStatus)
+  const [status, setStatus] = useState(getPreferenceSyncStatus)
   useEffect(() => {
-    const refresh = () => setFormat(readDefaultFormat())
-    const sync = () => setStatus(getFormatSyncStatus())
-    window.addEventListener('prompt:default-format', refresh)
-    window.addEventListener('prompt:format-sync', sync)
+    // Los valores pueden llegar de la cuenta mientras la pantalla está abierta.
+    const refresh = () => {
+      setFormat(readDefaultFormat())
+      setProfile(readDefaultCurriculum())
+      setAi(explicitAiTarget())
+    }
+    const sync = () => setStatus(getPreferenceSyncStatus())
+    const events = ['prompt:default-format', 'prompt:default-curriculum', 'prompt:preferred-ai']
+    events.forEach((name) => window.addEventListener(name, refresh))
+    window.addEventListener(preferenceSyncEvent, sync)
     return () => {
-      window.removeEventListener('prompt:default-format', refresh)
-      window.removeEventListener('prompt:format-sync', sync)
+      events.forEach((name) => window.removeEventListener(name, refresh))
+      window.removeEventListener(preferenceSyncEvent, sync)
     }
   }, [])
   return (
     <main className="page settings-page">
       <h1>{t.settings}</h1>
+      <p className="settings-status" role="status">
+        {status === 'error'
+          ? t.defaultFormatSyncFailed
+          : status === 'syncing'
+            ? t.defaultFormatSyncing
+            : status === 'synced'
+              ? t.defaultFormatAccount
+              : t.defaultFormatLocal}
+      </p>
       <section className="settings-panel" aria-labelledby="creation-preferences">
         <h2 id="creation-preferences">{t.creationPreferences}</h2>
         <label htmlFor="default-curriculum">{t.defaultCurriculum}</label>
@@ -83,15 +98,6 @@ export function SettingsView({
             </option>
           ))}
         </select>
-        <p className="settings-status" role="status">
-          {status === 'error'
-            ? t.defaultFormatSyncFailed
-            : status === 'syncing'
-              ? t.defaultFormatSyncing
-              : status === 'synced'
-                ? t.defaultFormatAccount
-                : t.defaultFormatLocal}
-        </p>
         <label htmlFor="preferred-ai">{t.preferredAi}</label>
         <p>{t.preferredAiHint}</p>
         <select

@@ -49,7 +49,7 @@ El plan de refactor gradual y su seguimiento están en [docs/PLAN-REFACTOR.md](d
 - La portada mostra l’enllaç curt **prompt.edutictac.es** davall del botó «Crea», pensat per a projectar-lo o escriure’l a l’aula.
 - Proves automatitzades: **352** en la PWA i **28** en l’API.
 - El formulari ofereix els modes **pas a pas** (per blocs, amb progrés i resum final) i **avançat** (tots els camps).
-- Configuració permet triar un perfil curricular CV-LOMLOE de partida; les competències, criteris i sabers disponibles es trien en cada prompt. El perfil i la IA preferida es guarden en el navegador; el format predeterminat també es pot sincronitzar amb el compte.
+- Configuració permet triar un perfil curricular CV-LOMLOE de partida; les competències, criteris i sabers disponibles es trien en cada prompt. Amb la sessió iniciada, el perfil curricular, el format predeterminat, la IA preferida, l’idioma i el tema es guarden en el compte (`GET/PUT /api/preferences`, escriptura parcial) i s’apliquen en tots els dispositius; sense sessió es queden en el navegador. Les eines recents són sempre locals.
 - La categoria d’avaluació inclou rúbriques, escales de valoració, llistes de coteig, observació sistemàtica, portafolis, produccions, proves escrites, productes i exposicions.
 - Cada publicació de la PWA actualitza la versió de Workbox del `sw.js` i inclou un avís perquè la persona usuària puga actualitzar l’aplicació.
 

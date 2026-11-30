@@ -3,6 +3,7 @@ import { initialValues } from './values'
 import { valencianProfiles } from '../../curriculum'
 import { translations } from '../../locales'
 import type { Language } from '../../types'
+import { notifyPreferenceChange } from '../../app/preferenceEvents'
 
 const storageKey = 'edutictac-default-output-format'
 export const availableDefaultFormats = [
@@ -29,6 +30,7 @@ export function writeDefaultFormat(format: string, source: 'user' | 'remote' = '
     // La aplicación sigue funcionando si el navegador bloquea el almacenamiento.
   }
   window.dispatchEvent(new CustomEvent('prompt:default-format', { detail: { format, source, previous } }))
+  if (source === 'user') notifyPreferenceChange('defaultOutputFormat', readDefaultFormat())
 }
 
 const curriculumKey = 'edutictac-default-curriculum-profile'
@@ -40,7 +42,7 @@ export function readDefaultCurriculum(): string {
     return ''
   }
 }
-export function writeDefaultCurriculum(id: string): void {
+export function writeDefaultCurriculum(id: string, source: 'user' | 'remote' = 'user'): void {
   const previous = readDefaultCurriculum()
   try {
     if (valencianProfiles.some((profile) => profile.id === id)) localStorage.setItem(curriculumKey, id)
@@ -48,7 +50,8 @@ export function writeDefaultCurriculum(id: string): void {
   } catch {
     /* El ajuste es opcional. */
   }
-  window.dispatchEvent(new CustomEvent('prompt:default-curriculum', { detail: { previous } }))
+  window.dispatchEvent(new CustomEvent('prompt:default-curriculum', { detail: { previous, source } }))
+  if (source === 'user') notifyPreferenceChange('defaultCurriculum', readDefaultCurriculum())
 }
 
 export function preferredInitialValues(

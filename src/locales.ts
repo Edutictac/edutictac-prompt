@@ -50,8 +50,9 @@ export const translations: Record<Language, Record<string, string>> = {
     creationPreferences: 'Preferencias de creación',
     settingsFormatDescription:
       'Elige el formato que se seleccionará al abrir una herramienta compatible. Puedes cambiar el formato de cada prompt en su formulario. Si una herramienta no lo admite, utilizará el suyo. La preferencia se guarda en este navegador y, si inicias sesión, también en tu cuenta.',
-    defaultFormatLocal: 'Guardado en este navegador.',
-    defaultFormatAccount: 'Guardado en tu cuenta.',
+    defaultFormatLocal:
+      'La configuración se guarda en este navegador. Inicia sesión para usarla en otros dispositivos.',
+    defaultFormatAccount: 'La configuración se guarda en tu cuenta y se aplica en todos tus dispositivos.',
     defaultFormatSyncing: 'Sincronizando con tu cuenta…',
     continueActivity: 'Continuar con esta actividad',
     continueActivityHint:
@@ -59,7 +60,7 @@ export const translations: Record<Language, Record<string, string>> = {
     prepareEvidence: 'Preparar evidencias',
     createRubric: 'Crear rúbrica',
     defaultFormatSyncFailed:
-      'No se ha podido sincronizar el formato con tu cuenta. Se conserva en este navegador y se reintentará al recuperar la conexión.',
+      'No se ha podido sincronizar la configuración con tu cuenta. Se conserva en este navegador y se reintentará al recuperar la conexión.',
     defaultOutputFormat: 'Formato predeterminado',
     defaultOutputFormatHint: 'Se guarda en este navegador y se aplica cuando la herramienta lo admite.',
     defaultOutputFormatNone: 'Usar el de cada herramienta',
@@ -182,8 +183,9 @@ export const translations: Record<Language, Record<string, string>> = {
     creationPreferences: 'Preferències de creació',
     settingsFormatDescription:
       'Tria el format que se seleccionarà en obrir una ferramenta compatible. Pots canviar el format de cada prompt en el formulari. Si una ferramenta no l’admet, usarà el seu. La preferència es guarda en este navegador i, si inicies sessió, també en el teu compte.',
-    defaultFormatLocal: 'Guardat en este navegador.',
-    defaultFormatAccount: 'Guardat en el teu compte.',
+    defaultFormatLocal:
+      'La configuració es guarda en este navegador. Inicia la sessió per a usar-la en altres dispositius.',
+    defaultFormatAccount: 'La configuració es guarda en el teu compte i s’aplica en tots els teus dispositius.',
     defaultFormatSyncing: 'Sincronitzant amb el teu compte…',
     continueActivity: 'Continuar amb esta activitat',
     continueActivityHint:
@@ -191,7 +193,7 @@ export const translations: Record<Language, Record<string, string>> = {
     prepareEvidence: 'Preparar evidències',
     createRubric: 'Crear rúbrica',
     defaultFormatSyncFailed:
-      'No s’ha pogut sincronitzar el format amb el teu compte. Es conserva en este navegador i es tornarà a intentar quan torne la connexió.',
+      'No s’ha pogut sincronitzar la configuració amb el teu compte. Es conserva en este navegador i es tornarà a intentar quan torne la connexió.',
     defaultOutputFormat: 'Format predeterminat',
     defaultOutputFormatHint: 'Es guarda en este navegador i s’aplica quan la ferramenta l’admet.',
     defaultOutputFormatNone: 'Usa el de cada ferramenta',
@@ -313,8 +315,9 @@ export const translations: Record<Language, Record<string, string>> = {
     creationPreferences: 'Preferències de creació',
     settingsFormatDescription:
       'Tria el format que se seleccionarà en obrir una eina compatible. Pots canviar el format de cada prompt al formulari. Si una eina no l’admet, farà servir el seu. La preferència es desa en aquest navegador i, si inicies sessió, també al teu compte.',
-    defaultFormatLocal: 'Desat en aquest navegador.',
-    defaultFormatAccount: 'Desat al teu compte.',
+    defaultFormatLocal:
+      'La configuració es desa en aquest navegador. Inicia la sessió per fer-la servir en altres dispositius.',
+    defaultFormatAccount: 'La configuració es desa al teu compte i s’aplica a tots els teus dispositius.',
     defaultFormatSyncing: 'Sincronitzant amb el teu compte…',
     continueActivity: 'Continuar amb aquesta activitat',
     continueActivityHint:
@@ -322,7 +325,7 @@ export const translations: Record<Language, Record<string, string>> = {
     prepareEvidence: 'Preparar evidències',
     createRubric: 'Crear rúbrica',
     defaultFormatSyncFailed:
-      'No s’ha pogut sincronitzar el format amb el teu compte. Es conserva en aquest navegador i es tornarà a intentar quan torni la connexió.',
+      'No s’ha pogut sincronitzar la configuració amb el teu compte. Es conserva en aquest navegador i es tornarà a intentar quan torni la connexió.',
     defaultOutputFormat: 'Format predeterminat',
     defaultOutputFormatHint: 'Es desa en aquest navegador i s’aplica quan l’eina l’admet.',
     defaultOutputFormatNone: 'Fes servir el de cada eina',
@@ -445,8 +448,8 @@ export const translations: Record<Language, Record<string, string>> = {
     creationPreferences: 'Creation preferences',
     settingsFormatDescription:
       'Choose the format selected when opening a compatible tool. You can change the format for each prompt in its form. If a tool does not support it, its own default is used. The preference is saved in this browser and, when signed in, in your account too.',
-    defaultFormatLocal: 'Saved in this browser.',
-    defaultFormatAccount: 'Saved to your account.',
+    defaultFormatLocal: 'Settings are saved in this browser. Sign in to use them on other devices.',
+    defaultFormatAccount: 'Settings are saved to your account and apply on all your devices.',
     defaultFormatSyncing: 'Syncing with your account…',
     continueActivity: 'Continue with this activity',
     continueActivityHint:
@@ -454,7 +457,7 @@ export const translations: Record<Language, Record<string, string>> = {
     prepareEvidence: 'Prepare evidence',
     createRubric: 'Create rubric',
     defaultFormatSyncFailed:
-      'Could not sync the format to your account. It is saved in this browser and will retry when the connection returns.',
+      'Could not sync your settings to your account. They are saved in this browser and will retry when the connection returns.',
     defaultOutputFormat: 'Default output format',
     defaultOutputFormatHint: 'Saved in this browser and applied when the tool supports it.',
     defaultOutputFormatNone: 'Use each tool’s default',
