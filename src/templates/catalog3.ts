@@ -119,7 +119,7 @@ export const catalog3: PromptTemplate[] = [
         ],
       },
       { id: 'questionCount', type: 'select', options: ['4', '6', '8', '10'] },
-      { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown'] },
+      { id: 'outputFormat', type: 'select', options: ['Texto', 'Markdown', 'DOCX'] },
     ],
   },
   {

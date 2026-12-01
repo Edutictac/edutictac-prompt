@@ -7,6 +7,18 @@ import { CLASSROOM_PURPOSE } from './criticalAnalysis'
 const languages: Language[] = ['es', 'ca-valencia', 'ca', 'en']
 const byId = (id: string) => templates.find((item) => item.id === id)!
 
+describe('ficha editable con imágenes', () => {
+  it.each(languages)('incluye la alternativa de subir imágenes solo para DOCX en %s', (language) => {
+    const plain = generatePrompt(byId('worksheet'), { topic: 'Agua', outputFormat: 'Texto' }, language)
+    const docx = generatePrompt(byId('worksheet'), { topic: 'Agua', outputFormat: 'DOCX' }, language)
+    const upload =
+      language === 'es' ? 'suba al chat' : language === 'en' ? 'upload the images to the chat' : 'puge al xat'
+    expect(docx).toContain(upload)
+    expect(docx).toContain('Microsoft Copilot')
+    expect(plain).not.toContain(upload)
+  })
+})
+
 describe('ejemplo de referencia', () => {
   it('se ofrece en todas las herramientas salvo el asistente de prompts', () => {
     for (const template of templates)
