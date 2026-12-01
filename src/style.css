@@ -195,3 +195,31 @@ header{padding:0 max(24px,calc((100% - 1560px)/2))}
 .help-quick{margin:24px 0}.help-quick h2{margin-bottom:4px}.help-quick>p{color:var(--muted)}.help-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.help-actions button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}.help-actions button:hover,.help-actions button:focus-visible{border-color:var(--accent-2);outline-offset:3px}.help-actions button span{color:var(--muted);line-height:1.45}@media(max-width:640px){.help-actions{grid-template-columns:1fr}}
 
 .workspace.workspace-form-only{grid-template-columns:minmax(0,900px);justify-content:center}
+
+/* El documento es la única zona de desplazamiento en la vista normal. */
+.workspace { align-items: start; }
+.preview { min-width: 0; min-height: 0; scroll-margin-top: 120px; }
+.form-panel { scroll-margin-top: 120px; }
+.prompt-visual { max-height: none; overflow: visible; }
+.prompt-edit-area .prompt-editor { height: auto; min-height: 400px; overflow: hidden; resize: none; }
+.preview-head { align-items: start; flex-wrap: wrap; }
+.preview h2 { font-size: 23px; }
+.preview-head .eyebrow { margin-bottom: 4px; }
+.preview-actions { flex-wrap: wrap; align-items: center; }
+.workspace-jump { display: none; color: var(--accent-2, #123c69); font-size: 14px; font-weight: 600; margin-top: 14px; }
+@media (min-width: 1400px) {
+  .preview { position: static; max-height: none; overflow: visible; }
+  .preview .prompt-editor { height: auto; }
+}
+@media (max-width: 800px) {
+  .workspace-jump { display: inline-block; }
+  .preview-head { gap: 12px; }
+  .preview-tools { flex-wrap: wrap; }
+}
+/* En pantalla completa se desplaza el panel entero, con las acciones arriba. */
+.preview.is-fullscreen { display: block; min-height: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.preview.is-fullscreen .prompt-edit-area { display: block; }
+.preview.is-fullscreen .prompt-visual { overflow: visible; min-height: 400px; }
+.preview.is-fullscreen .prompt-editor { min-height: 400px; }
+.preview.is-fullscreen .preview-actions { position: sticky; top: -26px; z-index: 1; background: var(--panel, #fff); padding: 10px 0; }
+.modal-backdrop { z-index: 40; }

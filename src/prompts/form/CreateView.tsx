@@ -59,6 +59,14 @@ export function CreateView({
 }) {
   const [copyState, setCopyState] = useState('')
   const [isFullscreen, setIsFullscreen] = useState(false)
+  useEffect(() => {
+    if (!isFullscreen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.querySelector('.modal-backdrop')) setIsFullscreen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isFullscreen])
   const [mode, setMode] = useState<FormMode>(defaultFormMode)
   const [stepIndex, setStepIndex] = useState(0)
   const [showPreview, setShowPreview] = useState(Boolean(prompt))
@@ -145,7 +153,7 @@ export function CreateView({
   }
   return (
     <main className={`workspace${showPreview ? '' : ' workspace-form-only'}`}>
-      <aside className="form-panel">
+      <aside className="form-panel" id="prompt-form">
         <button className="back" onClick={goHome}>
           ← {t.choose}
         </button>
@@ -261,6 +269,15 @@ export function CreateView({
           </>
         )}
         {mode === 'guided' && canGenerateNow && <p className="generate-now-hint">⚡ {t.generateNowHint}</p>}
+        {showPreview && (
+          <button
+            type="button"
+            className="workspace-jump"
+            onClick={() => document.getElementById('prompt-result')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            ↓ {t.preview}
+          </button>
+        )}
         <p className="warning">ⓘ {t.warning}</p>
         <div className="actions">
           {mode === 'guided' ? (
@@ -316,7 +333,7 @@ export function CreateView({
         </div>
       </aside>
       {showPreview && (
-        <section className={`preview${isFullscreen ? ' is-fullscreen' : ''}`}>
+        <section id="prompt-result" className={`preview${isFullscreen ? ' is-fullscreen' : ''}`}>
           <div className="preview-head">
             <div>
               <p className="eyebrow">{t.preview}</p>
@@ -334,7 +351,6 @@ export function CreateView({
               </button>
             </div>
           </div>
-          <PromptEditor value={prompt} onChange={setPrompt} t={t} />
           <div className="preview-actions">
             <button
               className="secondary"
@@ -367,6 +383,17 @@ export function CreateView({
               </button>
             )}
           </div>
+          {!isFullscreen && (
+            <button
+              type="button"
+              className="workspace-jump"
+              onClick={() => document.getElementById('prompt-form')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              ↑{' '}
+              {language === 'en' ? 'Back to form' : language === 'es' ? 'Volver al formulario' : 'Tornar al formulari'}
+            </button>
+          )}
+          <PromptEditor value={prompt} onChange={setPrompt} t={t} />
           {editingTitle && (
             <p className="editing-label">
               {t.editing} <strong>{editingTitle}</strong>

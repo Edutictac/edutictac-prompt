@@ -32,6 +32,7 @@ function AutoTextarea({ text, label, onChange }: { text: string; label: string; 
 
 export function PromptEditor({ value, onChange, t }: Props) {
   const [mode, setMode] = useState<'visual' | 'source'>('visual')
+  const sourceRef = useRef<HTMLTextAreaElement>(null)
   const [blocks, setBlocks] = useState<PromptBlock[] | null>(() => parsePromptBlocks(value))
   const lastSent = useRef(value)
   useEffect(() => {
@@ -41,6 +42,18 @@ export function PromptEditor({ value, onChange, t }: Props) {
     }
   }, [value])
   const showSource = mode === 'source' || blocks === null || !value
+  useLayoutEffect(() => {
+    const input = sourceRef.current
+    if (!input || !showSource) return
+    const resize = () => {
+      input.style.height = 'auto'
+      input.style.height = `${input.scrollHeight}px`
+    }
+    resize()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize)
+    observer?.observe(input.parentElement!)
+    return () => observer?.disconnect()
+  }, [value, showSource])
   const update = (index: number, text: string) => {
     if (!blocks) return
     const next = blocks.map((block, i) => (i === index ? { ...block, text } : block))
@@ -103,6 +116,7 @@ export function PromptEditor({ value, onChange, t }: Props) {
       )}
       {showSource ? (
         <textarea
+          ref={sourceRef}
           className="prompt-editor"
           aria-label={t.preview}
           value={value}
