@@ -20,15 +20,6 @@ export const news: NewsItem[] = [
     },
   },
   {
-    templateId: 'prompt-coach',
-    text: {
-      es: 'Crear prompts es más sencillo: el editor aparece al generarlos y ya no hay un paso de resumen.',
-      'ca-valencia': 'Crear prompts és més senzill: l’editor apareix en generar-los i ja no hi ha un pas de resum.',
-      ca: 'Crear prompts és més senzill: l’editor apareix en generar-los i ja no hi ha un pas de resum.',
-      en: 'Creating prompts is simpler: the editor appears after generation, with no summary step.',
-    },
-  },
-  {
     templateId: 'expression-options',
     text: {
       es: 'Propón alternativas para demostrar los mismos aprendizajes con criterios comunes.',
