@@ -16,6 +16,7 @@ import { stepHelp, stepTitle } from './GuidedSummary'
 import { getTemplateName } from './labels'
 import { templateTip } from '../../templateTips'
 import { preferredInitialValues, reconcileCurriculum } from './defaultFormat'
+import { hasDraftContent } from './hasDraftContent'
 
 type FormMode = 'advanced' | 'guided'
 
@@ -77,7 +78,7 @@ export function CreateView({
     setMode(defaultFormMode)
   }, [selected.id])
   const loadExample = () => {
-    const filled = Object.entries(values).some(([key, value]) => key !== 'outputFormat' && value.trim())
+    const filled = hasDraftContent(selected.id, values, prompt, language)
     if (filled && !window.confirm(t.loadExampleConfirm)) return
     const example = exampleValues(selected.id, language)
     setValues(reconcileCurriculum({ ...preferredInitialValues(selected.id, language), ...example }))

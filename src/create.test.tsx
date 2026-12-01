@@ -114,6 +114,32 @@ it('comparte la herramienta con los datos rellenados y el enlace la reabre igual
   expect(location.hash).toBe('#template/worksheet')
 })
 
+it('confirma antes de sustituir un borrador por un ejemplo', async () => {
+  const user = userEvent.setup()
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  history.replaceState(null, '', '/#template/worksheet')
+  render(<App />)
+  await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+  await user.type(screen.getByPlaceholderText('Ex. Los ecosistemas de nuestro entorno'), 'Mi tema')
+  await user.click(screen.getByRole('button', { name: /Cargar un ejemplo/ }))
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('sustituirá'))
+  expect(screen.getByDisplayValue('Mi tema')).toBeTruthy()
+  confirm.mockReturnValue(true)
+  await user.click(screen.getByRole('button', { name: /Cargar un ejemplo/ }))
+  expect(screen.getByDisplayValue('El Palmeral de Elche')).toBeTruthy()
+})
+
+it('carga el ejemplo sin confirmación si solo hay valores predeterminados', async () => {
+  const user = userEvent.setup()
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  history.replaceState(null, '', '/#template/worksheet')
+  render(<App />)
+  await user.click(await screen.findByRole('button', { name: /Cargar un ejemplo/ }))
+  expect(confirm).not.toHaveBeenCalled()
+  await user.click(screen.getByRole('button', { name: 'Avanzado' }))
+  expect(screen.getByDisplayValue('El Palmeral de Elche')).toBeTruthy()
+})
+
 it('ofrece «Generar ya» al rellenar nivel y tema, y genera sin recorrer el resto de pasos', async () => {
   const user = userEvent.setup()
   history.replaceState(null, '', '/#template/worksheet')

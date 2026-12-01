@@ -16,6 +16,7 @@ import { Library } from './components/Library'
 import { SaveModal } from './components/SaveModal'
 import { getTemplateName } from './prompts/form/labels'
 import { usePromptDraft } from './prompts/form/usePromptDraft'
+import { hasDraftContent } from './prompts/form/hasDraftContent'
 import { continuationValues } from './prompts/form/continueActivity'
 import { splitTemplateHash } from './shareHash'
 import { readRecentTools, rememberRecentTool } from './recentTools'
@@ -40,6 +41,7 @@ const TEMPLATE_HASH = '#template/'
 type View = 'home' | 'create' | 'library' | 'privacy' | 'help' | 'agents' | 'settings'
 type NavigationState = {
   promptNavigation: true
+  index: number
   view: View
   draft: { templateId: string; values: Record<string, string>; prompt: string; editingId: string | null }
 }
@@ -106,14 +108,19 @@ export default function App() {
   const { saved, categories, syncBusy } = library
   const editing = saved.find((p) => p.id === editingId)
   const restoring = useRef(false)
+  const returningToDraft = useRef(false)
+  const navigationIndex = useRef((history.state as NavigationState | null)?.index ?? 0)
   const lastLocation = useRef(location.href)
   const snapshot: NavigationState = {
     promptNavigation: true,
+    index: navigationIndex.current,
     view,
     draft: { templateId: selected.id, values, prompt, editingId },
   }
   const latestSnapshot = useRef(snapshot)
   latestSnapshot.current = snapshot
+  const latestLanguage = useRef(lang)
+  latestLanguage.current = lang
 
   // Actualizar la entrada actual sin borrar otras entradas del navegador.
   useEffect(() => {
@@ -132,6 +139,7 @@ export default function App() {
     if (view === next && location.hash === hash) return
     history.replaceState(latestSnapshot.current, '', location.href)
     history.pushState(null, '', location.pathname + location.search + hash)
+    navigationIndex.current += 1
     lastLocation.current = location.href
     setView(next)
   }
@@ -146,11 +154,36 @@ export default function App() {
 
   useEffect(() => {
     const onNavigation = (event: PopStateEvent | HashChangeEvent) => {
+      if (returningToDraft.current) {
+        if (event.type === 'popstate') {
+          returningToDraft.current = false
+          lastLocation.current = location.href
+        }
+        return
+      }
       // popstate y hashchange pueden llegar para el mismo movimiento.
       if (event.type === 'hashchange' && lastLocation.current === location.href) return
-      lastLocation.current = location.href
       const state = history.state as NavigationState | null
+      const current = latestSnapshot.current
+      const destinationView = state?.promptNavigation ? state.view : viewFromHash(location.hash)
+      const destinationId = state?.promptNavigation ? state.draft.templateId : templateIdFromHash(location.hash)
+      if (
+        current.view === 'create' &&
+        (destinationView !== 'create' || destinationId !== current.draft.templateId) &&
+        hasDraftContent(current.draft.templateId, current.draft.values, current.draft.prompt, latestLanguage.current) &&
+        !window.confirm(translations[latestLanguage.current].leaveDraftConfirm)
+      ) {
+        if (state?.promptNavigation && typeof state.index === 'number' && state.index !== current.index) {
+          returningToDraft.current = true
+          history.go(current.index - state.index)
+        } else {
+          history.pushState(current, '', lastLocation.current)
+        }
+        return
+      }
+      lastLocation.current = location.href
       if (state?.promptNavigation) {
+        navigationIndex.current = state.index ?? navigationIndex.current
         restoring.current = true
         draft.restore(state.draft)
         setView(state.view)
@@ -177,6 +210,15 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [view])
+  useEffect(() => {
+    if (view !== 'create' || !hasDraftContent(selected.id, values, prompt, lang)) return
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => window.removeEventListener('beforeunload', onBeforeUnload)
+  }, [view, selected.id, values, prompt, lang])
   useEffect(() => {
     if (view === 'create' && selected.id !== 'free') setRecentTools(rememberRecentTool(selected.id))
   }, [view, selected.id])
@@ -343,6 +385,7 @@ export default function App() {
             generate={generate}
             setModal={setModal}
             goHome={() => {
+              if (hasDraftContent(selected.id, values, prompt, lang) && !window.confirm(t.leaveDraftConfirm)) return
               navigate('home')
               window.scrollTo(0, 0)
             }}

@@ -60,6 +60,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
             : language === 'ca'
               ? 'L’exemple substituirà el que has escrit al formulari. Vols continuar?'
               : 'L’exemple substituirà el que has escrit en el formulari. Vols continuar?',
+      leaveDraftConfirm:
+        language === 'en'
+          ? 'If you leave without saving, you may lose what you have entered. Do you want to leave?'
+          : language === 'es'
+            ? 'Si sales sin guardar, puedes perder lo que has rellenado hasta ahora. ¿Quieres salir?'
+            : language === 'ca'
+              ? 'Si surts sense desar, pots perdre el que has emplenat fins ara. Vols sortir?'
+              : 'Si ixes sense guardar, pots perdre el que has omplit fins ara. Vols eixir?',
       openIn: language === 'en' ? 'Open in' : language === 'es' ? 'Abrir en' : language === 'ca' ? 'Obre a' : 'Obri en',
       openedWithPrompt:
         language === 'en'

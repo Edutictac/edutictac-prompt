@@ -4,12 +4,21 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.10.0'
+export const newsVersion = '1.10.2'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'prompt-coach',
+    text: {
+      es: 'Protege tu borrador: confirma antes de cargar un ejemplo o salir del formulario.',
+      'ca-valencia': 'Protegix l’esborrany: confirma abans de carregar un exemple o eixir del formulari.',
+      ca: 'Protegeix l’esborrany: confirma abans de carregar un exemple o sortir del formulari.',
+      en: 'Protect your draft: confirm before loading an example or leaving the form.',
+    },
+  },
   {
     templateId: 'prompt-coach',
     text: {

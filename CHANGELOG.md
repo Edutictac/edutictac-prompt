@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.2 — 2026-12-01
+
+- El formulario pide confirmación antes de sustituir un borrador por un ejemplo o volver al catálogo; también avisa al navegar atrás o salir de la página. Cancelar conserva los datos.
+- Las fichas de trabajo ofrecen salida DOCX con instrucciones de diseño, imágenes y contenido editable.
+
 ## 1.10.0 — 2026-11-30
 
 - El editor aparece al generar el prompt y el modo paso a paso genera directamente desde el último bloque, sin pantalla de resumen.
