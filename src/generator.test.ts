@@ -195,7 +195,9 @@ describe('generatePrompt', () => {
       { topic: 'fracciones', activityType: 'Emparejar · Ordenar', outputFormat: 'SCORM 1.2' },
       'es',
     )
-    expect(withMechanics).toContain('Mecánicas de juego (combínalas o altérnalas entre ejercicios): Emparejar, Ordenar.')
+    expect(withMechanics).toContain(
+      'Mecánicas de juego (combínalas o altérnalas entre ejercicios): Emparejar, Ordenar.',
+    )
   })
 
   it('genera bancos de preguntas y paquetes estándar (GIFT, QTI, Common Cartridge)', () => {
