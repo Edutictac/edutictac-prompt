@@ -22,6 +22,7 @@ import {
 } from './texts'
 import { mechanicsFor, readCurriculum, readValue } from './values'
 import { videoBriefs } from './video'
+import { scormRequirements } from './scorm'
 
 export function generatePrompt(template: PromptTemplate, values: Record<string, string>, language: Language): string {
   if (template.id === 'rubric' && values.outputFormat === RUBRIC_CSV_FORMAT)
@@ -149,6 +150,7 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
       : reviews[language][reviewTypes[template.id] || 'generic']
   const checks = [
     ...(template.id === 'html-game' ? [...review, ...g.checks] : review),
+    ...(template.id === 'scorm' ? scormRequirements[language] : []),
     d.askIfMissing,
     ...educationalOptions(template, values, language),
   ]

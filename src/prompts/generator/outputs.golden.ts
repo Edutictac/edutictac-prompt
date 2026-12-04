@@ -1,4 +1,4 @@
-// Generado con «npm run golden:update» (versión 1.8.0). No editar a mano.
+// Generado con «npm run golden:update» (versión 1.10.3). No editar a mano.
 export const goldenOutputs: Record<string, string> = {
   'learning-situation:es:empty': 'f646393a145c172b',
   'learning-situation:es:example': '6636d01ae8f2c505',
@@ -128,14 +128,14 @@ export const goldenOutputs: Record<string, string> = {
   'h5p:ca:example': 'aa9b0de1562cc05e',
   'h5p:en:empty': 'f1733a3cba4380fe',
   'h5p:en:example': '1a2f3e94ab27f181',
-  'scorm:es:empty': 'faba5e191df493ff',
-  'scorm:es:example': '930da875551848ec',
-  'scorm:ca-valencia:empty': 'e5f8612b283df54d',
-  'scorm:ca-valencia:example': 'babb7cced50c128a',
-  'scorm:ca:empty': 'a5944fca49d15c1b',
-  'scorm:ca:example': '0987d552fd25a5a9',
-  'scorm:en:empty': 'af4de67e68081a9c',
-  'scorm:en:example': '3f91ee192662e7af',
+  'scorm:es:empty': '2d8a06b027aecc7d',
+  'scorm:es:example': 'd9683151f18d9958',
+  'scorm:ca-valencia:empty': '363b163d46963284',
+  'scorm:ca-valencia:example': 'cb21b9d9bbf60311',
+  'scorm:ca:empty': '70fe3672ec6028d5',
+  'scorm:ca:example': '133266d0af47cdb7',
+  'scorm:en:empty': '4e3bb12b43ad61dc',
+  'scorm:en:example': 'a0a1878c171ac343',
   'html-game:es:empty': 'b23e29249429402f',
   'html-game:es:example': 'd9c0cdd3e66acb5f',
   'html-game:ca-valencia:empty': '68a1ceab68d6358d',

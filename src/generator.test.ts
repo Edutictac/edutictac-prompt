@@ -200,6 +200,21 @@ describe('generatePrompt', () => {
     )
   })
 
+  it.each(['es', 'ca-valencia', 'ca', 'en'] as const)('incluye requisitos SCORM 1.2 en %s', (language) => {
+    const prompt = generatePrompt(template('scorm'), { topic: 'agua', activityType: 'Emparejar' }, language)
+    for (const requirement of [
+      'imsmanifest.xml',
+      'LMSInitialize',
+      'LMSSetValue',
+      'LMSCommit',
+      'LMSFinish',
+      'cmi.core.score.raw',
+      'cmi.core.lesson_status',
+      'cmi.suspend_data',
+    ])
+      expect(prompt).toContain(requirement)
+  })
+
   it('genera bancos de preguntas y paquetes estándar (GIFT, QTI, Common Cartridge)', () => {
     const gift = generatePrompt(template('gift'), { topic: 'les fraccions', outputFormat: 'GIFT' }, 'ca')
     expect(gift).toContain('format GIFT')

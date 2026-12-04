@@ -4,7 +4,7 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.10.3'
+export const newsVersion = '1.10.4'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
@@ -13,10 +13,10 @@ export const news: NewsItem[] = [
   {
     templateId: 'scorm',
     text: {
-      es: 'Elige el tipo de actividad del paquete SCORM, como en el juego HTML.',
-      'ca-valencia': 'Tria el tipus d’activitat del paquet SCORM, com en el joc HTML.',
-      ca: 'Tria el tipus d’activitat del paquet SCORM, com en el joc HTML.',
-      en: 'Choose the activity type for your SCORM package, as in the HTML game.',
+      es: 'Elige el tipo de actividad SCORM y prepara su nota y progreso para Moodle y Aules.',
+      'ca-valencia': 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
+      ca: 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
+      en: 'Choose a SCORM activity type and prepare its grade and progress for Moodle and Aules.',
     },
   },
   {
