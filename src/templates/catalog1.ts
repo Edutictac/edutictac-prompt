@@ -274,6 +274,11 @@ export const catalog1: PromptTemplate[] = [
       { id: 'subject', type: 'text' },
       { id: 'topic', type: 'text' },
       { id: 'objectives', type: 'textarea' },
+      {
+        id: 'activityType',
+        type: 'multiselect',
+        options: ['Completar huecos', 'Memorizar y escribir', 'Emparejar', 'Ordenar', 'Clasificar', 'Opción múltiple'],
+      },
       { id: 'outputFormat', type: 'select', options: ['SCORM 1.2'] },
     ],
   },

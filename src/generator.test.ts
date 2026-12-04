@@ -189,6 +189,13 @@ describe('generatePrompt', () => {
     expect(prompt).toContain('imsmanifest.xml')
     expect(prompt).toContain('el ciclo del agua')
     expect(prompt).toContain('Retorna el resultat en SCORM 1.2.')
+
+    const withMechanics = generatePrompt(
+      template('scorm'),
+      { topic: 'fracciones', activityType: 'Emparejar · Ordenar', outputFormat: 'SCORM 1.2' },
+      'es',
+    )
+    expect(withMechanics).toContain('Mecánicas de juego (combínalas o altérnalas entre ejercicios): Emparejar, Ordenar.')
   })
 
   it('genera bancos de preguntas y paquetes estándar (GIFT, QTI, Common Cartridge)', () => {

@@ -77,7 +77,8 @@ export function buildTask({
     'family-note': () => value('task') || d.familyNote,
     'tutoring-script': () => value('task') || d.tutoringScript,
     'three-levels': () => threeLevelsTask(language, value, raw),
-    scorm: () => `${d.scorm} ${topic}.`,
+    scorm: () =>
+      `${d.scorm} ${topic}.${mechanics.length ? ` ${mechanics.length > 1 ? g.mechanics : g.mechanic} ${mechanics.join(', ')}.` : ''}`,
     gift: () => `${d.gift} ${topic}.`,
     qti: () => `${d.qti} ${topic}.`,
     'common-cartridge': () => `${d.commonCartridge} ${topic}.`,
