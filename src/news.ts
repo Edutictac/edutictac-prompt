@@ -46,13 +46,4 @@ export const news: NewsItem[] = [
       en: 'Review clarity, navigation and workload in your virtual classroom.',
     },
   },
-  {
-    templateId: 'ai-literacy-activity',
-    text: {
-      es: 'Prepara una actividad para contrastar respuestas y reflexionar sobre el uso crítico de la IA.',
-      'ca-valencia': 'Prepara una activitat per a contrastar respostes i reflexionar sobre l’ús crític de la IA.',
-      ca: 'Prepara una activitat per contrastar respostes i reflexionar sobre l’ús crític de la IA.',
-      en: 'Plan an activity to verify responses and reflect on critical AI use.',
-    },
-  },
 ]
