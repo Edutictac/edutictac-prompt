@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.3 — 2026-12-04
+
+- La plantilla SCORM permite elegir el tipo de actividad (completar huecos, memorizar y escribir, emparejar, ordenar, clasificar u opción múltiple), como el juego HTML, y el prompt incluye las mecánicas elegidas.
+
 ## 1.10.2 — 2026-12-01
 
 - El formulario pide confirmación antes de sustituir un borrador por un ejemplo o volver al catálogo; también avisa al navegar atrás o salir de la página. Cancelar conserva los datos.
