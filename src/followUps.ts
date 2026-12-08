@@ -11,6 +11,12 @@ export const aiTargets: AiTarget[] = [
   { id: 'Copilot', name: 'Copilot', url: 'https://m365.cloud.microsoft/chat', acceptsQuery: false },
   { id: 'Gemini', name: 'Gemini', url: 'https://gemini.google.com/app', acceptsQuery: false },
   { id: 'Perplexity', name: 'Perplexity', url: 'https://www.perplexity.ai/search?q=', acceptsQuery: true },
+  { id: 'Grok', name: 'Grok', url: 'https://grok.com/?q=', acceptsQuery: true },
+  { id: 'Le Chat', name: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/chat/?q=', acceptsQuery: true },
+  { id: 'Qwen', name: 'Qwen', url: 'https://chat.qwen.ai/?text=', acceptsQuery: true },
+  { id: 'Kimi', name: 'Kimi', url: 'https://kimi.ai/', acceptsQuery: false },
+  { id: 'DeepSeek', name: 'DeepSeek', url: 'https://chat.deepseek.com/', acceptsQuery: false },
+  { id: 'Copilot personal', name: 'Copilot personal', url: 'https://copilot.microsoft.com/', acceptsQuery: false },
   // Canva AI no acepta el prompt en la URL: se copia al portapapeles y se pega.
   { id: 'Canva', name: 'Canva', url: 'https://www.canva.com/ai', acceptsQuery: false },
 ]
@@ -21,7 +27,7 @@ export function aiTargetUrl(target: AiTarget, prompt: string): string {
   const query = encodeURIComponent(prompt)
   return target.acceptsQuery && query.length <= maxQueryLength
     ? `${target.url}${query}`
-    : target.url.replace(/[?&]q=$/, '')
+    : target.url.replace(/[?&](?:q|text)=$/, '')
 }
 
 // El asistente elegido en el formulario aparece en primer lugar.

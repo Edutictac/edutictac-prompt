@@ -34,6 +34,22 @@ export function AiButtons({
   }
   const targets = orderedAiTargets(preferred)
   const chosen = targets.filter((target) => selected.includes(target.id))
+  const receivesText = (target: (typeof targets)[number]) =>
+    target.acceptsQuery && aiTargetUrl(target, prompt) !== target.url.replace(/[?&](?:q|text)=$/, '')
+  const groups = [
+    {
+      label: t.comparePrefilledGroup,
+      hint: t.comparePrefilledHint,
+      targets: targets.filter(receivesText),
+      className: 'prefilled',
+    },
+    {
+      label: t.comparePasteGroup,
+      hint: t.comparePasteHint,
+      targets: targets.filter((target) => !receivesText(target)),
+      className: 'paste',
+    },
+  ]
   return (
     <div>
       <div className="ai-buttons">
@@ -49,10 +65,12 @@ export function AiButtons({
               window.open(url, '_blank', 'noopener')
               const copied = await copying
               onStatus(
-                (url.includes('q=') ? t.openedWithPrompt : copied ? t.openedPaste : t.copyFailed).replace(
-                  '{name}',
-                  target.name,
-                ),
+                (target.acceptsQuery && url !== target.url.replace(/[?&](?:q|text)=$/, '')
+                  ? t.openedWithPrompt
+                  : copied
+                    ? t.openedPaste
+                    : t.copyFailed
+                ).replace('{name}', target.name),
               )
             }}
           >
@@ -63,24 +81,30 @@ export function AiButtons({
       <details className="ai-compare">
         <summary>{t.compareAi}</summary>
         <p>{t.compareHint}</p>
-        <fieldset>
-          <legend>{t.compareChoose}</legend>
-          {targets.map((target) => (
-            <label key={target.id}>
-              <input type="checkbox" checked={selected.includes(target.id)} onChange={() => toggle(target.id)} />
-              {target.name}{' '}
-              <small>
-                (
-                {target.acceptsQuery && aiTargetUrl(target, prompt).includes('?q=')
-                  ? t.comparePrefilled
-                  : t.comparePaste}
-                )
-              </small>
-            </label>
-          ))}
-        </fieldset>
+        {groups.map(
+          (group) =>
+            group.targets.length > 0 && (
+              <fieldset className={`ai-compare-group ${group.className}`} key={group.className}>
+                <legend>{group.label}</legend>
+                <p>{group.hint}</p>
+                <div className="ai-compare-options">
+                  {group.targets.map((target) => (
+                    <label key={target.id}>
+                      <input
+                        type="checkbox"
+                        checked={selected.includes(target.id)}
+                        onChange={() => toggle(target.id)}
+                      />
+                      {target.name}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ),
+        )}
         <button
           type="button"
+          className="ai-compare-submit"
           disabled={!chosen.length}
           onClick={() => {
             const copying = copyPrompt(prompt)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- Accés més visible a la comparació; IA agrupades segons si reben el text o cal apegar-lo. Afegides Grok, Le Chat, Qwen, Kimi, DeepSeek i Copilot personal.
+
 ## 1.11.0
 
 - Comparació d’un prompt en diverses IA des del resultat i la biblioteca, inspirada en [Multiprompt](https://jjdeharo.github.io/multiprompt/).
