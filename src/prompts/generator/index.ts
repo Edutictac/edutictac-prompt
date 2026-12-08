@@ -1,3 +1,4 @@
+import { coloringPagePrompt } from './coloringPage'
 import { educationalOptions } from './educationalOptions'
 import { generateRubricCsv, RUBRIC_CSV_FORMAT } from './rubricCsv'
 import { ADULT_LEVEL } from '../../templates'
@@ -25,6 +26,7 @@ import { videoBriefs } from './video'
 import { scormRequirements } from './scorm'
 
 export function generatePrompt(template: PromptTemplate, values: Record<string, string>, language: Language): string {
+  if (template.id === 'coloring-page') return coloringPagePrompt(values, language)
   if (template.id === 'rubric' && values.outputFormat === RUBRIC_CSV_FORMAT)
     return generateRubricCsv(values, language, template)
   const l = labels[language]

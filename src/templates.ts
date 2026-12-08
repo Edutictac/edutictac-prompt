@@ -20,7 +20,7 @@ const promptingFields: TemplateField[] = [
 // imagen, porque ahí cambia de verdad cómo debe redactarse el prompt. En las de
 // texto no aporta nada y el orden de «Abrir en» ya recuerda la última IA usada.
 // El primer valor equivale a no indicar ninguna y el generador lo omite.
-export const imageToolTemplates = ['scientific-illustration', 'infographic', 'illustrated-worksheet']
+export const imageToolTemplates = ['scientific-illustration', 'infographic', 'illustrated-worksheet', 'coloring-page']
 const aiToolField: TemplateField = {
   id: 'aiTool',
   type: 'select',
@@ -128,6 +128,7 @@ const ownFormatTemplates = [
   'html-game',
   'explainer-video',
   'illustrated-worksheet',
+  'coloring-page',
 ]
 const documentFormats = ['PDF', 'ODT', 'DOCX']
 for (const template of templates) {

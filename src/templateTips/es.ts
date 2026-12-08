@@ -165,6 +165,10 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Preparar una ficha de trabajo para imprimir, con ejercicios variados y solucionario aparte.',
     tip: 'Pega tu texto para que use solo su información. Pásala a Word, retócala y revisa el solucionario.',
   },
+  'coloring-page': {
+    use: 'Crear una lámina A4 para colorear con una IA de imágenes.',
+    tip: 'Describe la escena y adapta el detalle a la edad. Revisa la imagen antes de imprimir.',
+  },
   'illustrated-worksheet': {
     use: 'Pedir a una IA de imágenes una ficha A4 ilustrada con temática, para colorear o en color, con varias actividades.',
     tip: 'Escribe tú los ejercicios exactos: la IA de imágenes falla con números y palabras. Revisa la ficha antes de imprimir.',

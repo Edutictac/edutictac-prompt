@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0
+
+- Nova plantilla per a crear dibuixos A4 per a pintar, amb orientació i nivell de detall configurables.
+
 ## 1.15.0
 
 - Logo nou en capçalera, favicon i icones de la PWA.

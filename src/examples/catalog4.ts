@@ -1,6 +1,29 @@
 import type { Example } from '../examples'
 
 export const examples4: Record<string, Example> = {
+  'coloring-page': {
+    options: { coloringDetail: 'Sencillo', coloringOrientation: 'Vertical' },
+    es: {
+      topic: 'Un huerto escolar con niños plantando verduras',
+      audience: 'Infantil',
+      themeElements: 'Regaderas, plantas y herramientas de jardín',
+    },
+    va: {
+      topic: 'Un hort escolar amb xiquets plantant verdures',
+      audience: 'Infantil',
+      themeElements: 'Regadores, plantes i eines de jardí',
+    },
+    ca: {
+      topic: 'Un hort escolar amb infants plantant verdures',
+      audience: 'Infantil',
+      themeElements: 'Regadores, plantes i eines de jardí',
+    },
+    en: {
+      topic: 'A school garden with children planting vegetables',
+      audience: 'Early years',
+      themeElements: 'Watering cans, plants and gardening tools',
+    },
+  },
   'lab-guide': {
     options: { level: 'ESO', duration: '55 minutos' },
     es: {

@@ -75,6 +75,7 @@ const keywords: Record<string, string[]> = {
     'accesible',
     'dislexia',
   ],
+  'coloring-page': ['colorear', 'pintar', 'colorear dibujos', 'dibuix', 'colouring', 'coloring', 'a4'],
   'illustrated-worksheet': [
     'ficha ilustrada',
     'fitxa il·lustrada',

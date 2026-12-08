@@ -1,7 +1,15 @@
 import type { Language } from './types'
 
 const translations: Partial<Record<Language, Record<string, string>>> = {
+  es: {
+    Sencillo: 'Sencillo: pocas formas y espacios grandes',
+    Intermedio: 'Intermedio: detalle moderado',
+    Detallado: 'Detallado: más formas y espacios pequeños',
+  },
   'ca-valencia': {
+    Sencillo: 'Senzill: poques formes i espais grans',
+    Intermedio: 'Intermedi: detall moderat',
+    Detallado: 'Detallat: més formes i espais menuts',
     'Con más apoyo': 'Amb més suport',
     'Actividad de referencia': 'Activitat de referència',
     Ampliación: 'Ampliació',
@@ -189,6 +197,9 @@ const translations: Partial<Record<Language, Record<string, string>>> = {
     'Respuesta a una reclamación': 'Resposta a una reclamació',
   },
   ca: {
+    Sencillo: 'Senzill: poques formes i espais grans',
+    Intermedio: 'Intermedi: detall moderat',
+    Detallado: 'Detallat: més formes i espais petits',
     'Con más apoyo': 'Amb més suport',
     'Actividad de referencia': 'Activitat de referència',
     Ampliación: 'Ampliació',
@@ -376,6 +387,11 @@ const translations: Partial<Record<Language, Record<string, string>>> = {
     'Respuesta a una reclamación': 'Resposta a una reclamació',
   },
   en: {
+    Sencillo: 'Simple: few shapes and large areas',
+    Intermedio: 'Intermediate: moderate detail',
+    Detallado: 'Detailed: more shapes and smaller areas',
+    Vertical: 'Portrait',
+    Horizontal: 'Landscape',
     'Con más apoyo': 'With more support',
     'Actividad de referencia': 'Reference activity',
     Ampliación: 'Extension',

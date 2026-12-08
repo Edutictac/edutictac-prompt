@@ -320,6 +320,21 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           : language === 'es'
             ? 'Ficha de trabajo imprimible'
             : 'Fitxa de treball imprimible',
+      templateColoringPage:
+        language === 'en' ? 'Colouring page' : language === 'es' ? 'Dibujo para colorear' : 'Dibuix per a pintar',
+      coloringDetail: language === 'en' ? 'Detail level' : language === 'es' ? 'Nivel de detalle' : 'Nivell de detall',
+      coloringOrientation:
+        language === 'en'
+          ? 'Page orientation'
+          : language === 'es'
+            ? 'Orientación de la página'
+            : 'Orientació de la pàgina',
+      'placeholderTopic-coloring-page':
+        language === 'en'
+          ? 'What would you like to draw?'
+          : language === 'es'
+            ? '¿Qué quieres dibujar?'
+            : 'Què vols dibuixar?',
       templateIllustratedWorksheet:
         language === 'en'
           ? 'Illustrated printable worksheet (image)'

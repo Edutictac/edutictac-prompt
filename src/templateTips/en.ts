@@ -165,6 +165,10 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Prepare a printable worksheet with varied exercises and a separate answer key.',
     tip: 'Paste your text so it only uses that information. Move it to Word, adjust it and check the answer key.',
   },
+  'coloring-page': {
+    use: 'Create an A4 colouring page using an image AI.',
+    tip: 'Describe the scene and choose detail suitable for the age. Check the image before printing.',
+  },
   'illustrated-worksheet': {
     use: 'Ask an image AI for an illustrated, themed A4 worksheet, for colouring or in colour, with several activities.',
     tip: 'Write the exact exercises yourself: image AIs get numbers and words wrong. Check the sheet before printing.',

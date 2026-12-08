@@ -123,6 +123,20 @@ export const catalog3: PromptTemplate[] = [
     ],
   },
   {
+    id: 'coloring-page',
+    category: 'visual',
+    icon: '✎',
+    fields: [
+      { id: 'topic', type: 'text' },
+      { id: 'audience', type: 'text' },
+      { id: 'coloringDetail', type: 'select', options: ['Sencillo', 'Intermedio', 'Detallado'] },
+      { id: 'coloringOrientation', type: 'select', options: ['Vertical', 'Horizontal'] },
+      { id: 'themeElements', type: 'textarea' },
+      { id: 'refinement', type: 'textarea' },
+      { id: 'outputFormat', type: 'select', options: ['PNG', 'PDF'] },
+    ],
+  },
+  {
     id: 'illustrated-worksheet',
     category: 'activities',
     icon: '✎',

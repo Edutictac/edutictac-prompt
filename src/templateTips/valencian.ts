@@ -165,6 +165,10 @@ export const valencianTips: Record<string, TemplateTip> = {
     use: 'Preparar una fitxa de treball per a imprimir, amb exercicis variats i solucionari a banda.',
     tip: 'Apega el teu text perquè use només la seua informació. Passa-la a Word, retoca-la i revisa el solucionari.',
   },
+  'coloring-page': {
+    use: 'Crear una làmina A4 per a pintar amb una IA d’imatges.',
+    tip: 'Descriu l’escena i adapta el detall a l’edat. Revisa la imatge abans d’imprimir.',
+  },
   'illustrated-worksheet': {
     use: 'Demanar a una IA d’imatges una fitxa A4 il·lustrada amb temàtica, per a pintar o en color, amb diverses activitats.',
     tip: 'Escriu tu els exercicis exactes: la IA d’imatges s’equivoca amb números i paraules. Revisa la fitxa abans d’imprimir-la.',

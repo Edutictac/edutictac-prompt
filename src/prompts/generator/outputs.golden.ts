@@ -1,4 +1,4 @@
-// Generado con «npm run golden:update» (versión 1.10.3). No editar a mano.
+// Generado con «npm run golden:update» (versión 1.16.0). No editar a mano.
 export const goldenOutputs: Record<string, string> = {
   'learning-situation:es:empty': 'f646393a145c172b',
   'learning-situation:es:example': '6636d01ae8f2c505',
@@ -328,6 +328,14 @@ export const goldenOutputs: Record<string, string> = {
   'worksheet:ca:example': '79a13603266a504e',
   'worksheet:en:empty': 'f19c0c830d50db54',
   'worksheet:en:example': 'a45b4f9a630e2aaa',
+  'coloring-page:es:empty': 'e6e7ab8aa30d64c5',
+  'coloring-page:es:example': 'd27f3eb4e1c44897',
+  'coloring-page:ca-valencia:empty': 'd0fe9542d9242654',
+  'coloring-page:ca-valencia:example': '5e6c98a69bb688b4',
+  'coloring-page:ca:empty': '641a5bd0e547b729',
+  'coloring-page:ca:example': '749b3b8d7e57390b',
+  'coloring-page:en:empty': '860fdc82be9913f7',
+  'coloring-page:en:example': '3df620e25c8fe72b',
   'illustrated-worksheet:es:empty': 'b3cff5f3b49ede1e',
   'illustrated-worksheet:es:example': 'c7328c5684942cef',
   'illustrated-worksheet:ca-valencia:empty': 'cfe93d7fd290717a',
