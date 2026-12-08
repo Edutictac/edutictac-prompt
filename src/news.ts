@@ -46,13 +46,4 @@ export const news: NewsItem[] = [
       en: 'Suggest alternative ways to demonstrate the same learning against common criteria.',
     },
   },
-  {
-    templateId: 'virtual-classroom-review',
-    text: {
-      es: 'Revisa la claridad, navegación y carga de trabajo de tu aula virtual.',
-      'ca-valencia': 'Revisa la claredat, navegació i càrrega de treball de l’aula virtual.',
-      ca: 'Revisa la claredat, navegació i càrrega de treball de l’aula virtual.',
-      en: 'Review clarity, navigation and workload in your virtual classroom.',
-    },
-  },
 ]
