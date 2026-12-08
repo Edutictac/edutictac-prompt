@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { copyNoticeEnabled, setCopyNoticeEnabled } from './CopyPromptButton'
 import { copilotNoticeEnabled, setCopilotNoticeEnabled } from './CopilotNotice'
 import type { ThemeMode } from '../app/usePreferences'
 import { getPreferenceSyncStatus, preferenceSyncEvent } from '../app/useAccountPreferencesSync'
@@ -34,6 +35,7 @@ export function SettingsView({
   const [format, setFormat] = useState(readDefaultFormat)
   const [profile, setProfile] = useState(readDefaultCurriculum)
   const [ai, setAi] = useState(explicitAiTarget)
+  const [copyNotice, setCopyNotice] = useState(copyNoticeEnabled)
   const [copilotNotice, setCopilotNotice] = useState(copilotNoticeEnabled)
   const [visibleButtons, setVisibleButtons] = useState(visibleAiButtons)
   const [status, setStatus] = useState(getPreferenceSyncStatus)
@@ -154,6 +156,18 @@ export function SettingsView({
             }}
           />{' '}
           {t.copilotNoticeSetting}
+        </label>
+        <p>{t.copilotNoticeSettingHint}</p>
+        <label>
+          <input
+            type="checkbox"
+            checked={copyNotice}
+            onChange={(event) => {
+              setCopyNotice(event.target.checked)
+              setCopyNoticeEnabled(event.target.checked)
+            }}
+          />{' '}
+          {t.copyNoticeSetting}
         </label>
         <p>{t.copilotNoticeSettingHint}</p>
       </section>

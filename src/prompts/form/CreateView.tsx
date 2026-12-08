@@ -1,3 +1,4 @@
+import { CopyPromptButton } from '../../components/CopyPromptButton'
 import { useCallback, useEffect, useState } from 'react'
 import { exampleValues } from '../../examples'
 import { sharedValues, shareUrl } from '../../shareLink'
@@ -353,12 +354,13 @@ export function CreateView({
             </div>
           </div>
           <div className="preview-actions">
-            <button
+            <CopyPromptButton
+              t={t}
+              prompt={prompt}
+              copyPrompt={copyPrompt}
+              onStatus={setCopyState}
               className="secondary"
-              onClick={async () => setCopyState((await copyPrompt(prompt)) ? t.copied : t.copyFailed)}
-            >
-              {t.copy}
-            </button>
+            />
             {showEduCreaButton && (
               <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
                 {t.useInEduCrea}

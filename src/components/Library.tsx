@@ -1,3 +1,4 @@
+import { CopyPromptButton } from './CopyPromptButton'
 import { lazy, Suspense, useState } from 'react'
 import type { AuthUser } from '../api'
 import type { Category, SavedPrompt } from '../types'
@@ -287,13 +288,12 @@ export function Library({
                 >
                   {t.editDetails}
                 </button>
-                <button
-                  onClick={async () =>
-                    setStatus({ id: p.id, text: (await copyPrompt(p.prompt)) ? t.copied : t.copyFailed })
-                  }
-                >
-                  {t.copy}
-                </button>
+                <CopyPromptButton
+                  t={t}
+                  prompt={p.prompt}
+                  copyPrompt={copyPrompt}
+                  onStatus={(text) => setStatus({ id: p.id, text })}
+                />
                 <button onClick={() => duplicate(p)}>{t.duplicate}</button>
                 <button onClick={() => downloadMarkdown(p)}>{t.export} MD</button>
                 <button className="danger" onClick={() => remove(p.id)}>

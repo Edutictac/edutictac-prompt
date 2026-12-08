@@ -92,7 +92,7 @@ describe('account preferences', () => {
     renderSync('bob')
     await waitFor(() => expect(readDefaultFormat()).toBe(''))
     expect(explicitAiTarget()).toBe('')
-    expect(visibleAiButtons()).toEqual(['Copilot', 'ChatGPT', 'Claude', 'Canva'])
+    expect(visibleAiButtons()).toEqual(['Copilot', 'ChatGPT', 'Claude', 'Gemini', 'Canva'])
     expect(putPreferences).not.toHaveBeenCalled()
   })
 

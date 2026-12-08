@@ -5,9 +5,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
     Object.assign(translations[language], {
       ...{
         es: {
+          copyNoticeTitle: 'Prompt copiado',
+          copyNoticeText: 'Abre la IA que quieras, pega el prompt en el chat y envíalo.',
+          copyNoticeHide: 'No volver a mostrar este aviso en este navegador',
+          copyNoticeClose: 'Entendido',
+          copyNoticeSetting: 'Mostrar indicaciones después de copiar un prompt',
           copilotNoticeTitle: 'Pega el prompt en Copilot',
           copilotNoticeText:
-            'Al continuar se intentará copiar el prompt y se abrirá Copilot. Pégalo en el chat y envíalo. Si no se puede copiar, selecciona el texto y cópialo manualmente.',
+            'Al abrir Copilot, pega el prompt en el chat y envíalo. Se copiará automáticamente al portapapeles.',
           copilotNoticeHide: 'No volver a mostrar este aviso en este navegador',
           copilotNoticeContinue: 'Continuar y abrir',
           copilotNoticeCancel: 'Cancelar',
@@ -33,9 +38,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara las respuestas y comprueba los datos antes de utilizarlos.',
         },
         'ca-valencia': {
+          copyNoticeTitle: 'Prompt copiat',
+          copyNoticeText: 'Obri la IA que vulgues, apega el prompt en el xat i envia’l.',
+          copyNoticeHide: 'No tornes a mostrar este avís en este navegador',
+          copyNoticeClose: 'Entés',
+          copyNoticeSetting: 'Mostra indicacions després de copiar un prompt',
           copilotNoticeTitle: 'Apega el prompt en Copilot',
           copilotNoticeText:
-            'En continuar s’intentarà copiar el prompt i s’obrirà Copilot. Apega’l en el xat i envia’l. Si no es pot copiar, selecciona el text i copia’l manualment.',
+            'En obrir Copilot, apega el prompt en el xat i envia’l. Es copiarà automàticament al porta-retalls.',
           copilotNoticeHide: 'No tornes a mostrar este avís en este navegador',
           copilotNoticeContinue: 'Continua i obri',
           copilotNoticeCancel: 'Cancel·la',
@@ -61,9 +71,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         ca: {
+          copyNoticeTitle: 'Prompt copiat',
+          copyNoticeText: 'Obre la IA que vulguis, enganxa el prompt al xat i envia’l.',
+          copyNoticeHide: 'No tornis a mostrar aquest avís en aquest navegador',
+          copyNoticeClose: 'Entesos',
+          copyNoticeSetting: 'Mostra indicacions després de copiar un prompt',
           copilotNoticeTitle: 'Enganxa el prompt a Copilot',
           copilotNoticeText:
-            'En continuar s’intentarà copiar el prompt i s’obrirà Copilot. Enganxa’l al xat i envia’l. Si no es pot copiar, selecciona el text i copia’l manualment.',
+            'En obrir Copilot, enganxa el prompt al xat i envia’l. Es copiarà automàticament al porta-retalls.',
           copilotNoticeHide: 'No tornis a mostrar aquest avís en aquest navegador',
           copilotNoticeContinue: 'Continua i obre',
           copilotNoticeCancel: 'Cancel·la',
@@ -89,9 +104,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         en: {
+          copyNoticeTitle: 'Prompt copied',
+          copyNoticeText: 'Open your chosen AI tool, paste the prompt into the chat and send it.',
+          copyNoticeHide: 'Do not show this notice again in this browser',
+          copyNoticeClose: 'Got it',
+          copyNoticeSetting: 'Show instructions after copying a prompt',
           copilotNoticeTitle: 'Paste the prompt into Copilot',
           copilotNoticeText:
-            'When you continue, we will try to copy the prompt and open Copilot. Paste it into the chat and send it. If copying fails, select and copy the text manually.',
+            'When Copilot opens, paste the prompt into the chat and send it. It will be copied to your clipboard automatically.',
           copilotNoticeHide: 'Do not show this notice again in this browser',
           copilotNoticeContinue: 'Continue and open',
           copilotNoticeCancel: 'Cancel',

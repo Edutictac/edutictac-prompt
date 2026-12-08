@@ -21,7 +21,7 @@ export const aiTargets: AiTarget[] = [
   { id: 'Canva', name: 'Canva', url: 'https://www.canva.com/ai', acceptsQuery: false },
 ]
 // Una cadena vacía representa la selección predeterminada; [] permite ocultarlos todos.
-export const defaultAiButtons = ['Copilot', 'ChatGPT', 'Claude', 'Canva']
+export const defaultAiButtons = ['Copilot', 'ChatGPT', 'Claude', 'Gemini', 'Canva']
 const aiButtonsKey = 'edutictac-visible-ai-buttons'
 export function validAiButtons(value: string): boolean {
   if (value === '') return true

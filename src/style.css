@@ -231,3 +231,5 @@ header{padding:0 max(24px,calc((100% - 1560px)/2))}
 .ai-compare .ai-compare-group{display:block;margin:14px 0;padding:12px 14px;border:2px solid #68a98c;background:#effaf4}.ai-compare .ai-compare-group.paste{border-color:#d6a64f;background:#fff8e9}.ai-compare-group legend{padding:0 6px;font-weight:700}.ai-compare-group .ai-compare-options{display:flex;flex-wrap:wrap;gap:10px 18px}.ai-compare-group label{font-weight:600}[data-theme="dark"] .ai-compare .ai-compare-group{background:#16352b;border-color:#76ba98}[data-theme="dark"] .ai-compare .ai-compare-group.paste{background:#40341d;border-color:#d9ad64}
 
 .settings-panel .settings-ai-buttons{margin:24px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px}.settings-ai-buttons legend{font-weight:700}.settings-panel .settings-ai-buttons label{display:inline-flex;align-items:center;gap:6px;margin:6px 16px 6px 0}
+
+.brand .brand-icon{display:block;width:34px;height:34px;flex:none;border-radius:8px}

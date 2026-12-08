@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0
+
+- Logo nou en capçalera, favicon i icones de la PWA.
+- Gemini s’afig als accessos predeterminats sense modificar les seleccions personalitzades.
+- En copiar un prompt es mostren instruccions opcionals per a apegar-lo; es poden reactivar en Configuració. Missatge de Copilot més directe.
+
 ## 1.14.0
 
 - Avís opcional abans d’obrir Copilot per a recordar que cal apegar el prompt; es pot tornar a activar en Configuració.
