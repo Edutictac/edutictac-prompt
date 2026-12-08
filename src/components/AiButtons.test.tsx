@@ -40,3 +40,16 @@ it('separa els serveis per tipus de transferència i usa el porta-retalls per a 
   expect(screen.queryByRole('group', { name: 'Texto preparado' })).toBeNull()
   expect(screen.getByRole('group', { name: 'Hay que pegar el texto' }).textContent).toContain('Qwen')
 })
+
+it('mostra només els quatre accessos principals i conserva la resta en la comparació', async () => {
+  const user = userEvent.setup()
+  render(<AiButtons t={translations.es} prompt="Hola" copyPrompt={vi.fn()} onStatus={vi.fn()} />)
+  for (const name of ['Copilot ↗', 'ChatGPT ↗', 'Claude ↗', 'Canva ↗']) {
+    expect(screen.getByRole('button', { name })).toBeTruthy()
+  }
+  expect(screen.queryByRole('button', { name: 'Perplexity ↗' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Gemini ↗' })).toBeNull()
+  await user.click(screen.getByText('Enviar a varias IA y comparar'))
+  expect(screen.getByRole('checkbox', { name: 'Perplexity' })).toBeTruthy()
+  expect(screen.getByRole('checkbox', { name: 'Gemini' })).toBeTruthy()
+})

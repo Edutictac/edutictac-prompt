@@ -4,7 +4,7 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.12.0'
+export const newsVersion = '1.13.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
@@ -13,10 +13,10 @@ export const news: NewsItem[] = [
   {
     templateId: 'free',
     text: {
-      es: 'Compara el prompt en más IA y distingue dónde debes pegarlo.',
-      'ca-valencia': 'Compara el prompt en més IA i distingix on has d’apegar-lo.',
-      ca: 'Compara el prompt en més IA i distingeix on has d’enganxar-lo.',
-      en: 'Compare your prompt in more AI tools and see where to paste it.',
+      es: 'Elige en Configuración qué botones de IA quieres ver.',
+      'ca-valencia': 'Tria en Configuració quins botons d’IA vols veure.',
+      ca: 'Tria a Configuració quins botons d’IA vols veure.',
+      en: 'Choose which AI buttons to show in Settings.',
     },
   },
   {

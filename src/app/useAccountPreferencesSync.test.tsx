@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react'
 import { getPreferences, putPreferences } from '../api'
 import { valencianProfiles } from '../curriculum'
-import { aiTargets, explicitAiTarget, setPreferredAiTarget } from '../followUps'
+import { aiTargets, explicitAiTarget, setPreferredAiTarget, setVisibleAiButtons, visibleAiButtons } from '../followUps'
 import {
   readDefaultCurriculum,
   readDefaultFormat,
@@ -42,6 +42,7 @@ describe('account preferences', () => {
       defaultOutputFormat: 'DOCX',
       defaultCurriculum: profile,
       preferredAi: ai,
+      visibleAiButtons: '["Gemini"]',
       language: 'ca-valencia',
       theme: 'dark',
     })
@@ -50,6 +51,7 @@ describe('account preferences', () => {
     expect(readDefaultFormat()).toBe('DOCX')
     expect(readDefaultCurriculum()).toBe(profile)
     expect(explicitAiTarget()).toBe(ai)
+    expect(visibleAiButtons()).toEqual(['Gemini'])
     expect(result.current.lang).toBe('ca-valencia')
     expect(result.current.themeMode).toBe('dark')
     expect(putPreferences).not.toHaveBeenCalled()
@@ -65,6 +67,8 @@ describe('account preferences', () => {
     await waitFor(() => expect(putPreferences).toHaveBeenCalledWith({ defaultCurriculum: profile }))
     setPreferredAiTarget(ai)
     await waitFor(() => expect(putPreferences).toHaveBeenCalledWith({ preferredAi: ai }))
+    setVisibleAiButtons('[]')
+    await waitFor(() => expect(putPreferences).toHaveBeenCalledWith({ visibleAiButtons: '[]' }))
     act(() => result.current.setLang('en'))
     await waitFor(() => expect(putPreferences).toHaveBeenCalledWith({ language: 'en' }))
     act(() => result.current.setThemeMode('light'))
@@ -83,10 +87,12 @@ describe('account preferences', () => {
     localStorage.setItem('edutictac-default-format-owner', 'alice')
     writeDefaultFormat('DOCX')
     setPreferredAiTarget(ai)
+    setVisibleAiButtons('["Gemini"]')
     vi.mocked(getPreferences).mockResolvedValue({ defaultOutputFormat: null })
     renderSync('bob')
     await waitFor(() => expect(readDefaultFormat()).toBe(''))
     expect(explicitAiTarget()).toBe('')
+    expect(visibleAiButtons()).toEqual(['Copilot', 'ChatGPT', 'Claude', 'Canva'])
     expect(putPreferences).not.toHaveBeenCalled()
   })
 

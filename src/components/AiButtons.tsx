@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { aiTargetUrl, orderedAiTargets, preferredAiTarget, rememberAiTarget } from '../followUps'
+import { useEffect, useState } from 'react'
+import { aiTargetUrl, orderedAiTargets, preferredAiTarget, rememberAiTarget, visibleAiButtons } from '../followUps'
 
 export function AiButtons({
   t,
@@ -15,6 +15,12 @@ export function AiButtons({
   onStatus: (text: string) => void
 }) {
   const preferred = preferredAiTarget(aiTool || '')
+  const [visible, setVisible] = useState(visibleAiButtons)
+  useEffect(() => {
+    const refresh = () => setVisible(visibleAiButtons())
+    window.addEventListener('prompt:visible-ai-buttons', refresh)
+    return () => window.removeEventListener('prompt:visible-ai-buttons', refresh)
+  }, [])
   const [selected, setSelected] = useState<string[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('edutictac-compare-ai') || '[]')
@@ -33,6 +39,7 @@ export function AiButtons({
     }
   }
   const targets = orderedAiTargets(preferred)
+  const primaryTargets = targets.filter((target) => visible.includes(target.id))
   const chosen = targets.filter((target) => selected.includes(target.id))
   const receivesText = (target: (typeof targets)[number]) =>
     target.acceptsQuery && aiTargetUrl(target, prompt) !== target.url.replace(/[?&](?:q|text)=$/, '')
@@ -53,7 +60,7 @@ export function AiButtons({
   return (
     <div>
       <div className="ai-buttons">
-        {targets.map((target) => (
+        {primaryTargets.map((target) => (
           <button
             type="button"
             key={target.id}

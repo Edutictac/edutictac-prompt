@@ -5,6 +5,9 @@ export function applyExtended4(translations: Record<Language, Record<string, str
     Object.assign(translations[language], {
       ...{
         es: {
+          visibleAiButtons: 'Botones de IA visibles',
+          visibleAiButtonsHint:
+            'Elige los accesos directos que aparecen junto a cada prompt. La comparación conserva todas las IA.',
           compareAi: 'Enviar a varias IA y comparar',
           compareHint:
             'Elige las IA. El prompt se copia para pegarlo cuando sea necesario; revisa y envía la petición en cada servicio.',
@@ -22,6 +25,9 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara las respuestas y comprueba los datos antes de utilizarlos.',
         },
         'ca-valencia': {
+          visibleAiButtons: 'Botons d’IA visibles',
+          visibleAiButtonsHint:
+            'Tria els accessos directes que apareixen al costat de cada prompt. La comparació conserva totes les IA.',
           compareAi: 'Envia a diverses IA i compara',
           compareHint:
             'Tria les IA. El prompt es copia per a apegar-lo quan calga; revisa i envia la petició en cada servici.',
@@ -39,6 +45,9 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         ca: {
+          visibleAiButtons: 'Botons d’IA visibles',
+          visibleAiButtonsHint:
+            'Tria els accessos directes que apareixen al costat de cada prompt. La comparació conserva totes les IA.',
           compareAi: 'Envia a diverses IA i compara',
           compareHint:
             'Tria les IA. El prompt es copia per enganxar-lo quan calgui; revisa i envia la petició en cada servei.',
@@ -56,6 +65,9 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         en: {
+          visibleAiButtons: 'Visible AI buttons',
+          visibleAiButtonsHint:
+            'Choose the shortcuts shown next to each prompt. All AI tools remain available for comparison.',
           compareAi: 'Send to multiple AI tools and compare',
           compareHint:
             'Choose AI tools. The prompt is copied so you can paste it if needed; review and send it in each service.',

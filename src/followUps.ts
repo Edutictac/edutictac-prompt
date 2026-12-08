@@ -20,6 +20,48 @@ export const aiTargets: AiTarget[] = [
   // Canva AI no acepta el prompt en la URL: se copia al portapapeles y se pega.
   { id: 'Canva', name: 'Canva', url: 'https://www.canva.com/ai', acceptsQuery: false },
 ]
+// Una cadena vacía representa la selección predeterminada; [] permite ocultarlos todos.
+export const defaultAiButtons = ['Copilot', 'ChatGPT', 'Claude', 'Canva']
+const aiButtonsKey = 'edutictac-visible-ai-buttons'
+export function validAiButtons(value: string): boolean {
+  if (value === '') return true
+  try {
+    const parsed: unknown = JSON.parse(value)
+    return (
+      Array.isArray(parsed) &&
+      parsed.length <= aiTargets.length &&
+      parsed.every((id) => typeof id === 'string' && aiTargets.some((target) => target.id === id)) &&
+      new Set(parsed).size === parsed.length
+    )
+  } catch {
+    return false
+  }
+}
+export function readAiButtonsValue(): string {
+  try {
+    const value = localStorage.getItem(aiButtonsKey) || ''
+    return validAiButtons(value) ? value : ''
+  } catch {
+    return ''
+  }
+}
+export function visibleAiButtons(): string[] {
+  const value = readAiButtonsValue()
+  return value ? (JSON.parse(value) as string[]) : defaultAiButtons
+}
+export function setVisibleAiButtons(value: string, source: 'user' | 'remote' = 'user') {
+  if (!validAiButtons(value)) return
+  try {
+    if (value) localStorage.setItem(aiButtonsKey, value)
+    else localStorage.removeItem(aiButtonsKey)
+  } catch {
+    /* optional */
+  }
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event('prompt:visible-ai-buttons'))
+  if (source === 'user') notifyPreferenceChange('visibleAiButtons', value)
+}
+
 // Los navegadores y los asistentes recortan los enlaces muy largos.
 const maxQueryLength = 6000
 

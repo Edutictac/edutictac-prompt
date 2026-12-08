@@ -1,7 +1,14 @@
 import { useEffect } from 'react'
 import { getPreferences, putPreferences } from '../api'
 import { valencianProfiles } from '../curriculum'
-import { aiTargets, explicitAiTarget, setPreferredAiTarget } from '../followUps'
+import {
+  aiTargets,
+  explicitAiTarget,
+  setPreferredAiTarget,
+  readAiButtonsValue,
+  setVisibleAiButtons,
+  validAiButtons,
+} from '../followUps'
 import {
   availableDefaultFormats,
   readDefaultCurriculum,
@@ -51,6 +58,13 @@ const preferences: Record<PreferenceName, Preference> = {
     read: explicitAiTarget,
     apply: (value) => setPreferredAiTarget(value, 'remote'),
     valid: (value) => value === '' || aiTargets.some((target) => target.id === value),
+    personal: true,
+    empty: '',
+  },
+  visibleAiButtons: {
+    read: readAiButtonsValue,
+    apply: (value) => setVisibleAiButtons(value, 'remote'),
+    valid: validAiButtons,
     personal: true,
     empty: '',
   },

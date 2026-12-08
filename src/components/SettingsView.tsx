@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ThemeMode } from '../app/usePreferences'
 import { getPreferenceSyncStatus, preferenceSyncEvent } from '../app/useAccountPreferencesSync'
 import { valencianProfiles } from '../curriculum'
-import { aiTargets, explicitAiTarget, setPreferredAiTarget } from '../followUps'
+import { aiTargets, explicitAiTarget, setPreferredAiTarget, visibleAiButtons, setVisibleAiButtons } from '../followUps'
 import { localizeOption } from '../optionLocales'
 import {
   availableDefaultFormats,
@@ -33,6 +33,7 @@ export function SettingsView({
   const [format, setFormat] = useState(readDefaultFormat)
   const [profile, setProfile] = useState(readDefaultCurriculum)
   const [ai, setAi] = useState(explicitAiTarget)
+  const [visibleButtons, setVisibleButtons] = useState(visibleAiButtons)
   const [status, setStatus] = useState(getPreferenceSyncStatus)
   useEffect(() => {
     // Los valores pueden llegar de la cuenta mientras la pantalla está abierta.
@@ -40,9 +41,15 @@ export function SettingsView({
       setFormat(readDefaultFormat())
       setProfile(readDefaultCurriculum())
       setAi(explicitAiTarget())
+      setVisibleButtons(visibleAiButtons())
     }
     const sync = () => setStatus(getPreferenceSyncStatus())
-    const events = ['prompt:default-format', 'prompt:default-curriculum', 'prompt:preferred-ai']
+    const events = [
+      'prompt:default-format',
+      'prompt:default-curriculum',
+      'prompt:preferred-ai',
+      'prompt:visible-ai-buttons',
+    ]
     events.forEach((name) => window.addEventListener(name, refresh))
     window.addEventListener(preferenceSyncEvent, sync)
     return () => {
@@ -115,6 +122,26 @@ export function SettingsView({
             </option>
           ))}
         </select>
+        <fieldset className="settings-ai-buttons">
+          <legend>{t.visibleAiButtons}</legend>
+          <p>{t.visibleAiButtonsHint}</p>
+          {aiTargets.map((target) => (
+            <label key={target.id}>
+              <input
+                type="checkbox"
+                checked={visibleButtons.includes(target.id)}
+                onChange={() => {
+                  const next = visibleButtons.includes(target.id)
+                    ? visibleButtons.filter((id) => id !== target.id)
+                    : [...visibleButtons, target.id]
+                  setVisibleButtons(next)
+                  setVisibleAiButtons(JSON.stringify(next))
+                }}
+              />{' '}
+              {target.name}
+            </label>
+          ))}
+        </fieldset>
       </section>
       <section className="settings-panel" aria-labelledby="language-appearance">
         <h2 id="language-appearance">{t.languageAppearance}</h2>

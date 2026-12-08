@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0
+
+- Personalitza en Configuració els botons d’IA visibles; la selecció se sincronitza amb el compte.
+
 ## 1.12.0
 
 - Accés més visible a la comparació; IA agrupades segons si reben el text o cal apegar-lo. Afegides Grok, Le Chat, Qwen, Kimi, DeepSeek i Copilot personal.
