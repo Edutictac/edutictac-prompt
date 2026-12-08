@@ -3,6 +3,60 @@ import type { Language } from '../types'
 export function applyExtended4(translations: Record<Language, Record<string, string>>) {
   for (const language of ['es', 'ca-valencia', 'ca', 'en'] as Language[]) {
     Object.assign(translations[language], {
+      ...{
+        es: {
+          compareAi: 'Comparar en varias IA',
+          compareHint:
+            'Elige las IA. El prompt se copia para pegarlo cuando sea necesario; revisa y envía la petición en cada servicio.',
+          compareChoose: 'IA para comparar',
+          comparePrefilled: 'con texto preparado',
+          comparePaste: 'pegar manualmente',
+          compareOpen: 'Abrir las IA seleccionadas',
+          compareCopied: 'Prompt copiado.',
+          compareBlocked: 'El navegador ha bloqueado: {names}. Permite las ventanas emergentes y vuelve a intentarlo.',
+          compareOpened: 'Se han solicitado las ventanas seleccionadas.',
+          compareReview: 'Compara las respuestas y comprueba los datos antes de utilizarlos.',
+        },
+        'ca-valencia': {
+          compareAi: 'Compara en diverses IA',
+          compareHint:
+            'Tria les IA. El prompt es copia per a apegar-lo quan calga; revisa i envia la petició en cada servici.',
+          compareChoose: 'IA per a comparar',
+          comparePrefilled: 'amb el text preparat',
+          comparePaste: 'apega’l manualment',
+          compareOpen: 'Obri les IA seleccionades',
+          compareCopied: 'Prompt copiat.',
+          compareBlocked: 'El navegador ha bloquejat: {names}. Permet les finestres emergents i torna-ho a provar.',
+          compareOpened: 'S’han sol·licitat les finestres seleccionades.',
+          compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
+        },
+        ca: {
+          compareAi: 'Compara en diverses IA',
+          compareHint:
+            'Tria les IA. El prompt es copia per enganxar-lo quan calgui; revisa i envia la petició en cada servei.',
+          compareChoose: 'IA per comparar',
+          comparePrefilled: 'amb el text preparat',
+          comparePaste: 'enganxa’l manualment',
+          compareOpen: 'Obre les IA seleccionades',
+          compareCopied: 'Prompt copiat.',
+          compareBlocked: 'El navegador ha bloquejat: {names}. Permet les finestres emergents i torna-ho a provar.',
+          compareOpened: 'S’han sol·licitat les finestres seleccionades.',
+          compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
+        },
+        en: {
+          compareAi: 'Compare across AI tools',
+          compareHint:
+            'Choose AI tools. The prompt is copied so you can paste it if needed; review and send it in each service.',
+          compareChoose: 'AI tools to compare',
+          comparePrefilled: 'text prepared',
+          comparePaste: 'paste manually',
+          compareOpen: 'Open selected AI tools',
+          compareCopied: 'Prompt copied.',
+          compareBlocked: 'The browser blocked: {names}. Allow pop-ups and try again.',
+          compareOpened: 'The selected windows were requested.',
+          compareReview: 'Compare the answers and check the facts before using them.',
+        },
+      }[language],
       sessionOpen:
         language === 'en'
           ? 'Open the tool'

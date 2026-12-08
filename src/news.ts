@@ -4,12 +4,21 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.10.4'
+export const newsVersion = '1.11.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'free',
+    text: {
+      es: 'Compara un prompt en varias IA y contrasta sus respuestas.',
+      'ca-valencia': 'Compara un prompt en diverses IA i contrasta les respostes.',
+      ca: 'Compara un prompt en diverses IA i contrasta les respostes.',
+      en: 'Compare a prompt across AI tools and check their answers.',
+    },
+  },
   {
     templateId: 'scorm',
     text: {

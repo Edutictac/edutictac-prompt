@@ -6,6 +6,8 @@ PWA local-first para ayudar al profesorado a construir, editar y reutilizar prom
 
 React + TypeScript + Vite, PWA instalable, IndexedDB con Dexie, formularios guiados, plantillas separadas de los componentes, cuatro idiomas independientes, biblioteca con búsqueda, favoritos, etiquetas, duplicado, borrado, exportación JSON/Markdown e importación versionada. Con cuenta Authentik, la biblioteca se puede sincronizar entre dispositivos; sin cuenta sigue funcionando completamente offline.
 
+La comparació d’IA permet obrir un mateix prompt en diverses ferramentes, amb selecció guardada al navegador i indicació quan cal apegar el text manualment. Revisa les respostes i comprova les dades.
+
 ## Desarrollo
 
 ```bash

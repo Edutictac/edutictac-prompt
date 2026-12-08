@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- Comparació d’un prompt en diverses IA des del resultat i la biblioteca, inspirada en [Multiprompt](https://jjdeharo.github.io/multiprompt/).
+
 ## 1.10.4 — 2026-12-04
 
 - El prompt SCORM concreta el registro de nota y progreso, el empaquetado, la accesibilidad y las comprobaciones en Moodle y Aules.
