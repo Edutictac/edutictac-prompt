@@ -5,6 +5,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
     Object.assign(translations[language], {
       ...{
         es: {
+          copilotNoticeTitle: 'Pega el prompt en Copilot',
+          copilotNoticeText:
+            'Al continuar se intentará copiar el prompt y se abrirá Copilot. Pégalo en el chat y envíalo. Si no se puede copiar, selecciona el texto y cópialo manualmente.',
+          copilotNoticeHide: 'No volver a mostrar este aviso en este navegador',
+          copilotNoticeContinue: 'Continuar y abrir',
+          copilotNoticeCancel: 'Cancelar',
+          copilotNoticeSetting: 'Mostrar aviso antes de abrir Copilot',
+          copilotNoticeSettingHint: 'Esta opción se guarda en este navegador.',
           visibleAiButtons: 'Botones de IA visibles',
           visibleAiButtonsHint:
             'Elige los accesos directos que aparecen junto a cada prompt. La comparación conserva todas las IA.',
@@ -25,6 +33,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara las respuestas y comprueba los datos antes de utilizarlos.',
         },
         'ca-valencia': {
+          copilotNoticeTitle: 'Apega el prompt en Copilot',
+          copilotNoticeText:
+            'En continuar s’intentarà copiar el prompt i s’obrirà Copilot. Apega’l en el xat i envia’l. Si no es pot copiar, selecciona el text i copia’l manualment.',
+          copilotNoticeHide: 'No tornes a mostrar este avís en este navegador',
+          copilotNoticeContinue: 'Continua i obri',
+          copilotNoticeCancel: 'Cancel·la',
+          copilotNoticeSetting: 'Mostra l’avís abans d’obrir Copilot',
+          copilotNoticeSettingHint: 'Esta opció es guarda en este navegador.',
           visibleAiButtons: 'Botons d’IA visibles',
           visibleAiButtonsHint:
             'Tria els accessos directes que apareixen al costat de cada prompt. La comparació conserva totes les IA.',
@@ -45,6 +61,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         ca: {
+          copilotNoticeTitle: 'Enganxa el prompt a Copilot',
+          copilotNoticeText:
+            'En continuar s’intentarà copiar el prompt i s’obrirà Copilot. Enganxa’l al xat i envia’l. Si no es pot copiar, selecciona el text i copia’l manualment.',
+          copilotNoticeHide: 'No tornis a mostrar aquest avís en aquest navegador',
+          copilotNoticeContinue: 'Continua i obre',
+          copilotNoticeCancel: 'Cancel·la',
+          copilotNoticeSetting: 'Mostra l’avís abans d’obrir Copilot',
+          copilotNoticeSettingHint: 'Aquesta opció es desa en aquest navegador.',
           visibleAiButtons: 'Botons d’IA visibles',
           visibleAiButtonsHint:
             'Tria els accessos directes que apareixen al costat de cada prompt. La comparació conserva totes les IA.',
@@ -65,6 +89,14 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           compareReview: 'Compara les respostes i comprova les dades abans d’utilitzar-les.',
         },
         en: {
+          copilotNoticeTitle: 'Paste the prompt into Copilot',
+          copilotNoticeText:
+            'When you continue, we will try to copy the prompt and open Copilot. Paste it into the chat and send it. If copying fails, select and copy the text manually.',
+          copilotNoticeHide: 'Do not show this notice again in this browser',
+          copilotNoticeContinue: 'Continue and open',
+          copilotNoticeCancel: 'Cancel',
+          copilotNoticeSetting: 'Show notice before opening Copilot',
+          copilotNoticeSettingHint: 'This setting is saved in this browser.',
           visibleAiButtons: 'Visible AI buttons',
           visibleAiButtonsHint:
             'Choose the shortcuts shown next to each prompt. All AI tools remain available for comparison.',

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CopilotNotice, copilotNoticeEnabled } from './CopilotNotice'
 import { aiTargetUrl, orderedAiTargets, preferredAiTarget, rememberAiTarget, visibleAiButtons } from '../followUps'
 
 export function AiButtons({
@@ -14,6 +15,11 @@ export function AiButtons({
   copyPrompt: (text: string) => Promise<boolean>
   onStatus: (text: string) => void
 }) {
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null)
+  const withCopilotNotice = (includesCopilot: boolean, action: () => void) => {
+    if (includesCopilot && copilotNoticeEnabled()) setPendingAction(() => action)
+    else action()
+  }
   const preferred = preferredAiTarget(aiTool || '')
   const [visible, setVisible] = useState(visibleAiButtons)
   useEffect(() => {
@@ -59,27 +65,40 @@ export function AiButtons({
   ]
   return (
     <div>
+      {pendingAction && (
+        <CopilotNotice
+          t={t}
+          onCancel={() => setPendingAction(null)}
+          onContinue={() => {
+            const action = pendingAction
+            setPendingAction(null)
+            action()
+          }}
+        />
+      )}
       <div className="ai-buttons">
         {primaryTargets.map((target) => (
           <button
             type="button"
             key={target.id}
             className={preferred === target.id ? 'preferred' : ''}
-            onClick={async () => {
-              rememberAiTarget(target.id)
-              const copying = copyPrompt(prompt)
-              const url = aiTargetUrl(target, prompt)
-              window.open(url, '_blank', 'noopener')
-              const copied = await copying
-              onStatus(
-                (target.acceptsQuery && url !== target.url.replace(/[?&](?:q|text)=$/, '')
-                  ? t.openedWithPrompt
-                  : copied
-                    ? t.openedPaste
-                    : t.copyFailed
-                ).replace('{name}', target.name),
-              )
-            }}
+            onClick={() =>
+              withCopilotNotice(target.id === 'Copilot' || target.id === 'Copilot personal', async () => {
+                rememberAiTarget(target.id)
+                const copying = copyPrompt(prompt)
+                const url = aiTargetUrl(target, prompt)
+                window.open(url, '_blank', 'noopener')
+                const copied = await copying
+                onStatus(
+                  (target.acceptsQuery && url !== target.url.replace(/[?&](?:q|text)=$/, '')
+                    ? t.openedWithPrompt
+                    : copied
+                      ? t.openedPaste
+                      : t.copyFailed
+                  ).replace('{name}', target.name),
+                )
+              })
+            }
           >
             {target.name} ↗
           </button>
@@ -113,29 +132,34 @@ export function AiButtons({
           type="button"
           className="ai-compare-submit"
           disabled={!chosen.length}
-          onClick={() => {
-            const copying = copyPrompt(prompt)
-            const blocked: string[] = []
-            for (const target of chosen) {
-              const popup = window.open('', '_blank')
-              if (!popup) {
-                blocked.push(target.name)
-                continue
-              }
-              popup.opener = null
-              popup.location.href = aiTargetUrl(target, prompt)
-            }
-            void copying
-              .then((copied) =>
-                onStatus(
-                  [
-                    copied ? t.compareCopied : t.copyFailed,
-                    blocked.length ? t.compareBlocked.replace('{names}', blocked.join(', ')) : t.compareOpened,
-                  ].join(' '),
-                ),
-              )
-              .catch(() => onStatus(t.copyFailed))
-          }}
+          onClick={() =>
+            withCopilotNotice(
+              chosen.some((target) => target.id === 'Copilot' || target.id === 'Copilot personal'),
+              () => {
+                const copying = copyPrompt(prompt)
+                const blocked: string[] = []
+                for (const target of chosen) {
+                  const popup = window.open('', '_blank')
+                  if (!popup) {
+                    blocked.push(target.name)
+                    continue
+                  }
+                  popup.opener = null
+                  popup.location.href = aiTargetUrl(target, prompt)
+                }
+                void copying
+                  .then((copied) =>
+                    onStatus(
+                      [
+                        copied ? t.compareCopied : t.copyFailed,
+                        blocked.length ? t.compareBlocked.replace('{names}', blocked.join(', ')) : t.compareOpened,
+                      ].join(' '),
+                    ),
+                  )
+                  .catch(() => onStatus(t.copyFailed))
+              },
+            )
+          }
         >
           {t.compareOpen}
         </button>

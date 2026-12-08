@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0
+
+- Avís opcional abans d’obrir Copilot per a recordar que cal apegar el prompt; es pot tornar a activar en Configuració.
+
 ## 1.13.0
 
 - Personalitza en Configuració els botons d’IA visibles; la selecció se sincronitza amb el compte.

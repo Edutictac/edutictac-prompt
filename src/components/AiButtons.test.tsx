@@ -53,3 +53,34 @@ it('mostra només els quatre accessos principals i conserva la resta en la compa
   expect(screen.getByRole('checkbox', { name: 'Perplexity' })).toBeTruthy()
   expect(screen.getByRole('checkbox', { name: 'Gemini' })).toBeTruthy()
 })
+
+it('avisa abans d’obrir Copilot i permet no tornar a mostrar l’avís', async () => {
+  const user = userEvent.setup()
+  const open = vi.spyOn(window, 'open').mockReturnValue(null)
+  const copy = vi.fn().mockResolvedValue(true)
+  render(<AiButtons t={translations.es} prompt="Hola" copyPrompt={copy} onStatus={vi.fn()} />)
+  await user.click(screen.getByRole('button', { name: 'Copilot ↗' }))
+  expect(screen.getByRole('dialog', { name: 'Pega el prompt en Copilot' })).toBeTruthy()
+  expect(open).not.toHaveBeenCalled()
+  await user.click(screen.getByRole('checkbox', { name: /No volver a mostrar/ }))
+  await user.click(screen.getByRole('button', { name: 'Continuar y abrir' }))
+  expect(open).toHaveBeenCalledTimes(1)
+  expect(copy).toHaveBeenCalledWith('Hola')
+  await user.click(screen.getByRole('button', { name: 'Copilot ↗' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(open).toHaveBeenCalledTimes(2)
+})
+
+it('manté el gest directe en confirmar una comparació amb Copilot', async () => {
+  const user = userEvent.setup()
+  const open = vi.spyOn(window, 'open').mockReturnValue(null)
+  render(
+    <AiButtons t={translations.es} prompt="Hola" copyPrompt={vi.fn().mockResolvedValue(true)} onStatus={vi.fn()} />,
+  )
+  await user.click(screen.getByText('Enviar a varias IA y comparar'))
+  await user.click(screen.getByRole('checkbox', { name: 'Copilot' }))
+  await user.click(screen.getByRole('button', { name: 'Abrir el prompt en las IA seleccionadas' }))
+  expect(open).not.toHaveBeenCalled()
+  await user.click(screen.getByRole('button', { name: 'Continuar y abrir' }))
+  expect(open).toHaveBeenCalledTimes(1)
+})

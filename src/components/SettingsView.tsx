@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { copilotNoticeEnabled, setCopilotNoticeEnabled } from './CopilotNotice'
 import type { ThemeMode } from '../app/usePreferences'
 import { getPreferenceSyncStatus, preferenceSyncEvent } from '../app/useAccountPreferencesSync'
 import { valencianProfiles } from '../curriculum'
@@ -33,6 +34,7 @@ export function SettingsView({
   const [format, setFormat] = useState(readDefaultFormat)
   const [profile, setProfile] = useState(readDefaultCurriculum)
   const [ai, setAi] = useState(explicitAiTarget)
+  const [copilotNotice, setCopilotNotice] = useState(copilotNoticeEnabled)
   const [visibleButtons, setVisibleButtons] = useState(visibleAiButtons)
   const [status, setStatus] = useState(getPreferenceSyncStatus)
   useEffect(() => {
@@ -142,6 +144,18 @@ export function SettingsView({
             </label>
           ))}
         </fieldset>
+        <label className="settings-copilot-notice">
+          <input
+            type="checkbox"
+            checked={copilotNotice}
+            onChange={(event) => {
+              setCopilotNotice(event.target.checked)
+              setCopilotNoticeEnabled(event.target.checked)
+            }}
+          />{' '}
+          {t.copilotNoticeSetting}
+        </label>
+        <p>{t.copilotNoticeSettingHint}</p>
       </section>
       <section className="settings-panel" aria-labelledby="language-appearance">
         <h2 id="language-appearance">{t.languageAppearance}</h2>
