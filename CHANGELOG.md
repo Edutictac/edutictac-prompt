@@ -1,5 +1,9 @@
 # Changelog
 
+## Sense publicar
+
+- La rúbrica demana descriptors que descriguen el que es veu o se sent en el treball (sense «adequat», «correctament» ni «bé»), limitats als criteris aportats, amb nivells que canvien de qualitat i no només de quantitat, vàlids per a totes les formes de lliurament i amb l'indicador més difícil d'observar al final.
+
 ## 1.17.0
 
 - Cinc plantilles noves: pla de suport individual, pla de recuperació o reforç, comentaris qualitatius per a famílies, debat estructurat i tutoria de cohesió de grup.
