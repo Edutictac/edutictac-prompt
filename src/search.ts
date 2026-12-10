@@ -171,6 +171,27 @@ const keywords: Record<string, string[]> = {
   'expression-options': ['dua', 'alternativas evaluación', 'demostrar aprendizaje', 'multiple means of expression'],
   'virtual-classroom-review': ['aules', 'moodle', 'aula virtual', 'carga de trabajo', 'lms'],
   'ai-literacy-activity': ['alfabetización ia', 'sesgos', 'verificar ia', 'ai literacy'],
+  'support-plan': [
+    'aci',
+    'nese',
+    'nee',
+    'plan de apoyo',
+    'pla de suport',
+    'adaptación curricular',
+    'support plan',
+    'pti',
+  ],
+  'recovery-plan': ['recuperación', 'recuperació', 'refuerzo', 'reforç', 'suspensos', 'pendientes', 'recovery'],
+  'student-report': [
+    'informe familias',
+    'informe famílies',
+    'boletín',
+    'butlletí',
+    'comentarios notas',
+    'report comments',
+  ],
+  'structured-debate': ['debate', 'debat', 'tertulia', 'tertúlia', 'oratoria', 'argumentar'],
+  'group-cohesion': ['tutoría', 'tutoria', 'convivencia', 'convivència', 'cohesión', 'cohesió', 'acoso', 'assetjament'],
   'unit-reflection': ['reflexión docente', 'reflexión práctica', 'mejora unidad', 'teacher reflection'],
 }
 

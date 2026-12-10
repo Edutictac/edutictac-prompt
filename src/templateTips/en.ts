@@ -265,4 +265,24 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Prepare an activity for critical use of AI.',
     tip: 'Specify the level and a topic relevant to learners.',
   },
+  'support-plan': {
+    use: 'Draft an individual support plan to review with the team.',
+    tip: 'Describe needs and barriers without personal data. Have guidance staff review and validate the draft.',
+  },
+  'recovery-plan': {
+    use: 'Design a recovery or reinforcement plan with graded activities.',
+    tip: 'Say which difficulties you have observed and how much time you have.',
+  },
+  'student-report': {
+    use: 'Write positive qualitative comments to inform families.',
+    tip: 'Use initials and concrete observations. Review each comment before sending it.',
+  },
+  'structured-debate': {
+    use: 'Prepare a structured debate with roles, turns, arguments and a rubric.',
+    tip: 'Choose a topic with several defensible positions and adapt the format to the age group.',
+  },
+  'group-cohesion': {
+    use: 'Prepare a tutoring session to improve group cohesion and coexistence.',
+    tip: 'Describe the general situation of the group, without names or specific cases.',
+  },
 }

@@ -64,6 +64,11 @@ export const templateNameKeys: Record<string, string> = {
   'expression-options': 'templateExpressionOptions',
   'virtual-classroom-review': 'templateVirtualClassroomReview',
   'ai-literacy-activity': 'templateAiLiteracyActivity',
+  'support-plan': 'templateSupportPlan',
+  'recovery-plan': 'templateRecoveryPlan',
+  'student-report': 'templateStudentReport',
+  'structured-debate': 'templateStructuredDebate',
+  'group-cohesion': 'templateGroupCohesion',
   free: 'templateFree',
 }
 export const fieldNameKeys: Record<string, string> = {

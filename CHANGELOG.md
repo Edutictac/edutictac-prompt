@@ -1,5 +1,9 @@
 # Changelog
 
+## Sense publicar
+
+- Cinc plantilles noves: pla de suport individual, pla de recuperació o reforç, comentaris qualitatius per a famílies, debat estructurat i tutoria de cohesió de grup.
+
 ## 1.16.0
 
 - Nova plantilla per a crear dibuixos A4 per a pintar, amb orientació i nivell de detall configurables.

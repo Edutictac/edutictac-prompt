@@ -425,6 +425,32 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           : language === 'es'
             ? 'Reflexión tras una unidad'
             : 'Reflexió després d’una unitat',
+      templateSupportPlan:
+        language === 'en'
+          ? 'Individual support plan'
+          : language === 'es'
+            ? 'Plan de apoyo individual'
+            : 'Pla de suport individual',
+      templateRecoveryPlan:
+        language === 'en'
+          ? 'Recovery or reinforcement plan'
+          : language === 'es'
+            ? 'Plan de recuperación o refuerzo'
+            : 'Pla de recuperació o reforç',
+      templateStudentReport:
+        language === 'en'
+          ? 'Qualitative comments for families'
+          : language === 'es'
+            ? 'Comentarios cualitativos para familias'
+            : 'Comentaris qualitatius per a famílies',
+      templateStructuredDebate:
+        language === 'en' ? 'Structured debate' : language === 'es' ? 'Debate estructurado' : 'Debat estructurat',
+      templateGroupCohesion:
+        language === 'en'
+          ? 'Group cohesion tutoring session'
+          : language === 'es'
+            ? 'Tutoría de cohesión de grupo'
+            : 'Tutoria de cohesió de grup',
       templateExpressionOptions:
         language === 'en'
           ? 'Alternative ways to demonstrate learning'

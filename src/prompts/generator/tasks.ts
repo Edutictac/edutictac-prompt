@@ -5,6 +5,7 @@ import { illustratedWorksheetTask } from './illustratedWorksheet'
 import { profileAdaptationTask } from './profileAdaptation'
 import { schoolDocumentTask } from './schoolDocument'
 import { criticalAnalysisTask } from './criticalAnalysis'
+import { educationalSupportTask, supportTemplateIds } from './educationalSupport'
 import { localizeOption } from '../../optionLocales'
 import type { Language } from '../../types'
 import type { AssessmentTexts, DefaultTexts, GameTexts, UdlTexts } from './texts'
@@ -222,6 +223,9 @@ export function buildTask({
           : `Ayuda al profesorado a diseñar o mejorar un prompt educativo reutilizable, sin realizar la tarea de fondo. Información aportada:\n${input || '[Todavía no se ha facilitado ninguna idea ni prompt]'}\nPrimero identifica qué información esencial falta para este objetivo, teniendo en cuenta los datos ya aportados. Si hace falta, formula un máximo de tres preguntas breves, una cada vez, y espera cada respuesta; no repitas información ya facilitada. Si no falta nada esencial, continúa directamente. Si hay un prompt existente, conserva su intención, los detalles útiles y las condiciones. Después entrega un prompt completo para copiar en una conversación nueva, con contexto pertinente, tarea, condiciones, formato y comprobación de exactitud. No inventes requisitos curriculares ni datos del alumnado. Separa el prompt final de una explicación breve de los cambios principales. No realices la tarea de fondo salvo que el profesorado lo pida después.`
     },
     'critical-analysis': () => criticalAnalysisTask(language, value, raw),
+    ...Object.fromEntries(
+      supportTemplateIds.map((id) => [id, () => educationalSupportTask(id, language, topic) as string]),
+    ),
     'expression-options': () =>
       language === 'en'
         ? `For the activity ${activity}, propose three feasible alternative ways for learners to demonstrate the same learning. For each, give instructions, resources, accessibility supports, evidence and how the supplied assessment criteria apply. Explain any trade-offs and ask for missing objectives or criteria rather than inventing them. The teacher checks equivalence and makes the assessment decisions.`

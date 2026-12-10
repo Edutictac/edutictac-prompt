@@ -265,4 +265,24 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Prepara una actividad para aprender a usar la IA de forma crítica.',
     tip: 'Indica el nivel y un tema cercano al alumnado.',
   },
+  'support-plan': {
+    use: 'Redacta un borrador de plan de apoyo individual para revisarlo con el equipo.',
+    tip: 'Describe necesidades y barreras sin datos personales. Revisa y valida el borrador con orientación.',
+  },
+  'recovery-plan': {
+    use: 'Diseña un plan de recuperación o refuerzo con actividades graduadas.',
+    tip: 'Indica qué dificultades has observado y de cuánto tiempo dispones.',
+  },
+  'student-report': {
+    use: 'Redacta comentarios cualitativos y positivos para informar a las familias.',
+    tip: 'Usa iniciales y observaciones concretas. Revisa cada comentario antes de enviarlo.',
+  },
+  'structured-debate': {
+    use: 'Prepara un debate estructurado con roles, turnos, argumentos y rúbrica.',
+    tip: 'Elige un tema que admita varias posturas y adapta el formato a la edad.',
+  },
+  'group-cohesion': {
+    use: 'Prepara una sesión de tutoría para mejorar la cohesión y la convivencia del grupo.',
+    tip: 'Describe la situación general del grupo, sin nombres ni casos concretos.',
+  },
 }

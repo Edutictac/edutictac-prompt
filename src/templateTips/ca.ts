@@ -265,4 +265,24 @@ export const caTips: Record<string, TemplateTip> = {
     use: 'Prepara una activitat per aprendre a fer servir la IA de manera crítica.',
     tip: 'Indica el nivell i un tema proper a l’alumnat.',
   },
+  'support-plan': {
+    use: 'Redacta un esborrany de pla de suport individual per revisar-lo amb l’equip.',
+    tip: 'Descriu necessitats i barreres sense dades personals. Revisa i valida l’esborrany amb orientació.',
+  },
+  'recovery-plan': {
+    use: 'Dissenya un pla de recuperació o reforç amb activitats graduades.',
+    tip: 'Indica quines dificultats has observat i de quant de temps disposes.',
+  },
+  'student-report': {
+    use: 'Redacta comentaris qualitatius i positius per informar les famílies.',
+    tip: 'Fes servir inicials i observacions concretes. Revisa cada comentari abans d’enviar-lo.',
+  },
+  'structured-debate': {
+    use: 'Prepara un debat estructurat amb rols, torns, arguments i rúbrica.',
+    tip: 'Tria un tema que admeti diverses postures i adapta el format a l’edat.',
+  },
+  'group-cohesion': {
+    use: 'Prepara una sessió de tutoria per millorar la cohesió i la convivència del grup.',
+    tip: 'Descriu la situació general del grup, sense noms ni casos concrets.',
+  },
 }

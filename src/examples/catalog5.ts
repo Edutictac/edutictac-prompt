@@ -200,4 +200,114 @@ export const examples5: Record<string, Example> = {
       duration: '45 minutes',
     },
   },
+  'support-plan': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Matemáticas',
+      topic: 'Un alumno con dificultades de comprensión lectora',
+      sourceText:
+        'Le cuesta entender los enunciados de los problemas; rinde mejor con apoyos visuales y tareas cortas.',
+      objectives: 'Resolver problemas con ayuda de esquemas',
+      duration: 'Un trimestre',
+    },
+    va: {
+      subject: 'Matemàtiques',
+      topic: 'Un alumne amb dificultats de comprensió lectora',
+      sourceText:
+        'Li costa entendre els enunciats dels problemes; rendeix millor amb suports visuals i tasques curtes.',
+      objectives: 'Resoldre problemes amb l’ajuda d’esquemes',
+      duration: 'Un trimestre',
+    },
+    en: {
+      subject: 'Mathematics',
+      topic: 'A student with reading comprehension difficulties',
+      sourceText: 'Finds problem statements hard to understand; works better with visual supports and short tasks.',
+      objectives: 'Solve problems with the help of diagrams',
+      duration: 'One term',
+    },
+  },
+  'recovery-plan': {
+    options: { level: 'ESO' },
+    es: {
+      subject: 'Lengua',
+      topic: 'Análisis sintáctico de la oración simple',
+      sourceText: 'Confunden sujeto y complementos; fallan al identificar el verbo.',
+      objectives: 'Analizar oraciones simples',
+      duration: 'Cuatro semanas',
+    },
+    va: {
+      subject: 'Llengua',
+      topic: 'Anàlisi sintàctica de l’oració simple',
+      sourceText: 'Confonen subjecte i complements; fallen en identificar el verb.',
+      objectives: 'Analitzar oracions simples',
+      duration: 'Quatre setmanes',
+    },
+    en: {
+      subject: 'Language',
+      topic: 'Syntactic analysis of simple sentences',
+      sourceText: 'They confuse subject and complements; they fail to identify the verb.',
+      objectives: 'Analyse simple sentences',
+      duration: 'Four weeks',
+    },
+  },
+  'student-report': {
+    options: { level: 'Primaria' },
+    es: {
+      subject: 'Ciencias',
+      sourceText:
+        'A.: participa mucho y hace preguntas; le cuesta terminar las tareas a tiempo. M.: trabajo cuidado; poco dispuesta a hablar en grupo.',
+      constraints: 'Máximo 60 palabras por comentario',
+    },
+    va: {
+      subject: 'Ciències',
+      sourceText:
+        'A.: participa molt i fa preguntes; li costa acabar les tasques a temps. M.: treball cuidat; poc disposada a parlar en grup.',
+      constraints: 'Màxim 60 paraules per comentari',
+    },
+    en: {
+      subject: 'Science',
+      sourceText:
+        'A.: participates a lot and asks questions; struggles to finish tasks on time. M.: careful work; reluctant to speak in groups.',
+      constraints: 'Maximum 60 words per comment',
+    },
+  },
+  'structured-debate': {
+    options: { level: 'Bachillerato' },
+    es: {
+      subject: 'Filosofía',
+      topic: '¿Deben los móviles prohibirse en los institutos?',
+      objectives: 'Argumentar y rebatir con respeto',
+      duration: 'Dos sesiones de 50 minutos',
+    },
+    va: {
+      subject: 'Filosofia',
+      topic: 'Han de prohibir-se els mòbils als instituts?',
+      objectives: 'Argumentar i rebatre amb respecte',
+      duration: 'Dues sessions de 50 minuts',
+    },
+    en: {
+      subject: 'Philosophy',
+      topic: 'Should mobile phones be banned in schools?',
+      objectives: 'Argue and rebut respectfully',
+      duration: 'Two 50-minute sessions',
+    },
+  },
+  'group-cohesion': {
+    options: { level: 'ESO' },
+    es: {
+      topic: 'La cohesión del grupo tras el cambio de curso',
+      sourceText: 'Grupo nuevo con subgrupos muy marcados y poca colaboración.',
+      duration: '50 minutos',
+    },
+    va: {
+      topic: 'La cohesió del grup després del canvi de curs',
+      sourceText: 'Grup nou amb subgrups molt marcats i poca col·laboració.',
+      duration: '50 minuts',
+    },
+    en: {
+      topic: 'Group cohesion after the change of year',
+      sourceText: 'New group with marked subgroups and little collaboration.',
+      duration: '50 minutes',
+    },
+  },
 }
