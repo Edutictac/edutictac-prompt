@@ -1,6 +1,6 @@
 # Changelog
 
-## Sense publicar
+## 1.17.0
 
 - Cinc plantilles noves: pla de suport individual, pla de recuperació o reforç, comentaris qualitatius per a famílies, debat estructurat i tutoria de cohesió de grup.
 

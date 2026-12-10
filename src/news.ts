@@ -4,12 +4,22 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.16.0'
+export const newsVersion = '1.17.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'support-plan',
+    text: {
+      es: 'Cinco herramientas nuevas: plan de apoyo individual, plan de recuperación, comentarios para familias, debate y tutoría de grupo.',
+      'ca-valencia':
+        'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
+      ca: 'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
+      en: 'Five new tools: individual support plan, recovery plan, family comments, debate and group tutoring.',
+    },
+  },
   {
     templateId: 'coloring-page',
     text: {
@@ -35,15 +45,6 @@ export const news: NewsItem[] = [
       'ca-valencia': 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
       ca: 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
       en: 'Choose a SCORM activity type and prepare its grade and progress for Moodle and Aules.',
-    },
-  },
-  {
-    templateId: 'prompt-coach',
-    text: {
-      es: 'Protege tu borrador: confirma antes de cargar un ejemplo o salir del formulario.',
-      'ca-valencia': 'Protegix l’esborrany: confirma abans de carregar un exemple o eixir del formulari.',
-      ca: 'Protegeix l’esborrany: confirma abans de carregar un exemple o sortir del formulari.',
-      en: 'Protect your draft: confirm before loading an example or leaving the form.',
     },
   },
 ]
