@@ -1,6 +1,6 @@
 # Changelog
 
-## Sense publicar
+## 1.18.0
 
 - Banc de prompts del centre: en la Biblioteca, el professorat dels centres que participen en la formació d'IA tria el seu centre amb el codi oficial de Conselleria, comparteix còpies dels seus prompts (amb nom o sense) i copia els dels companys a la seua biblioteca. Avís de dades personals abans de compartir; els comptes d'alumnat no hi accedixen. L'enllaç `?centre=<codi>` obri la pestanya del banc amb el codi omplit.
 - La rúbrica demana descriptors que descriguen el que es veu o se sent en el treball (sense «adequat», «correctament» ni «bé»), limitats als criteris aportats, amb nivells que canvien de qualitat i no només de quantitat, vàlids per a totes les formes de lliurament i amb l'indicador més difícil d'observar al final.
