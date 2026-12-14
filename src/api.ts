@@ -47,3 +47,49 @@ export const putPreferences = (values: PreferenceValues) =>
     method: 'PUT',
     body: JSON.stringify(values),
   })
+
+// Banc de prompts del centre (codi oficial de Conselleria, llista tancada en el servidor).
+export interface Centre {
+  code: string
+  name: string
+  locality: string
+}
+export interface CentrePrompt {
+  id: string
+  sourceId: string
+  title: string
+  prompt: string
+  templateId?: string
+  values?: Record<string, string>
+  language: SavedPrompt['language']
+  tags: string[]
+  notes?: string
+  categoryName?: string
+  authorName: string
+  sharedAt: string
+  mine: boolean
+}
+export const isStudentAccount = (user: AuthUser | null) => Boolean(user?.sub.startsWith('student:'))
+export const getCentre = () => apiRequest<{ available: boolean; centre: Centre | null }>('/api/centre')
+export const lookupCentre = (code: string) => apiRequest<Centre>(`/api/centre/lookup?code=${encodeURIComponent(code)}`)
+export const joinCentre = (code: string) =>
+  apiRequest<{ centre: Centre }>('/api/centre', { method: 'PUT', body: JSON.stringify({ code }) })
+export const leaveCentre = () => apiRequest<void>('/api/centre', { method: 'DELETE' })
+export const getCentrePrompts = () => apiRequest<{ centre: Centre; prompts: CentrePrompt[] }>('/api/centre/prompts')
+export const shareWithCentre = (prompt: SavedPrompt, anonymous: boolean) =>
+  apiRequest<CentrePrompt>(`/api/centre/prompts/${encodeURIComponent(prompt.id)}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      title: prompt.title,
+      prompt: prompt.prompt,
+      templateId: prompt.templateId,
+      values: prompt.values,
+      language: prompt.language,
+      tags: prompt.tags,
+      notes: prompt.notes,
+      categoryName: prompt.categoryName,
+      anonymous,
+    }),
+  })
+export const unshareFromCentre = (id: string) =>
+  apiRequest<void>(`/api/centre/prompts/${encodeURIComponent(id)}`, { method: 'DELETE' })

@@ -11,6 +11,16 @@ export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' })
 
 export const news: NewsItem[] = [
   {
+    view: 'library',
+    text: {
+      es: 'Banco de prompts del centro: si tu centro participa en la formación de IA, comparte tus prompts con el profesorado y copia los suyos.',
+      'ca-valencia':
+        'Banc de prompts del centre: si el teu centre participa en la formació d’IA, compartix els teus prompts amb el professorat i copia els seus.',
+      ca: 'Banc de prompts del centre: si el teu centre participa en la formació d’IA, comparteix els teus prompts amb el professorat i copia els seus.',
+      en: 'School prompt bank: if your school takes part in the AI training, share your prompts with colleagues and copy theirs.',
+    },
+  },
+  {
     templateId: 'support-plan',
     text: {
       es: 'Cinco herramientas nuevas: plan de apoyo individual, plan de recuperación, comentarios para familias, debate y tutoría de grupo.',
@@ -36,15 +46,6 @@ export const news: NewsItem[] = [
       'ca-valencia': 'Imatge nova i ajuda per a apegar els prompts en la IA que tries.',
       ca: 'Imatge nova i ajuda per enganxar els prompts a la IA que triïs.',
       en: 'New look and guidance for pasting prompts into your chosen AI tool.',
-    },
-  },
-  {
-    templateId: 'scorm',
-    text: {
-      es: 'Elige el tipo de actividad SCORM y prepara su nota y progreso para Moodle y Aules.',
-      'ca-valencia': 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
-      ca: 'Tria el tipus d’activitat SCORM i prepara la nota i el progrés per a Moodle i Aules.',
-      en: 'Choose a SCORM activity type and prepare its grade and progress for Moodle and Aules.',
     },
   },
 ]

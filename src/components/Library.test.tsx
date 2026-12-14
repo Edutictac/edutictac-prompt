@@ -39,6 +39,7 @@ const renderLibrary = (user: { sub: string } | null = null) => {
       setSearch={vi.fn()}
       remove={vi.fn()}
       duplicate={vi.fn()}
+      copyFromCentre={vi.fn(async () => {})}
       exportAll={vi.fn()}
       importFile={vi.fn()}
       openSavedPrompt={vi.fn()}

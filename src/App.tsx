@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { templates } from './templates'
 import { translations } from './locales'
 import type { SavedPrompt } from './types'
-import { login, logout } from './api'
+import { login, logout, type CentrePrompt } from './api'
 import { usePromptLibrary, type PromptLibraryEvent } from './prompts/usePromptLibrary'
 import { useAuth } from './app/useAuth'
 import { usePreferences } from './app/usePreferences'
@@ -312,6 +312,27 @@ export default function App() {
   async function duplicate(item: SavedPrompt) {
     await library.duplicate(item, t.duplicateSuffix)
   }
+  // Copia un prompt del banc del centre a la biblioteca personal, com un prompt nou.
+  async function copyFromCentre(item: CentrePrompt) {
+    const now = new Date().toISOString()
+    await library.duplicate(
+      {
+        id: item.id,
+        title: item.title,
+        prompt: item.prompt,
+        templateId: item.templateId,
+        values: item.values,
+        language: item.language,
+        tags: item.tags,
+        notes: item.notes,
+        favorite: false,
+        createdAt: now,
+        updatedAt: now,
+        version: 1,
+      },
+      '',
+    )
+  }
   function download(name: string, data: string, type = 'application/json') {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([data], { type }))
@@ -408,6 +429,7 @@ export default function App() {
           setSearch={setSearch}
           remove={remove}
           duplicate={duplicate}
+          copyFromCentre={copyFromCentre}
           exportAll={exportAll}
           importFile={importFile}
           openSavedPrompt={openSavedPrompt}

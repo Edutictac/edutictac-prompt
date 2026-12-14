@@ -3,6 +3,7 @@ import { applyExtended2 } from './locales/extended2'
 import { applyExtended3 } from './locales/extended3'
 import { applyExtended4 } from './locales/extended4'
 import { applyExtended5 } from './locales/extended5'
+import { applyExtended6 } from './locales/extended6'
 import type { Language } from './types'
 export const translations: Record<Language, Record<string, string>> = {
   es: {
@@ -541,6 +542,7 @@ applyExtended2(translations)
 applyExtended3(translations)
 applyExtended4(translations)
 applyExtended5(translations)
+applyExtended6(translations)
 export function detectLanguage(): Language {
   const value = localStorage.getItem('edutictac-language')
   if (value === 'es' || value === 'ca' || value === 'ca-valencia' || value === 'en') return value
