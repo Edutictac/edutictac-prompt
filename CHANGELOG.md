@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.2
+
+- Ajuda: vídeo «Preparar, provar i guardar un prompt» (PeerTube d'EduTicTac, en valencià amb subtítols). No es carrega fins que es prem «Veure el vídeo».
+
 ## 1.18.1
 
 - Ajuda: secció nova «Banc de prompts del centre» amb els passos per a unir-se al centre, compartir un prompt i fer servir els dels companys.

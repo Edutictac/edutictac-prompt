@@ -863,3 +863,33 @@ const agentHelp: Record<Language, HelpSection> = {
 for (const language of ['es', 'ca-valencia', 'ca', 'en'] as Language[])
   guides[language].sections.splice(1, 0, practicalHelp[language].editor, agentHelp[language])
 export const helpGuide = (language: Language): HelpGuide => guides[language]
+
+// Vídeo d'introducció (PeerTube d'EduTicTac). Només hi ha versió en valencià,
+// amb subtítols; no es carrega fins que la persona prem el botó.
+export const helpVideoId = 'qjZUUCaFkm2iycBWgqkhRt'
+export const helpVideo: Record<Language, { title: string; text: string; play: string; note: string }> = {
+  es: {
+    title: 'Vídeo: preparar, probar y guardar un prompt',
+    text: 'En menos de cinco minutos: preparar un encargo con un formulario, probarlo en Copilot, revisar la respuesta y guardarlo en la biblioteca.',
+    play: 'Ver el vídeo (4:30)',
+    note: 'Vídeo en valenciano con subtítulos. Se reproduce desde videos.edutictac.es.',
+  },
+  'ca-valencia': {
+    title: 'Vídeo: preparar, provar i guardar un prompt',
+    text: 'En menys de cinc minuts: preparar un encàrrec amb un formulari, provar-lo en Copilot, revisar la resposta i guardar-lo en la biblioteca.',
+    play: 'Veure el vídeo (4:30)',
+    note: 'Vídeo amb subtítols. Es reproduïx des de videos.edutictac.es.',
+  },
+  ca: {
+    title: 'Vídeo: preparar, provar i desar un prompt',
+    text: 'En menys de cinc minuts: preparar un encàrrec amb un formulari, provar-lo a Copilot, revisar la resposta i desar-lo a la biblioteca.',
+    play: 'Mira el vídeo (4:30)',
+    note: 'Vídeo en valencià amb subtítols. Es reprodueix des de videos.edutictac.es.',
+  },
+  en: {
+    title: 'Video: prepare, test and save a prompt',
+    text: 'In under five minutes: prepare a request with a form, test it in Copilot, review the answer and save it to your library.',
+    play: 'Watch the video (4:30)',
+    note: 'Video in Valencian with Valencian subtitles. It plays from videos.edutictac.es.',
+  },
+}

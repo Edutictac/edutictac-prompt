@@ -1,4 +1,5 @@
-import { helpGuide } from '../help'
+import { useState } from 'react'
+import { helpGuide, helpVideo, helpVideoId } from '../help'
 import { practicalHelp } from '../helpPractical'
 import type { Language } from '../types'
 
@@ -13,11 +14,33 @@ export function HelpView({
 }) {
   const guide = helpGuide(language)
   const practical = practicalHelp[language]
+  const video = helpVideo[language]
+  const [showVideo, setShowVideo] = useState(false)
   return (
     <main className="page help">
       <p className="eyebrow">{t.help}</p>
       <h1>{guide.title}</h1>
       <p className="help-lead">{guide.lead}</p>
+      <section className="help-video" aria-labelledby="help-video-title">
+        <h2 id="help-video-title">{video.title}</h2>
+        <p>{video.text}</p>
+        {showVideo ? (
+          <div className="help-video-frame">
+            <iframe
+              title={video.title}
+              src={`https://videos.edutictac.es/videos/embed/${helpVideoId}?subtitle=ca&warningTitle=0&p2p=0&autoplay=1`}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+            />
+          </div>
+        ) : (
+          <button type="button" className="primary help-video-play" onClick={() => setShowVideo(true)}>
+            ▶ {video.play}
+          </button>
+        )}
+        <p className="help-video-note">{video.note}</p>
+      </section>
       <section className="help-quick" aria-labelledby="help-practical-title">
         <h2 id="help-practical-title">{practical.heading}</h2>
         <p>{practical.intro}</p>

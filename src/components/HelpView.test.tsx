@@ -27,3 +27,14 @@ describe('ayuda práctica docente', () => {
     }
   })
 })
+
+describe('vídeo de l’ajuda', () => {
+  it('no carrega PeerTube fins que es prem el botó', async () => {
+    const { container } = render(<HelpView language="ca-valencia" t={translations['ca-valencia']} onChoose={vi.fn()} />)
+    expect(container.querySelector('iframe')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: /Veure el vídeo/ }))
+    const frame = container.querySelector('iframe')
+    expect(frame?.getAttribute('src')).toContain('videos.edutictac.es/videos/embed/qjZUUCaFkm2iycBWgqkhRt')
+    expect(frame?.getAttribute('title')).toBe('Vídeo: preparar, provar i guardar un prompt')
+  })
+})
