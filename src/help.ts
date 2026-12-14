@@ -140,6 +140,35 @@ const es: HelpGuide = {
       ],
     },
     {
+      id: 'centre-bank',
+      title: 'Banco de prompts del centro',
+      intro:
+        'Si tu centro participa en la formación de IA, el profesorado puede compartir prompts en un banco común. Hay que haber iniciado sesión con una cuenta docente.',
+      points: [
+        [
+          '1. Únete a tu centro (solo la primera vez).',
+          'En «Mi biblioteca», abre la pestaña «Banco del centro», escribe el código oficial del centro (8 cifras; empieza por 03 en Alicante, 12 en Castellón y 46 en Valencia) y pulsa «Buscar». Si el nombre es el de tu centro, pulsa «Sí, es mi centro». Con el enlace o el QR de la formación, el código ya aparece escrito.',
+        ],
+        [
+          '2. Comparte un prompt.',
+          'Primero guárdalo en tu biblioteca con «Guardar». Después, en la pestaña «Mi biblioteca», pulsa «Compartir con el centro» en su tarjeta, lee el aviso y pulsa «Compartir». Si marcas «Publicar sin mi nombre», aparecerá como «Docente del centro».',
+        ],
+        [
+          '3. Usa los de tus compañeros.',
+          'En «Banco del centro» puedes buscar, abrir un prompt en la IA, copiarlo o pulsar «Copiar a mi biblioteca» para adaptarlo sin cambiar el original.',
+        ],
+        [
+          'Se comparte una copia:',
+          'si después cambias tu prompt, vuelve a pulsar «Compartir con el centro» para actualizar la del banco. Con «Retirar del banco» quitas uno tuyo; tu copia personal se conserva.',
+        ],
+        [
+          'Cambiar de centro:',
+          'pulsa «Cambiar de centro» en la parte superior del banco. Lo que ya habías compartido se queda en el banco anterior.',
+        ],
+      ],
+      tip: 'Antes de compartir, comprueba que el prompt no lleva nombres ni datos personales del alumnado, de las familias o de compañeros.',
+    },
+    {
       id: 'good-use',
       title: 'Buen uso',
       points: [
@@ -295,6 +324,35 @@ const va: HelpGuide = {
           'esborrar les dades del navegador elimina la còpia local. Si no uses compte, exporta abans la biblioteca en JSON.',
         ],
       ],
+    },
+    {
+      id: 'centre-bank',
+      title: 'Banc de prompts del centre',
+      intro:
+        'Si el teu centre participa en la formació d’IA, el professorat pot compartir prompts en un banc comú. Cal haver iniciat sessió amb un compte docent.',
+      points: [
+        [
+          '1. Unix-te al teu centre (només la primera vegada).',
+          'En «La meua biblioteca», obri la pestanya «Banc del centre», escriu el codi oficial del centre (8 xifres; comença per 03 a Alacant, 12 a Castelló i 46 a València) i prem «Buscar». Si el nom és el del teu centre, prem «Sí, és el meu centre». Amb l’enllaç o el QR de la formació, el codi ja apareix escrit.',
+        ],
+        [
+          '2. Compartix un prompt.',
+          'Primer guarda’l en la teua biblioteca amb «Guardar». Després, en la pestanya «La meua biblioteca», prem «Compartir amb el centre» en la seua targeta, llig l’avís i prem «Compartir». Si marques «Publicar sense el meu nom», eixirà com a «Docent del centre».',
+        ],
+        [
+          '3. Usa els dels teus companys.',
+          'En «Banc del centre» pots buscar, obrir un prompt en la IA, copiar-lo o prémer «Copiar a la meua biblioteca» per a adaptar-lo sense canviar l’original.',
+        ],
+        [
+          'Es compartix una còpia:',
+          'si després canvies el teu prompt, torna a prémer «Compartir amb el centre» per a actualitzar la del banc. Amb «Retirar del banc» lleves un dels teus; la teua còpia personal es conserva.',
+        ],
+        [
+          'Canviar de centre:',
+          'prem «Canviar de centre» en la part de dalt del banc. El que ja havies compartit es queda en el banc anterior.',
+        ],
+      ],
+      tip: 'Abans de compartir, comprova que el prompt no porta noms ni dades personals de l’alumnat, de les famílies o de companys.',
     },
     {
       id: 'good-use',
@@ -454,6 +512,35 @@ const ca: HelpGuide = {
       ],
     },
     {
+      id: 'centre-bank',
+      title: 'Banc de prompts del centre',
+      intro:
+        'Si el teu centre participa en la formació d’IA, el professorat pot compartir prompts en un banc comú. Cal haver iniciat sessió amb un compte docent.',
+      points: [
+        [
+          '1. Uneix-te al teu centre (només la primera vegada).',
+          'A «La meva biblioteca», obre la pestanya «Banc del centre», escriu el codi oficial del centre (8 xifres; comença per 03 a Alacant, 12 a Castelló i 46 a València) i prem «Cerca». Si el nom és el del teu centre, prem «Sí, és el meu centre». Amb l’enllaç o el QR de la formació, el codi ja hi apareix escrit.',
+        ],
+        [
+          '2. Comparteix un prompt.',
+          'Primer desa’l a la teva biblioteca amb «Desa». Després, a la pestanya «La meva biblioteca», prem «Comparteix amb el centre» a la seva targeta, llegeix l’avís i prem «Comparteix». Si marques «Publica sense el meu nom», sortirà com a «Docent del centre».',
+        ],
+        [
+          '3. Fes servir els dels teus companys.',
+          'A «Banc del centre» pots cercar, obrir un prompt a la IA, copiar-lo o prémer «Copia a la meva biblioteca» per adaptar-lo sense canviar l’original.',
+        ],
+        [
+          'Es comparteix una còpia:',
+          'si després canvies el teu prompt, torna a prémer «Comparteix amb el centre» per actualitzar la del banc. Amb «Retira del banc» en treus un de teu; la teva còpia personal es conserva.',
+        ],
+        [
+          'Canviar de centre:',
+          'prem «Canvia de centre» a la part de dalt del banc. El que ja havies compartit es queda al banc anterior.',
+        ],
+      ],
+      tip: 'Abans de compartir, comprova que el prompt no porta noms ni dades personals de l’alumnat, de les famílies o de companys.',
+    },
+    {
       id: 'good-use',
       title: 'Bon ús',
       points: [
@@ -609,6 +696,35 @@ const en: HelpGuide = {
           'clearing browser data deletes the local copy. If you don’t use an account, export the library as JSON first.',
         ],
       ],
+    },
+    {
+      id: 'centre-bank',
+      title: 'School prompt bank',
+      intro:
+        'If your school takes part in the AI training, teachers can share prompts in a common bank. You need to be signed in with a teacher account.',
+      points: [
+        [
+          '1. Join your school (first time only).',
+          'In “My library”, open the “School bank” tab, enter the official school code (8 digits; it starts with 03 in Alicante, 12 in Castellón and 46 in Valencia) and press “Search”. If the name is your school’s, press “Yes, this is my school”. With the link or QR from the training, the code is already filled in.',
+        ],
+        [
+          '2. Share a prompt.',
+          'First save it to your library with “Save”. Then, in the “My library” tab, press “Share with school” on its card, read the notice and press “Share”. If you tick “Publish without my name”, it appears as “Teacher at the school”.',
+        ],
+        [
+          '3. Use your colleagues’ prompts.',
+          'In “School bank” you can search, open a prompt in the AI, copy it or press “Copy to my library” to adapt it without changing the original.',
+        ],
+        [
+          'A copy is shared:',
+          'if you change your prompt later, press “Share with school” again to update the bank copy. “Remove from bank” takes one of yours out; your personal copy is kept.',
+        ],
+        [
+          'Changing school:',
+          'press “Change school” at the top of the bank. What you already shared stays in the previous bank.',
+        ],
+      ],
+      tip: 'Before sharing, check that the prompt contains no names or personal data about students, families or colleagues.',
     },
     {
       id: 'good-use',
