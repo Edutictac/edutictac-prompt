@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.19.1
+
+- Documental d’investigació: exemple nou sobre l’expedició Balmis (1803-1806) i exemples nous al camp del tema.
+
 ## 1.19.0
 
-- Nova plantilla «Documental d’investigació»: documental breu sobre un tauler amb mapa real, imatges clavades amb efecte Ken Burns, notes, segells i narració, en horitzontal (16:9), vertical (9:16) o tots dos. Dues eixides: pàgina HTML animada o guió amb pla de producció (`guion.json`, `.srt`, llista d’imatges i muntatge en CapCut, Canva, OpenShot o Kdenlive). Fases d’investigació amb fonts i coordenades verificades, imatges generades marcades com a «Recreació» i, si el fa l’alumnat, rols i rúbrica.
+- Nova plantilla «Documental d’investigació»: documental breu sobre un tauler amb mapa real, imatges clavades amb efecte Ken Burns, notes, segells i narració, en horitzontal (16:9), vertical (9:16) o tots dos. Dues eixides: pàgina HTML animada o guió amb pla de producció (`guion.json`, `.srt`, llista d’imatges i muntatge en CapCut, Canva, OpenShot o Kdenlive). Fases d’investigació amb fonts i coordenades verificades, imatges generades marcades com a «Recreació» i, si el fa l’alumnat, rols i rúbrica. Idea original adaptada d’una skill compartida al xat de Telegram ChatGPT-IA-edu: https://t.me/ChatGPTedu/1
 
 ## 1.18.2
 

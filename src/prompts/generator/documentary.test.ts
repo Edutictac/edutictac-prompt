@@ -8,14 +8,14 @@ const languages: Language[] = ['es', 'ca-valencia', 'ca', 'en']
 
 describe('documental d’investigació', () => {
   it('genera per defecte la pàgina HTML amb mapa real, zones segures i fases', () => {
-    const result = generatePrompt(template, { topic: 'Enigma', outputFormat: 'HTML animado' }, 'ca-valencia')
-    for (const text of ['Enigma', 'Natural Earth', 'Ken Burns', 'MANIFEST', 'zones segures', 'Recreació', 'Fase 4'])
+    const result = generatePrompt(template, { topic: 'Balmis', outputFormat: 'HTML animado' }, 'ca-valencia')
+    for (const text of ['Balmis', 'Natural Earth', 'Ken Burns', 'MANIFEST', 'zones segures', 'Recreació', 'Fase 4'])
       expect(result).toContain(text)
     expect(result).not.toContain('guion.json')
   })
 
   it('genera el guió i el pla de producció amb guion.json i .srt', () => {
-    const result = generatePrompt(template, { topic: 'Enigma', outputFormat: 'Guion y plan de producción' }, 'es')
+    const result = generatePrompt(template, { topic: 'Balmis', outputFormat: 'Guion y plan de producción' }, 'es')
     for (const text of ['guion.json', '.srt', 'CapCut', 'Recreación']) expect(result).toContain(text)
     expect(result).not.toContain('MANIFEST')
   })

@@ -1,7 +1,8 @@
 import type { Language } from '../../types'
 
 // Brief de producción de la plantilla «Documental de investigación». Idea
-// adaptada de un método para documentales sobre un tablero de investigación
+// original compartida en el chat de Telegram ChatGPT-IA-edu
+// (https://t.me/ChatGPTedu/1): un método para documentales sobre un tablero de investigación
 // (mapa real, fotos clavadas con efecto Ken Burns, notas tecleadas, sellos,
 // hilos rojos y cámara continua), reescrita para que la ejecute cualquier IA
 // sin motor local: o bien una página HTML animada, o bien un guion con plan
