@@ -69,6 +69,7 @@ export const templateNameKeys: Record<string, string> = {
   'student-report': 'templateStudentReport',
   'structured-debate': 'templateStructuredDebate',
   'group-cohesion': 'templateGroupCohesion',
+  documentary: 'templateDocumentary',
   free: 'templateFree',
 }
 export const fieldNameKeys: Record<string, string> = {
@@ -120,6 +121,10 @@ export const fieldNameKeys: Record<string, string> = {
   activityIdea: 'activityIdea',
   videoVariant: 'videoVariant',
   videoFinish: 'videoFinish',
+  docCreator: 'docCreator',
+  docFormat: 'docFormat',
+  docMapStyle: 'docMapStyle',
+  docMusic: 'docMusic',
   tone: 'toneOption',
   brandColors: 'brandColors',
   voice: 'voice',

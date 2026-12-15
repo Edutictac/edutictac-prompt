@@ -193,6 +193,19 @@ const keywords: Record<string, string[]> = {
   'structured-debate': ['debate', 'debat', 'tertulia', 'tertúlia', 'oratoria', 'argumentar'],
   'group-cohesion': ['tutoría', 'tutoria', 'convivencia', 'convivència', 'cohesión', 'cohesió', 'acoso', 'assetjament'],
   'unit-reflection': ['reflexión docente', 'reflexión práctica', 'mejora unidad', 'teacher reflection'],
+  documentary: [
+    'documental',
+    'documentary',
+    'vídeo',
+    'video',
+    'mapa',
+    'historia',
+    'història',
+    'reels',
+    'shorts',
+    'tiktok',
+    'ken burns',
+  ],
 }
 
 export function normalizeSearchText(value: string): string {

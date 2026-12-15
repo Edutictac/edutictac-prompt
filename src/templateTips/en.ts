@@ -285,4 +285,8 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Prepare a tutoring session to improve group cohesion and coexistence.',
     tip: 'Describe the general situation of the group, without names or specific cases.',
   },
+  documentary: {
+    use: 'Create a short documentary about a historical, scientific or current event, with a real map, pinned images and narration, as an animated page or as a script to edit.',
+    tip: 'Choose “Made by students” to include roles and a rubric. Check the sources and coordinates before approving the script.',
+  },
 }

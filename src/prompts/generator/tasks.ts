@@ -256,6 +256,14 @@ export function buildTask({
         : catalan
           ? `Ajuda el professorat a reflexionar sobre la unitat acabada de ${topic} només amb les observacions aportades. Si falten observacions, demana-les primer. Separa els fets de les interpretacions i els dubtes. Identifica què ha funcionat, les dificultats pendents i possibles causes sense culpabilitzar; proposa dos o tres canvis pràctics, com aplicar-los la pròxima vegada i quines evidències permetrien valorar-los. No s’han d’inventar resultats.`
           : `Ayuda al profesorado a reflexionar sobre la unidad terminada de ${topic} usando solo las observaciones aportadas. Si faltan observaciones, pídelas primero. Separa los hechos de las interpretaciones y las dudas. Identifica qué ha funcionado, las dificultades pendientes y posibles causas sin culpabilizar; propón dos o tres cambios prácticos, cómo aplicarlos la próxima vez y qué evidencias permitirían valorarlos. No inventes resultados.`,
+    documentary: () =>
+      language === 'en'
+        ? `Create a short documentary about this topic: ${topic}. It is told on an investigation board with a real map, pinned images and typed notes. Take into account the audience and objective given. Follow the phase method: research and verify first, then the script, and do not build anything until the script is approved.`
+        : language === 'ca-valencia'
+          ? `Crea un documental breu sobre este tema: ${topic}. Es conta sobre un tauler d’investigació amb un mapa real, imatges clavades i notes teclejades. Tingues en compte el públic i l’objectiu indicats. Seguix el mètode per fases: primer investiga i verifica, després el guió, i no construïsques res fins que s’aprove el guió.`
+          : language === 'ca'
+            ? `Crea un documental breu sobre aquest tema: ${topic}. S’explica sobre un tauler d’investigació amb un mapa real, imatges clavades i notes picades a màquina. Tingues en compte el públic i l’objectiu indicats. Segueix el mètode per fases: primer investiga i verifica, després el guió, i no construeixis res fins que s’aprovi el guió.`
+            : `Crea un documental breve sobre este tema: ${topic}. Se cuenta sobre un tablero de investigación con un mapa real, imágenes clavadas y notas mecanografiadas. Ten en cuenta el público y el objetivo indicados. Sigue el método por fases: primero investiga y verifica, después el guion, y no construyas nada hasta que se apruebe el guion.`,
   }
 
   return (taskBuilders[templateId] || (() => value('task') || `${d.design} ${topic}.`))()

@@ -57,6 +57,7 @@ describe('plantillas de prompts', () => {
       'common-cartridge': ['Common Cartridge'],
       'html-game': ['HTML'],
       'explainer-video': ['HTML', 'Markdown'],
+      documentary: ['HTML animado', 'Guion y plan de producción'],
     }
     for (const template of templates) {
       const last = template.fields[template.fields.length - 1]

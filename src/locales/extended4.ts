@@ -487,6 +487,55 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           : language === 'es'
             ? 'Crear versiones A/B equivalentes'
             : 'Crear versions A/B equivalents',
+      templateDocumentary:
+        language === 'en'
+          ? 'Investigation-board documentary (video)'
+          : language === 'es'
+            ? 'Documental de investigación (vídeo)'
+            : language === 'ca'
+              ? 'Documental d’investigació (vídeo)'
+              : 'Documental d’investigació (vídeo)',
+      docCreator:
+        language === 'en'
+          ? 'Who makes it'
+          : language === 'es'
+            ? 'Quién lo hace'
+            : language === 'ca'
+              ? 'Qui el fa'
+              : 'Qui el fa',
+      docFormat:
+        language === 'en'
+          ? 'Screen format'
+          : language === 'es'
+            ? 'Formato de pantalla'
+            : language === 'ca'
+              ? 'Format de pantalla'
+              : 'Format de pantalla',
+      docMapStyle:
+        language === 'en'
+          ? 'Map style'
+          : language === 'es'
+            ? 'Estilo del mapa'
+            : language === 'ca'
+              ? 'Estil del mapa'
+              : 'Estil del mapa',
+      docMusic: language === 'en' ? 'Music' : language === 'es' ? 'Música' : language === 'ca' ? 'Música' : 'Música',
+      'placeholderTopic-documentary':
+        language === 'en'
+          ? 'E.g. How Enigma was broken, the Valencia flood of 1957, the first trip to the Moon...'
+          : language === 'es'
+            ? 'Ej. Cómo se descifró Enigma, la riada de Valencia de 1957, el primer viaje a la Luna...'
+            : language === 'ca'
+              ? 'Ex. Com es va desxifrar Enigma, la riuada de València del 1957, el primer viatge a la Lluna...'
+              : 'Ex. Com es va desxifrar Enigma, la riuada de València de 1957, el primer viatge a la Lluna...',
+      'placeholderSourceText-documentary':
+        language === 'en'
+          ? 'Paste notes, a text or reliable sources to base it on (optional; otherwise the AI researches and cites its sources)...'
+          : language === 'es'
+            ? 'Pega apuntes, un texto o fuentes fiables en que basarlo (opcional; si no, la IA investiga y cita sus fuentes)...'
+            : language === 'ca'
+              ? 'Enganxa apunts, un text o fonts fiables en què basar-lo (opcional; si no, la IA investiga i cita les fonts)...'
+              : 'Enganxa apunts, un text o fonts fiables en què basar-lo (opcional; si no, la IA investiga i cita les fonts)...',
       templateCaseStudy:
         language === 'en'
           ? 'Case study'

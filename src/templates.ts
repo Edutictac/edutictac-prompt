@@ -127,6 +127,7 @@ const ownFormatTemplates = [
   'common-cartridge',
   'html-game',
   'explainer-video',
+  'documentary',
   'illustrated-worksheet',
   'coloring-page',
 ]

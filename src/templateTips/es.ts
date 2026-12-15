@@ -285,4 +285,8 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Prepara una sesión de tutoría para mejorar la cohesión y la convivencia del grupo.',
     tip: 'Describe la situación general del grupo, sin nombres ni casos concretos.',
   },
+  documentary: {
+    use: 'Crear un documental breve sobre un hecho histórico, científico o de actualidad, con mapa real, imágenes clavadas y narración, como página animada o como guion para montarlo.',
+    tip: 'Elige «Lo crea el alumnado» para que incluya roles y rúbrica. Revisa las fuentes y las coordenadas antes de aprobar el guion.',
+  },
 }

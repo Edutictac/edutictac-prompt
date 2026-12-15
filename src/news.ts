@@ -4,12 +4,22 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.18.0'
+export const newsVersion = '1.19.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'documentary',
+    text: {
+      es: 'Documental de investigación: un mapa real, imágenes clavadas y narración, como página animada o como guion para montarlo en clase.',
+      'ca-valencia':
+        'Documental d’investigació: un mapa real, imatges clavades i narració, com a pàgina animada o com a guió per a muntar-lo a classe.',
+      ca: 'Documental d’investigació: un mapa real, imatges clavades i narració, com a pàgina animada o com a guió per muntar-lo a classe.',
+      en: 'Investigation-board documentary: a real map, pinned images and narration, as an animated page or as a script to edit in class.',
+    },
+  },
   {
     view: 'library',
     text: {
@@ -37,15 +47,6 @@ export const news: NewsItem[] = [
       'ca-valencia': 'Crea dibuixos A4 per a pintar amb l’escena i el nivell de detall que tries.',
       ca: 'Crea dibuixos A4 per pintar amb l’escena i el nivell de detall que triïs.',
       en: 'Create A4 colouring pages with your chosen scene and level of detail.',
-    },
-  },
-  {
-    templateId: 'free',
-    text: {
-      es: 'Nueva imagen y ayuda para pegar tus prompts en la IA que elijas.',
-      'ca-valencia': 'Imatge nova i ajuda per a apegar els prompts en la IA que tries.',
-      ca: 'Imatge nova i ajuda per enganxar els prompts a la IA que triïs.',
-      en: 'New look and guidance for pasting prompts into your chosen AI tool.',
     },
   },
 ]

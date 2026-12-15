@@ -11,6 +11,14 @@ export function buildRoleDefault(
   level: string,
 ): string {
   const catalan = language === 'ca' || language === 'ca-valencia'
+  if (templateId === 'documentary')
+    return language === 'en'
+      ? `You are a documentary researcher, scriptwriter, editor and creative programmer${value('subject') ? ` specialising in ${value('subject')}` : ''}. You tell true stories rigorously, with verified sources, and with the pace of a cinematic documentary.`
+      : language === 'ca-valencia'
+        ? `Eres documentalista, guionista, muntador i programador creatiu${value('subject') ? ` especialitzat en ${value('subject')}` : ''}. Contes històries reals amb rigor, fonts verificades i el ritme d’un documental de cine.`
+        : language === 'ca'
+          ? `Ets documentalista, guionista, muntador i programador creatiu${value('subject') ? ` especialitzat en ${value('subject')}` : ''}. Expliques històries reals amb rigor, fonts verificades i el ritme d’un documental de cinema.`
+          : `Eres documentalista, guionista, montador y programador creativo${value('subject') ? ` especializado en ${value('subject')}` : ''}. Cuentas historias reales con rigor, fuentes verificadas y el ritmo de un documental de cine.`
   return templateId === 'explainer-video'
     ? language === 'en'
       ? `You are a scriptwriter, information designer, animation director and creative programmer. You turn documents${value('subject') ? ` about ${value('subject')}` : ''} into animated explainer films that anyone can understand at first sight.`

@@ -23,6 +23,7 @@ import {
 } from './texts'
 import { mechanicsFor, readCurriculum, readValue } from './values'
 import { videoBriefs } from './video'
+import { documentaryBrief } from './documentary'
 import { rubricChecks } from './rubricChecks'
 import { scormRequirements } from './scorm'
 
@@ -145,6 +146,7 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
     )
   if (value('refinement')) lines.push(`## ${l.refinement}\n${value('refinement')}`)
   if (template.id === 'explainer-video') lines.push(`## ${l.videoBrief}\n${videoBriefs[language]}`)
+  if (template.id === 'documentary') lines.push(`## ${l.videoBrief}\n${documentaryBrief(values, language)}`)
   const fileFormatInstruction = fileFormatInstructionFor(language, value('outputFormat'))
   const review = udlTemplates.has(template.id)
     ? u.checks

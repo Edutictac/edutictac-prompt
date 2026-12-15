@@ -3,6 +3,7 @@ import type { Language } from '../../../types'
 export type ReviewType = 'generic' | 'assessment' | 'adaptation' | 'communication' | 'document' | 'video'
 export const reviewTypes: Record<string, ReviewType> = {
   'explainer-video': 'video',
+  documentary: 'generic',
   rubric: 'assessment',
   checklist: 'assessment',
   'rating-scale': 'assessment',

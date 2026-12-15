@@ -285,4 +285,8 @@ export const caTips: Record<string, TemplateTip> = {
     use: 'Prepara una sessió de tutoria per millorar la cohesió i la convivència del grup.',
     tip: 'Descriu la situació general del grup, sense noms ni casos concrets.',
   },
+  documentary: {
+    use: 'Crear un documental breu sobre un fet històric, científic o d’actualitat, amb mapa real, imatges clavades i narració, com a pàgina animada o com a guió per muntar-lo.',
+    tip: 'Tria «El crea l’alumnat» perquè inclogui rols i rúbrica. Revisa les fonts i les coordenades abans d’aprovar el guió.',
+  },
 }
