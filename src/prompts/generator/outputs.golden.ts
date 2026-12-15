@@ -1,4 +1,4 @@
-// Generado con «npm run golden:update» (versión 1.19.0). No editar a mano.
+// Generado con «npm run golden:update» (versión 1.19.1). No editar a mano.
 export const goldenOutputs: Record<string, string> = {
   'learning-situation:es:empty': 'f646393a145c172b',
   'learning-situation:es:example': '6636d01ae8f2c505',
@@ -569,11 +569,11 @@ export const goldenOutputs: Record<string, string> = {
   'group-cohesion:en:empty': '5da85b7f922348bf',
   'group-cohesion:en:example': 'e30fa306ab9db586',
   'documentary:es:empty': '748648235a658f6f',
-  'documentary:es:example': '28cc0c9d3ad62a4d',
+  'documentary:es:example': '6ecd38fd609825ca',
   'documentary:ca-valencia:empty': 'f3f1145f585ca33f',
-  'documentary:ca-valencia:example': '2f6f69bb6796fc39',
+  'documentary:ca-valencia:example': '754b315a1c7553ab',
   'documentary:ca:empty': 'dc48a3bc3f3e8cd0',
-  'documentary:ca:example': 'dd5c4c69fc4419d0',
+  'documentary:ca:example': '948eaa68fc37fe67',
   'documentary:en:empty': '8f0a987e9f2b12b0',
-  'documentary:en:example': '0b0683616034ef17',
+  'documentary:en:example': '42b0cc060b1030fc',
 }

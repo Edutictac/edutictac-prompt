@@ -2,6 +2,7 @@
 
 ## 1.19.1
 
+- Documental d’investigació: amb l’eixida «Guió i pla de producció», la IA també genera el vídeo (fase 4) a partir del guió aprovat, sense esperar una altra petició; la revisió passa a la fase 5.
 - Documental d’investigació: exemple nou sobre l’expedició Balmis (1803-1806) i exemples nous al camp del tema.
 
 ## 1.19.0

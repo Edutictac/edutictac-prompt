@@ -14,6 +14,8 @@ type DocumentaryTexts = {
   images: string
   html: string
   plan: string
+  video: string
+  recordAlternative: [string, string]
   project: string
   review: string
 }
@@ -63,6 +65,9 @@ Hazlo solo cuando el guion esté aprobado. Entrega, en este orden:
 4. La lista de imágenes: nombre de archivo, escena, descripción, pie y, según el caso, el prompt listo para generarla o una búsqueda sugerida en Wikimedia Commons con la licencia que hay que comprobar.
 5. Un plan de montaje paso a paso para un editor de vídeo gratuito (CapCut, Canva, Clipchamp, OpenShot o Kdenlive): proyecto de 1920×1080 o 1080×1920; fondo de tablero con un mapa real de licencia libre (por ejemplo, Natural Earth u OpenStreetMap con su atribución); efecto Ken Burns en cada foto; zoom y desplazamiento entre puntos del mapa; rótulos, notas y sellos; ruta en rojo en las escenas de mapa; música libre de derechos entre 18 y 24 dB por debajo de la voz mientras se habla; subtítulos; cierre con hilos rojos y fundido a negro; y exportación. En vertical, respeta las zonas seguras: nada importante en el 12 % superior, el 20 % inferior ni el 12 % derecho.
 6. Los créditos con las fuentes y la licencia de cada imagen, del mapa y de la música.`,
+    video: `### Fase 4. Genera el vídeo
+En cuanto entregues el plan, sin esperar otra petición, construye tú el documental a partir del guion aprobado, para que haya un vídeo que se pueda ver y grabar desde el primer momento; el plan sirve después para hacer un montaje más cuidado. Si tu entorno puede generar vídeo directamente (por ejemplo, Veo en Gemini o Sora en ChatGPT), puedes crear además clips breves de recurso para las escenas a partir de los prompts de imagen, siempre con el pie «Recreación» y sin rostros de personas reales. El documental completo se construye igualmente así:`,
+    recordAlternative: ['o usar la salida «Guion y plan de producción»', 'o montarlo siguiendo el plan de producción'],
     project: `### Proyecto del alumnado
 Como lo crea el alumnado, añade al final una guía breve del proyecto: roles rotativos (investigación, guion, imagen, voz y montaje), pasos con tiempos realistas, una lista de comprobación de fuentes y una rúbrica de cuatro criterios con tres niveles: rigor y fuentes; guion y narración; uso ético de las imágenes y de la IA; y montaje y comunicación. Haz que el alumnado investigue y escriba; la IA solo le ayuda a revisar.`,
     review: `### Fase 4. Revisa antes de entregar
@@ -112,6 +117,9 @@ Fes-ho només quan el guió estiga aprovat. Entrega, en este orde:
 4. La llista d’imatges: nom d’arxiu, escena, descripció, peu i, segons el cas, el prompt preparat per a generar-la o una cerca suggerida en Wikimedia Commons amb la llicència que cal comprovar.
 5. Un pla de muntatge pas a pas per a un editor de vídeo gratuït (CapCut, Canva, Clipchamp, OpenShot o Kdenlive): projecte de 1920×1080 o 1080×1920; fons de tauler amb un mapa real de llicència lliure (per exemple, Natural Earth o OpenStreetMap amb la seua atribució); efecte Ken Burns en cada foto; zoom i desplaçament entre punts del mapa; rètols, notes i segells; ruta en roig en les escenes de mapa; música lliure de drets entre 18 i 24 dB per davall de la veu mentre es parla; subtítols; tancament amb fils rojos i fosa a negre; i exportació. En vertical, respecta les zones segures: res important en el 12 % superior, el 20 % inferior ni el 12 % dret.
 6. Els crèdits amb les fonts i la llicència de cada imatge, del mapa i de la música.`,
+    video: `### Fase 4. Genera el vídeo
+Tan prompte com entregues el pla, sense esperar una altra petició, construïx tu el documental a partir del guió aprovat, perquè hi haja un vídeo que es puga vore i gravar des del primer moment; el pla servix després per a fer un muntatge més acurat. Si el teu entorn pot generar vídeo directament (per exemple, Veo en Gemini o Sora en ChatGPT), pots crear també clips breus de recurs per a les escenes a partir dels prompts d’imatge, sempre amb el peu «Recreació» i sense cares de persones reals. El documental complet es construïx igualment així:`,
+    recordAlternative: ['o usar l’eixida «Guió i pla de producció»', 'o muntar-lo seguint el pla de producció'],
     project: `### Projecte de l’alumnat
 Com que el crea l’alumnat, afig al final una guia breu del projecte: rols rotatius (investigació, guió, imatge, veu i muntatge), passos amb temps realistes, una llista de comprovació de fonts i una rúbrica de quatre criteris amb tres nivells: rigor i fonts; guió i narració; ús ètic de les imatges i de la IA; i muntatge i comunicació. Fes que l’alumnat investigue i escriga; la IA només l’ajuda a revisar.`,
     review: `### Fase 4. Revisa abans d’entregar
@@ -161,6 +169,9 @@ Fes-ho només quan el guió estigui aprovat. Lliura, en aquest ordre:
 4. La llista d’imatges: nom de fitxer, escena, descripció, peu i, segons el cas, el prompt a punt per generar-la o una cerca suggerida a Wikimedia Commons amb la llicència que cal comprovar.
 5. Un pla de muntatge pas a pas per a un editor de vídeo gratuït (CapCut, Canva, Clipchamp, OpenShot o Kdenlive): projecte de 1920×1080 o 1080×1920; fons de tauler amb un mapa real de llicència lliure (per exemple, Natural Earth o OpenStreetMap amb la seva atribució); efecte Ken Burns a cada foto; zoom i desplaçament entre punts del mapa; rètols, notes i segells; ruta en vermell en les escenes de mapa; música lliure de drets entre 18 i 24 dB per sota de la veu mentre es parla; subtítols; tancament amb fils vermells i fosa a negre; i exportació. En vertical, respecta les zones segures: res important en el 12 % superior, el 20 % inferior ni el 12 % dret.
 6. Els crèdits amb les fonts i la llicència de cada imatge, del mapa i de la música.`,
+    video: `### Fase 4. Genera el vídeo
+Tan aviat com lliuris el pla, sense esperar una altra petició, construeix tu el documental a partir del guió aprovat, perquè hi hagi un vídeo que es pugui veure i enregistrar des del primer moment; el pla serveix després per fer un muntatge més acurat. Si el teu entorn pot generar vídeo directament (per exemple, Veo a Gemini o Sora a ChatGPT), pots crear també clips breus de recurs per a les escenes a partir dels prompts d’imatge, sempre amb el peu «Recreació» i sense cares de persones reals. El documental complet es construeix igualment així:`,
+    recordAlternative: ['o fer servir la sortida «Guió i pla de producció»', 'o muntar-lo seguint el pla de producció'],
     project: `### Projecte de l’alumnat
 Com que el crea l’alumnat, afegeix al final una guia breu del projecte: rols rotatius (investigació, guió, imatge, veu i muntatge), passos amb temps realistes, una llista de comprovació de fonts i una rúbrica de quatre criteris amb tres nivells: rigor i fonts; guió i narració; ús ètic de les imatges i de la IA; i muntatge i comunicació. Fes que l’alumnat investigui i escrigui; la IA només l’ajuda a revisar.`,
     review: `### Fase 4. Revisa abans de lliurar
@@ -210,6 +221,9 @@ Only once the script is approved. Deliver, in this order:
 4. The image list: file name, scene, description, caption and, as appropriate, the ready-to-use generation prompt or a suggested Wikimedia Commons search with the licence to check.
 5. A step-by-step editing plan for a free video editor (CapCut, Canva, Clipchamp, OpenShot or Kdenlive): a 1920×1080 or 1080×1920 project; a board background with a real, openly licensed map (for example Natural Earth or OpenStreetMap with its attribution); a Ken Burns effect on each photo; zoom and pan between map points; captions, notes and stamps; a red route in map scenes; royalty-free music 18 to 24 dB below the voice while it speaks; subtitles; an ending with red string and a fade to black; and export. In portrait, respect the safe areas: nothing important in the top 12 %, the bottom 20 % or the right 12 %.
 6. Credits with the sources and licence of each image, the map and the music.`,
+    video: `### Phase 4. Generate the video
+As soon as you deliver the plan, without waiting for another request, build the documentary yourself from the approved script, so there is a video that can be watched and recorded straight away; the plan is then for a more polished edit. If your environment can generate video directly (for example Veo in Gemini or Sora in ChatGPT), you may also create short B-roll clips for the scenes from the image prompts, always captioned "Reconstruction" and without the faces of real people. The full documentary is built in any case as follows:`,
+    recordAlternative: ['or use the "Script and production plan" output', 'or edit it following the production plan'],
     project: `### Student project
 As students are making it, add a short project guide at the end: rotating roles (research, script, images, voice and editing), steps with realistic timings, a source checklist and a rubric with four criteria and three levels: accuracy and sources; script and narration; ethical use of images and AI; and editing and communication. Have the students research and write; the AI only helps them review.`,
     review: `### Phase 4. Review before delivering
@@ -222,13 +236,19 @@ export const DOCUMENTARY_STUDENT_CREATOR = 'Lo crea el alumnado'
 
 export function documentaryBrief(values: Record<string, string>, language: Language): string {
   const t = texts[language]
+  const plan = values.outputFormat === DOCUMENTARY_PLAN_FORMAT
+  // Con el plan de producción, la IA también construye el vídeo (fase 4) con
+  // las mismas instrucciones que la salida HTML, y la revisión pasa a la fase 5.
+  const htmlSteps = t.html.split('\n').slice(2).join('\n')
+  const video = `${t.video}\n${htmlSteps.replace(...t.recordAlternative)}`
   return [
     t.research,
     t.script,
     t.images,
-    values.outputFormat === DOCUMENTARY_PLAN_FORMAT ? t.plan : t.html,
+    plan ? t.plan : t.html,
+    plan ? video : '',
     values.docCreator === DOCUMENTARY_STUDENT_CREATOR ? t.project : '',
-    t.review,
+    plan ? t.review.replace(/^### (Fase|Phase) 4/, '### $1 5') : t.review,
   ]
     .filter(Boolean)
     .join('\n\n')

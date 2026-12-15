@@ -14,10 +14,12 @@ describe('documental d’investigació', () => {
     expect(result).not.toContain('guion.json')
   })
 
-  it('genera el guió i el pla de producció amb guion.json i .srt', () => {
+  it('genera el guió, el pla de producció i després el vídeo', () => {
     const result = generatePrompt(template, { topic: 'Balmis', outputFormat: 'Guion y plan de producción' }, 'es')
-    for (const text of ['guion.json', '.srt', 'CapCut', 'Recreación']) expect(result).toContain(text)
-    expect(result).not.toContain('MANIFEST')
+    for (const text of ['guion.json', '.srt', 'CapCut', 'Recreación', 'Fase 4. Genera el vídeo', 'MANIFEST', 'Fase 5'])
+      expect(result).toContain(text)
+    expect(result).not.toContain('usar la salida «Guion y plan de producción»')
+    expect(result).not.toContain('Fase 3. Construye el documental en HTML')
   })
 
   it('afig rols i rúbrica només quan el crea l’alumnat', () => {
