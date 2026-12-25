@@ -2,8 +2,9 @@ import { catalog1 } from './templates/catalog1'
 import { catalog2 } from './templates/catalog2'
 import { catalog3 } from './templates/catalog3'
 import { catalog4 } from './templates/catalog4'
+import { catalog5 } from './templates/catalog5'
 import type { PromptTemplate, TemplateField } from './types'
-export const templates: PromptTemplate[] = [...catalog1, ...catalog2, ...catalog3, ...catalog4]
+export const templates: PromptTemplate[] = [...catalog1, ...catalog2, ...catalog3, ...catalog4, ...catalog5]
 
 // El curso de IA recomienda completar siempre que sea posible el contexto,
 // las restricciones y los criterios con los que se revisará el resultado.

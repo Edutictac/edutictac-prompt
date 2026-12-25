@@ -289,4 +289,44 @@ export const caTips: Record<string, TemplateTip> = {
     use: 'Crear un documental breu sobre un fet històric, científic o d’actualitat, amb mapa real, imatges clavades i narració, com a pàgina animada o com a guió per muntar-lo.',
     tip: 'Tria «El crea l’alumnat» perquè inclogui rols i rúbrica. Revisa les fonts i les coordenades abans d’aprovar el guió.',
   },
+  'word-search': {
+    use: 'Preparar el vocabulari i les pistes d’una sopa de lletres.',
+    tip: 'La IA falla en dibuixar quadrícules. Demana només paraules i pistes i munta el tauler a EduCrea.',
+  },
+  crossword: {
+    use: 'Preparar les respostes i les pistes d’uns mots encreuats.',
+    tip: 'Revisa que cada pista tingui una sola resposta. EduCrea calcula els encreuaments.',
+  },
+  'true-false': {
+    use: 'Crear afirmacions certes i falses amb explicació.',
+    tip: 'Indica al context els errors que veus a classe: seran les millors afirmacions falses.',
+  },
+  'fill-gaps': {
+    use: 'Crear frases amb un buit, banc de paraules i solucions.',
+    tip: 'Enganxa el text que heu treballat perquè les frases en surtin.',
+  },
+  matching: {
+    use: 'Crear parelles per relacionar conceptes, paraules o fets.',
+    tip: 'Digues quina relació vols: concepte i definició, causa i conseqüència, paraula i traducció…',
+  },
+  ordering: {
+    use: 'Crear una seqüència per ordenar: un procés, una història o una cronologia.',
+    tip: 'Comprova que cap pas es pugui intercanviar amb un altre.',
+  },
+  classifying: {
+    use: 'Crear elements per repartir en grups o categories.',
+    tip: 'Escriu al context els grups que vols; si no, els proposarà la IA.',
+  },
+  'listening-comprehension': {
+    use: 'Crear preguntes de comprensió sobre un àudio d’Idiomes o Música.',
+    tip: 'Enganxa la transcripció. A EduCrea hauràs d’afegir també l’àudio.',
+  },
+  'calculation-worksheet': {
+    use: 'Crear una fitxa d’operacions i problemes amb solucionari.',
+    tip: 'Revisa els resultats si fas servir un xat. EduCrea genera les operacions sense errors.',
+  },
+  'exercise-battery': {
+    use: 'Reunir diversos exercicis curts de tipus diferent en una sola activitat.',
+    tip: 'Entre 8 i 12 ítems solen ser suficients per a un repàs d’una sessió.',
+  },
 }

@@ -6,6 +6,7 @@ import { profileAdaptationTask } from './profileAdaptation'
 import { schoolDocumentTask } from './schoolDocument'
 import { criticalAnalysisTask } from './criticalAnalysis'
 import { educationalSupportTask, supportTemplateIds } from './educationalSupport'
+import { classActivityIds, classActivityTask } from './classActivities'
 import { localizeOption } from '../../optionLocales'
 import type { Language } from '../../types'
 import type { AssessmentTexts, DefaultTexts, GameTexts, UdlTexts } from './texts'
@@ -226,6 +227,7 @@ export function buildTask({
     ...Object.fromEntries(
       supportTemplateIds.map((id) => [id, () => educationalSupportTask(id, language, topic) as string]),
     ),
+    ...Object.fromEntries(classActivityIds.map((id) => [id, () => classActivityTask(id, language, topic, value)])),
     'expression-options': () =>
       language === 'en'
         ? `For the activity ${activity}, propose three feasible alternative ways for learners to demonstrate the same learning. For each, give instructions, resources, accessibility supports, evidence and how the supplied assessment criteria apply. Explain any trade-offs and ask for missing objectives or criteria rather than inventing them. The teacher checks equivalence and makes the assessment decisions.`

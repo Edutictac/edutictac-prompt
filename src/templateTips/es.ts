@@ -289,4 +289,44 @@ export const esTips: Record<string, TemplateTip> = {
     use: 'Crear un documental breve sobre un hecho histórico, científico o de actualidad, con mapa real, imágenes clavadas y narración, como página animada o como guion para montarlo.',
     tip: 'Elige «Lo crea el alumnado» para que incluya roles y rúbrica. Revisa las fuentes y las coordenadas antes de aprobar el guion.',
   },
+  'word-search': {
+    use: 'Preparar el vocabulario y las pistas de una sopa de letras.',
+    tip: 'La IA falla al dibujar cuadrículas. Pide solo palabras y pistas y monta el tablero en EduCrea.',
+  },
+  crossword: {
+    use: 'Preparar las respuestas y las pistas de un crucigrama.',
+    tip: 'Revisa que cada pista tenga una sola respuesta. EduCrea calcula los cruces.',
+  },
+  'true-false': {
+    use: 'Crear afirmaciones verdaderas y falsas con explicación.',
+    tip: 'Indica en el contexto los errores que ves en clase: serán las mejores afirmaciones falsas.',
+  },
+  'fill-gaps': {
+    use: 'Crear frases con un hueco, banco de palabras y soluciones.',
+    tip: 'Pega el texto que habéis trabajado para que las frases salgan de él.',
+  },
+  matching: {
+    use: 'Crear parejas para relacionar conceptos, palabras o hechos.',
+    tip: 'Di qué relación quieres: concepto y definición, causa y consecuencia, palabra y traducción…',
+  },
+  ordering: {
+    use: 'Crear una secuencia para ordenar: un proceso, una historia o una cronología.',
+    tip: 'Comprueba que ningún paso se pueda intercambiar con otro.',
+  },
+  classifying: {
+    use: 'Crear elementos para repartir en grupos o categorías.',
+    tip: 'Escribe en el contexto los grupos que quieres; si no, los propondrá la IA.',
+  },
+  'listening-comprehension': {
+    use: 'Crear preguntas de comprensión sobre un audio de Idiomas o Música.',
+    tip: 'Pega la transcripción. En EduCrea tendrás que añadir también el audio.',
+  },
+  'calculation-worksheet': {
+    use: 'Crear una ficha de operaciones y problemas con solucionario.',
+    tip: 'Revisa los resultados si usas un chat. EduCrea genera las operaciones sin errores.',
+  },
+  'exercise-battery': {
+    use: 'Reunir varios ejercicios cortos de distinto tipo en una sola actividad.',
+    tip: 'Entre 8 y 12 ítems suelen bastar para un repaso de una sesión.',
+  },
 }

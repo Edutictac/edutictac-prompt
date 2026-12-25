@@ -7,7 +7,7 @@ import { loadGenerator } from './usePromptDraft'
 import { continuationTargets } from './continueActivity'
 import { essentialsReady, guidedSteps } from '../../guided'
 import { followUps } from '../../followUps'
-import { EDUCEREA_URL, eduCreaNewProjectUrl, eduCreaPromptUrl } from '../../integrations'
+import { EDUCEREA_URL, eduCreaMeta, eduCreaNewProjectUrl, eduCreaPromptUrl } from '../../integrations'
 import { AiButtons } from '../../components/AiButtons'
 import type { Language, PromptTemplate } from '../../types'
 import { CurriculumElementsSelector } from './CurriculumSelector'
@@ -24,7 +24,6 @@ type FormMode = 'advanced' | 'guided'
 // Cada vez que se abre una herramienta se empieza en «Paso a paso»; «Avanzado» se elige
 // a mano y no se recuerda entre visitas (el modo «Sencillo» desapareció en la 0.28.0).
 const defaultFormMode: FormMode = 'guided'
-const showEduCreaButton = false
 
 export function CreateView({
   t,
@@ -132,7 +131,7 @@ export function CreateView({
         /* Algunos navegadores no permiten modificar opener. */
       }
     }
-    const url = await eduCreaPromptUrl(prompt, selected.id, EDUCEREA_URL, { language, level: values.level })
+    const url = await eduCreaPromptUrl(prompt, selected.id, EDUCEREA_URL, eduCreaMeta(selected.id, values, language))
     if (url && win) {
       try {
         win.location.replace(url)
@@ -361,11 +360,9 @@ export function CreateView({
               onStatus={setCopyState}
               className="secondary"
             />
-            {showEduCreaButton && (
-              <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
-                {t.useInEduCrea}
-              </button>
-            )}
+            <button className="secondary" onClick={openEduCrea} title={t.useInEduCreaHint} disabled={!prompt}>
+              {t.useInEduCrea}
+            </button>
             {copyState && (
               <span className="copy-status" role="status">
                 {copyState}

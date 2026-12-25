@@ -4,12 +4,22 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.19.0'
+export const newsVersion = '1.20.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'word-search',
+    text: {
+      es: 'Diez actividades nuevas (sopa de letras, crucigrama, emparejar, cálculo…) y el botón «Usar en EduCrea» para montarlas como ficha o actividad para Aules.',
+      'ca-valencia':
+        'Deu activitats noves (sopa de lletres, mots encreuats, aparellar, càlcul…) i el botó «Usar en EduCrea» per a muntar-les com a fitxa o activitat per a Aules.',
+      ca: 'Deu activitats noves (sopa de lletres, mots encreuats, aparellar, càlcul…) i el botó «Usa en EduCrea» per muntar-les com a fitxa o activitat per a Aules.',
+      en: 'Ten new activities (word search, crossword, matching, calculation…) and the “Use in EduCrea” button to build them as a worksheet or an activity for Aules.',
+    },
+  },
   {
     templateId: 'documentary',
     text: {
@@ -38,15 +48,6 @@ export const news: NewsItem[] = [
         'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
       ca: 'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
       en: 'Five new tools: individual support plan, recovery plan, family comments, debate and group tutoring.',
-    },
-  },
-  {
-    templateId: 'coloring-page',
-    text: {
-      es: 'Crea dibujos A4 para colorear con la escena y el nivel de detalle que elijas.',
-      'ca-valencia': 'Crea dibuixos A4 per a pintar amb l’escena i el nivell de detall que tries.',
-      ca: 'Crea dibuixos A4 per pintar amb l’escena i el nivell de detall que triïs.',
-      en: 'Create A4 colouring pages with your chosen scene and level of detail.',
     },
   },
 ]

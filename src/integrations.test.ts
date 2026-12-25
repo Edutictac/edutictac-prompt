@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { templates } from './templates'
 import {
   EDUCEREA_URL,
   eduCreaHandoffUrl,
   eduCreaLanguage,
   eduCreaLevel,
+  eduCreaMeta,
   eduCreaNewProjectUrl,
   eduCreaPromptUrl,
   encodePromptPayload,
@@ -71,8 +73,10 @@ describe('EduCrea bridge', () => {
     expect(eduCreaLanguage('xx')).toBe('')
     expect(eduCreaLevel('Infantil')).toBe('infantil')
     expect(eduCreaLevel('Primaria')).toBe('primaria')
-    expect(eduCreaLevel('Bachillerato')).toBe('secundaria')
-    expect(eduCreaLevel('Formación Profesional')).toBe('otros')
+    expect(eduCreaLevel('ESO')).toBe('secundaria')
+    expect(eduCreaLevel('Bachillerato')).toBe('bachillerato')
+    expect(eduCreaLevel('FP')).toBe('fp')
+    expect(eduCreaLevel('Educación de personas adultas')).toBe('otros')
     expect(eduCreaLevel('')).toBe('')
   })
 
@@ -92,5 +96,24 @@ describe('EduCrea bridge', () => {
     } finally {
       globalThis.CompressionStream = original
     }
+  })
+
+  it('reconoce todos los niveles que ofrecen las plantillas', () => {
+    const levels = new Set(
+      templates.flatMap((template) => template.fields.find((field) => field.id === 'level')?.options || []),
+    )
+    expect([...levels].filter((level) => !eduCreaLevel(level))).toEqual([])
+  })
+
+  it('sends the operations and the exercise types chosen in the form', async () => {
+    const calc = eduCreaMeta('calculation-worksheet', { calcOperations: 'Sumas · Divisiones', itemCount: '20' }, 'es')
+    const calcUrl = await eduCreaPromptUrl('Encargo', 'calculation-worksheet', undefined, calc)
+    expect(new URLSearchParams(new URL(calcUrl!).hash.slice(1)).get('opciones')).toBe('add,div')
+    expect(new URLSearchParams(new URL(calcUrl!).hash.slice(1)).get('cantidad')).toBe('20')
+    const battery = eduCreaMeta('exercise-battery', { activityType: 'Completar huecos', itemCount: '10' }, 'es')
+    const batteryUrl = await eduCreaPromptUrl('Encargo', 'exercise-battery', undefined, battery)
+    expect(batteryUrl).toMatch(/&opciones=gap$/)
+    const other = await eduCreaPromptUrl('Encargo', 'rubric', undefined, eduCreaMeta('rubric', { level: 'ESO' }, 'es'))
+    expect(other).not.toContain('opciones')
   })
 })

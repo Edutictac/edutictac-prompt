@@ -289,4 +289,44 @@ export const enTips: Record<string, TemplateTip> = {
     use: 'Create a short documentary about a historical, scientific or current event, with a real map, pinned images and narration, as an animated page or as a script to edit.',
     tip: 'Choose “Made by students” to include roles and a rubric. Check the sources and coordinates before approving the script.',
   },
+  'word-search': {
+    use: 'Prepare the vocabulary and clues for a word search.',
+    tip: 'AI makes mistakes when drawing grids. Ask only for words and clues and build the grid in EduCrea.',
+  },
+  crossword: {
+    use: 'Prepare the answers and clues for a crossword.',
+    tip: 'Check that each clue has only one answer. EduCrea works out the crossings.',
+  },
+  'true-false': {
+    use: 'Create true and false statements with explanations.',
+    tip: 'Mention the mistakes you see in class in the context: they make the best false statements.',
+  },
+  'fill-gaps': {
+    use: 'Create sentences with a gap, a word bank and answers.',
+    tip: 'Paste the text you have worked on so the sentences come from it.',
+  },
+  matching: {
+    use: 'Create pairs to match concepts, words or facts.',
+    tip: 'Say which relationship you want: concept and definition, cause and effect, word and translation…',
+  },
+  ordering: {
+    use: 'Create a sequence to put in order: a process, a story or a timeline.',
+    tip: 'Check that no step can be swapped with another.',
+  },
+  classifying: {
+    use: 'Create items to sort into groups or categories.',
+    tip: 'Write the groups you want in the context; otherwise the AI will suggest them.',
+  },
+  'listening-comprehension': {
+    use: 'Create comprehension questions about a Languages or Music audio clip.',
+    tip: 'Paste the transcript. In EduCrea you will also need to add the audio.',
+  },
+  'calculation-worksheet': {
+    use: 'Create a worksheet of calculations and word problems with an answer key.',
+    tip: 'Check the results if you use a chat. EduCrea generates the calculations without errors.',
+  },
+  'exercise-battery': {
+    use: 'Combine several short exercises of different types in one activity.',
+    tip: 'Between 8 and 12 items are usually enough for a one-session review.',
+  },
 }

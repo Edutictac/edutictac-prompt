@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.20.0
+
+- Torna el botó «Usar en EduCrea» al costat del prompt generat.
+- Deu plantilles noves amb equivalent directe en EduCrea: sopa de lletres, mots encreuats, vertader o fals, omplir buits, aparellar, ordenar una seqüència, classificar en grups, escoltar i respondre, fitxa de càlcul i bateria d’exercicis.
+- EduCrea rep l’etapa correcta en Batxillerat, FP i persones adultes (abans arribaven com a Secundària, Altres o Primària) i, en la fitxa de càlcul i la bateria, les operacions i els tipus d’exercici triats.
+
 ## 1.19.1
 
 - Documental d’investigació: amb l’eixida «Guió i pla de producció», la IA també genera el vídeo (fase 4) a partir del guió aprovat, sense esperar una altra petició; la revisió passa a la fase 5.

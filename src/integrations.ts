@@ -3,23 +3,24 @@ export const MAX_HANDOFF_PAYLOAD = 48_000
 
 export const EDUCEREA_URL = (import.meta.env.VITE_EDUCREA_URL || DEFAULT_EDUCREA_URL).replace(/\/$/, '')
 
-export type EduCreaMeta = { language?: string; level?: string }
+export type EduCreaMeta = { language?: string; level?: string; options?: string; count?: string }
 
 // Prompt uses ca-valencia and EduCrea calls it va; the rest of the codes match.
 export function eduCreaLanguage(language = ''): string {
   return language === 'ca-valencia' ? 'va' : ['es', 'ca', 'en'].includes(language) ? language : ''
 }
 
-// EduCrea only offers four stages, so secondary and post-secondary values collapse.
+// Stage codes of EduCrea (apps/web/src/services/levels.ts); adults and university go to «otros».
 const EDUCEREA_LEVELS: Record<string, string> = {
   infantil: 'infantil',
   primària: 'primaria',
   primaria: 'primaria',
   eso: 'secundaria',
-  bachillerato: 'secundaria',
-  fp: 'otros',
-  'formación profesional': 'otros',
-  'formacio professional': 'otros',
+  bachillerato: 'bachillerato',
+  fp: 'fp',
+  'formación profesional': 'fp',
+  'formació professional': 'fp',
+  'educación de personas adultas': 'otros',
   universidad: 'otros',
   otro: 'otros',
   altres: 'otros',
@@ -30,6 +31,26 @@ export function eduCreaLevel(level = ''): string {
   return EDUCEREA_LEVELS[level.trim().toLowerCase()] ?? ''
 }
 
+// Choices that EduCrea keeps outside the instructions: operations of the calculation
+// worksheet and exercise types of the battery.
+const EDUCREA_OPTIONS: Record<string, string> = {
+  Sumas: 'add',
+  Restas: 'sub',
+  Multiplicaciones: 'mul',
+  Divisiones: 'div',
+  'Operaciones combinadas': 'mixed',
+  'Opción múltiple': 'choice',
+  'Verdadero/Falso': 'true_false',
+  'Completar huecos': 'gap',
+}
+
+export function eduCreaMeta(template: string, values: Record<string, string>, language: string): EduCreaMeta {
+  const meta: EduCreaMeta = { language, level: values.level }
+  if (template === 'calculation-worksheet') return { ...meta, options: values.calcOperations, count: values.itemCount }
+  if (template === 'exercise-battery') return { ...meta, options: values.activityType }
+  return meta
+}
+
 function bridgeParams(template: string, meta: EduCreaMeta): string {
   const params = new URLSearchParams()
   if (template) params.set('plantilla', template)
@@ -37,6 +58,12 @@ function bridgeParams(template: string, meta: EduCreaMeta): string {
   if (language) params.set('idioma', language)
   const level = eduCreaLevel(meta.level ?? '')
   if (level) params.set('nivel', level)
+  const options = (meta.options ?? '')
+    .split(' · ')
+    .map((option) => EDUCREA_OPTIONS[option.trim()])
+    .filter(Boolean)
+  if (options.length) params.set('opciones', options.join(','))
+  if (/^\d+$/.test(meta.count ?? '')) params.set('cantidad', meta.count!)
   return params.toString()
 }
 

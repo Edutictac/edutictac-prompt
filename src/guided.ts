@@ -48,6 +48,8 @@ const fieldBlocks: Record<string, GuidedBlock> = {
   resources: 'design',
   activityType: 'design',
   questionCount: 'design',
+  itemCount: 'design',
+  calcOperations: 'design',
   questionTypes: 'design',
   gameItems: 'design',
   gameFeatures: 'design',

@@ -487,6 +487,110 @@ export function applyExtended4(translations: Record<Language, Record<string, str
           : language === 'es'
             ? 'Crear versiones A/B equivalentes'
             : 'Crear versions A/B equivalents',
+      templateWordSearch:
+        language === 'en'
+          ? 'Word search'
+          : language === 'es'
+            ? 'Sopa de letras'
+            : language === 'ca'
+              ? 'Sopa de lletres'
+              : 'Sopa de lletres',
+      templateCrossword:
+        language === 'en'
+          ? 'Crossword'
+          : language === 'es'
+            ? 'Crucigrama'
+            : language === 'ca'
+              ? 'Mots encreuats'
+              : 'Mots encreuats',
+      templateTrueFalse:
+        language === 'en'
+          ? 'True or false'
+          : language === 'es'
+            ? 'Verdadero o falso'
+            : language === 'ca'
+              ? 'Cert o fals'
+              : 'Vertader o fals',
+      templateFillGaps:
+        language === 'en'
+          ? 'Fill in the gaps'
+          : language === 'es'
+            ? 'Completar huecos'
+            : language === 'ca'
+              ? 'Omplir buits'
+              : 'Omplir buits',
+      templateMatching:
+        language === 'en'
+          ? 'Matching pairs'
+          : language === 'es'
+            ? 'Emparejar'
+            : language === 'ca'
+              ? 'Aparellar'
+              : 'Aparellar',
+      templateOrdering:
+        language === 'en'
+          ? 'Order a sequence'
+          : language === 'es'
+            ? 'Ordenar una secuencia'
+            : language === 'ca'
+              ? 'Ordenar una seqüència'
+              : 'Ordenar una seqüència',
+      templateClassifying:
+        language === 'en'
+          ? 'Sort into groups'
+          : language === 'es'
+            ? 'Clasificar en grupos'
+            : language === 'ca'
+              ? 'Classificar en grups'
+              : 'Classificar en grups',
+      templateListeningComprehension:
+        language === 'en'
+          ? 'Listen and answer'
+          : language === 'es'
+            ? 'Escuchar y responder'
+            : language === 'ca'
+              ? 'Escoltar i respondre'
+              : 'Escoltar i respondre',
+      templateCalculationWorksheet:
+        language === 'en'
+          ? 'Calculation worksheet'
+          : language === 'es'
+            ? 'Ficha de cálculo'
+            : language === 'ca'
+              ? 'Fitxa de càlcul'
+              : 'Fitxa de càlcul',
+      templateExerciseBattery:
+        language === 'en'
+          ? 'Exercise set'
+          : language === 'es'
+            ? 'Batería de ejercicios'
+            : language === 'ca'
+              ? 'Bateria d’exercicis'
+              : 'Bateria d’exercicis',
+      itemCount:
+        language === 'en'
+          ? 'Number of items'
+          : language === 'es'
+            ? 'Número de elementos'
+            : language === 'ca'
+              ? 'Nombre d’elements'
+              : 'Nombre d’elements',
+      calcOperations:
+        language === 'en'
+          ? 'Operations'
+          : language === 'es'
+            ? 'Operaciones'
+            : language === 'ca'
+              ? 'Operacions'
+              : 'Operacions',
+      'placeholderSourceText-listening-comprehension':
+        language === 'en'
+          ? 'Paste the audio transcript or a detailed description of what can be heard...'
+          : language === 'es'
+            ? 'Pega la transcripción del audio o una descripción detallada de lo que se oye...'
+            : language === 'ca'
+              ? 'Enganxa la transcripció de l’àudio o una descripció detallada del que se sent...'
+              : 'Pega la transcripció de l’àudio o una descripció detallada del que se sent...',
       templateDocumentary:
         language === 'en'
           ? 'Investigation-board documentary (video)'

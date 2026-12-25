@@ -206,6 +206,25 @@ const keywords: Record<string, string[]> = {
     'tiktok',
     'ken burns',
   ],
+  'word-search': ['pasatiempo', 'passatemps', 'vocabulario', 'puzzle', 'wordsearch'],
+  crossword: ['palabras cruzadas', 'pasatiempo', 'passatemps', 'vocabulario', 'puzzle'],
+  'true-false': ['afirmaciones', 'cierto', 'cert', 'test', 'quiz'],
+  'fill-gaps': ['rellenar', 'frases', 'cloze', 'banco de palabras', 'espais'],
+  matching: ['parejas', 'relacionar', 'unir', 'memory', 'parelles'],
+  ordering: ['línea del tiempo', 'cronología', 'pasos', 'timeline', 'passos'],
+  classifying: ['categorías', 'agrupar', 'sorting', 'ordenar por grupos'],
+  'listening-comprehension': ['audio', 'comprensión oral', 'listening', 'idiomas', 'música', 'transcripción'],
+  'calculation-worksheet': [
+    'matemáticas',
+    'sumas',
+    'restas',
+    'multiplicar',
+    'dividir',
+    'operaciones',
+    'problemas',
+    'maths',
+  ],
+  'exercise-battery': ['ejercicios variados', 'repaso', 'test', 'quiz', 'mixto'],
 }
 
 export function normalizeSearchText(value: string): string {

@@ -8,6 +8,7 @@ const localizedKeys = new Set([
   'resources',
   'outputFormat',
   'activityType',
+  'calcOperations',
   'visualStyle',
   'includeLabels',
   'aspectRatio',

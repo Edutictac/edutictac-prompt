@@ -21,7 +21,7 @@ describe('generador de herramientas', () => {
       const created = run()
       expect(created.status, created.stderr).toBe(0)
       const files: Record<string, string> = {
-        'src/templates/catalog4.ts': "id: 'test-tool'",
+        'src/templates/catalog5.ts': "id: 'test-tool'",
         'src/prompts/form/labels.ts': "'test-tool': 'templateTestTool'",
         'src/locales/extended4.ts': "L\\'educació",
         'src/prompts/generator/tasks.ts': "'test-tool':",

@@ -3,6 +3,7 @@ import { examples2 } from './examples/catalog2'
 import { examples3 } from './examples/catalog3'
 import { examples4 } from './examples/catalog4'
 import { examples5 } from './examples/catalog5'
+import { examples6 } from './examples/catalog6'
 import type { Language } from './types'
 
 // Ejemplos para el botón «Cargar un ejemplo». Las opciones se guardan con el
@@ -24,6 +25,7 @@ export const examples: Record<string, Example> = {
   ...examples3,
   ...examples4,
   ...examples5,
+  ...examples6,
 }
 
 export function exampleValues(templateId: string, language: Language): Record<string, string> {
