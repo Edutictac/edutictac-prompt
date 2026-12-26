@@ -33,6 +33,13 @@ Comprobado en `~/github/web/edutictac-prompt-api/app/main.py`:
 - Una descarga remota no sobrescribe un prompt local de otra cuenta aunque
   coincida el identificador.
 
+- La cookie de sesión es del navegador, no de la pestaña: antes de descargar,
+  subir, borrar o compartir se pregunta a la API qué cuenta hay. Si no es la de
+  la página, no se envía nada y la página pasa a la cuenta actual. También se
+  consulta al volver a la pestaña.
+- Las categorías no tienen propietario. Las que solo usan prompts de otra cuenta
+  no se muestran ni se exportan.
+
 ## Cuándo se sincroniza
 
 Se mantiene el comportamiento existente, ahora documentado:

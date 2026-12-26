@@ -83,6 +83,8 @@ export function usePromptLibrary({
   ownerRef.current = ownerId
   userRef.current = user
   emitRef.current = onEvent
+  const defaultsRef = useRef(defaultCategories)
+  defaultsRef.current = defaultCategories
   const defaultsKey = defaultCategories.join('\u0000')
   const [saved, setSaved] = useState<SavedPrompt[]>([])
   const [categories, setCategories] = useState<Category[]>([])
@@ -91,7 +93,7 @@ export function usePromptLibrary({
 
   const refresh = useCallback(async () => {
     setSaved(await listPrompts(ownerRef.current))
-    setCategories(await listCategories())
+    setCategories(await listCategories(ownerRef.current, defaultsRef.current))
   }, [])
 
   useEffect(() => {
@@ -184,7 +186,7 @@ export function usePromptLibrary({
       }
       await addPrompt(item)
       setSaved((current) => [item, ...current])
-      setCategories(await listCategories())
+      setCategories(await listCategories(ownerRef.current, defaultsRef.current))
       emit('saved')
       triggerUpload()
       return item
@@ -234,7 +236,7 @@ export function usePromptLibrary({
       await putPrompt(next)
       if (ownerRef.current !== owner) return
       setSaved((items) => items.map((prompt) => (prompt.id === next.id ? next : prompt)))
-      setCategories(await listCategories())
+      setCategories(await listCategories(ownerRef.current, defaultsRef.current))
       emit('updated')
       triggerUpload()
     },

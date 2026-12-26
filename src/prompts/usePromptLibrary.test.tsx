@@ -72,6 +72,27 @@ describe('estado de la biblioteca', () => {
     await waitFor(async () => expect((await db.prompts.get(created!.id))?.syncStatus).toBe('synced'))
   })
 
+  it('no enseña ni exporta las categorías que solo usa otra cuenta', async () => {
+    const createdAt = '2026-11-09T08:00:00.000Z'
+    await db.categories.bulkAdd([
+      { id: 'default', name: 'A', createdAt },
+      { id: 'mine', name: 'Mía', createdAt },
+      { id: 'other', name: 'De otra persona', createdAt },
+      { id: 'unused', name: 'Sin usar', createdAt },
+    ])
+    await db.prompts.bulkAdd([
+      prompt({ categoryId: 'mine', remoteId: 'r1', syncStatus: 'synced' }),
+      prompt({ categoryId: 'other', ownerId: 'user-b' }),
+      prompt({ categoryId: 'default', ownerId: 'user-b' }),
+    ])
+    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'] }))
+    await waitFor(() => expect(result.current.saved).toHaveLength(1))
+    await waitFor(() => expect(result.current.categories).not.toHaveLength(0))
+    const names = (items: { name: string }[]) => items.map((item) => item.name).sort()
+    expect(names(result.current.categories)).toEqual(['A', 'Mía', 'Sin usar'])
+    expect(names(result.current.exportData().categories)).toEqual(['A', 'Mía', 'Sin usar'])
+  })
+
   it('conserva el prompt si falla el borrado remoto', async () => {
     const item = prompt({ remoteId: 'remote-1', syncStatus: 'synced' })
     await db.prompts.put(item)

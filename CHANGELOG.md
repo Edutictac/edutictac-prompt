@@ -8,6 +8,8 @@
 - Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
 - Contraccions correctes en els instruments d’avaluació («producte final del tema», no «de el tema»).
 - Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat, moviment reduït i portada sense desbordament a 320 px.
+- Biblioteca: abans de sincronitzar o compartir es comprova que el compte del navegador continua sent el mateix, i en tornar a la pàgina s’actualitza la sessió. Les categories que només usa un altre compte del mateix navegador ja no es mostren ni s’exporten.
+- Importació de la biblioteca: es descarten els camps opcionals amb un format incorrecte.
 - Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
 
 ## 1.20.0

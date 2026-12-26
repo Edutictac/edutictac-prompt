@@ -8,8 +8,16 @@ export const LOCAL_OWNER = 'local:device'
 export const promptOwner = (sub?: string) => (sub ? sub : LOCAL_OWNER)
 export const belongsTo = (prompt: SavedPrompt, ownerId: string) => (prompt.ownerId || LOCAL_OWNER) === ownerId
 
-export async function listCategories(): Promise<Category[]> {
-  return db.categories.toArray()
+// Las categorías no tienen propietario, pero su nombre puede ser personal: las
+// que solo usan los prompts de otra cuenta de este navegador no se enseñan (ni
+// se exportan). Las iniciales y las que no usa nadie sí.
+export async function listCategories(ownerId: string, defaults: string[] = []): Promise<Category[]> {
+  const mine = new Set<string | undefined>()
+  const others = new Set<string | undefined>()
+  for (const prompt of await db.prompts.toArray()) (belongsTo(prompt, ownerId) ? mine : others).add(prompt.categoryId)
+  return (await db.categories.toArray()).filter(
+    ({ id, name }) => mine.has(id) || !others.has(id) || defaults.includes(name),
+  )
 }
 
 // Mantiene el comportamiento anterior: solo se crean las categorías iniciales si
