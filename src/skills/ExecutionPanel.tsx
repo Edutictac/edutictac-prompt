@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
-import { requireAccount } from '../api'
 import type { Language } from '../types'
 import { defaultValues } from './model'
 import { prepareExecution } from './execution'
-import { inferSkill } from './client'
+import { inferSkill } from './accountClient'
 import { skillLocales } from './locales'
 import { Markdown, ParameterInput } from './Editor'
 import { downloadSkillFile } from './files'
@@ -132,8 +131,7 @@ export function Runner({
                   void safe(async () => {
                     setBusy(true)
                     try {
-                      await requireAccount(sub)
-                      setResult((await inferSkill(skill, values, responseLanguage, p.provider, p.model)).text)
+                      setResult((await inferSkill(sub, skill, values, responseLanguage, p.provider, p.model)).text)
                     } finally {
                       setBusy(false)
                     }

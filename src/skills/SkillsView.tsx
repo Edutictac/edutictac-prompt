@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { Language, SavedPrompt } from '../types'
-import { requireAccount } from '../api'
 import { db } from '../db'
 import { builtinSkills } from './seeds'
 import { blankDefinition, SkillError, slugify, validateDefinition } from './model'
 import { deleteSkill, duplicateSkill, importSkill, listSkills, revisions, saveSkill, skillOwner } from './repository'
 import { categories, languages, stages, type Skill, type SkillDefinition, type SkillRevision } from './types'
 import { exportPackage, type PackageTarget } from './packages'
-import { deleteRemoteSkill, putSkill, remoteSkills } from './client'
+import { deleteRemoteSkill, putSkill, remoteSkills } from './accountClient'
 import { skillLocales, type SkillTexts } from './locales'
 import Editor, { Markdown } from './Editor'
 import { downloadSkillFile } from './files'
@@ -88,13 +87,11 @@ export default function SkillsView({
     // Explicit action only; never auto-upload imported or local-device skills.
     if (!sub) return
     for (const skill of await listSkills(owner)) {
-      await requireAccount(sub)
-      const synced = await putSkill(skill)
+      const synced = await putSkill(sub, skill)
       if (synced.ownerId !== owner) throw new SkillError('permission')
       await db.skills.update(skill.id, { synced: true })
     }
-    await requireAccount(sub)
-    const incoming = (await remoteSkills()).skills
+    const incoming = (await remoteSkills(sub)).skills
     for (const raw of incoming) {
       const d = validateDefinition(raw)
       if (raw.ownerId !== owner || raw.source === 'builtin') throw new SkillError('permission')
@@ -306,10 +303,7 @@ export default function SkillsView({
                   onClick={() => {
                     if (window.confirm(t.confirmDelete))
                       void safe(async () => {
-                        if (selected.synced) {
-                          if (sub) await requireAccount(sub)
-                          await deleteRemoteSkill(selected.id)
-                        }
+                        if (selected.synced) await deleteRemoteSkill(sub, selected.id)
                         await deleteSkill(selected.id, owner)
                         setSelected(null)
                         await refresh()
