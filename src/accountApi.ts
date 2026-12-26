@@ -3,7 +3,7 @@ import type { SavedPrompt } from './types'
 
 // Peticiones que leen o cambian datos de una cuenta. Todas reciben primero la
 // cuenta esperada y preguntan qué sesión hay justo antes de enviarse, para que
-// una pantalla nueva no pueda olvidarlo.
+// una pantalla nueva no pueda olvidarlo. ESLint avisa si se usan las de `api.ts`.
 export const forAccount =
   <Args extends unknown[], Result>(request: (...args: Args) => Promise<Result>) =>
   async (sub: string | undefined, ...args: Args): Promise<Result> => {

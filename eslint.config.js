@@ -20,6 +20,40 @@ export default tseslint.config(
     },
   },
   {
+    // Las peticiones con datos de una cuenta pasan por las que comprueban antes
+    // la sesión. Aquí solo figuran las que no necesitan esa comprobación.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/*.test.{ts,tsx}', 'src/accountApi.ts', 'src/skills/accountClient.ts', 'src/skills/client.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^\\.{1,2}/(.*/)?api$',
+              allowImportNames: [
+                'accountChangedEvent',
+                'authMe',
+                'isStudentAccount',
+                'login',
+                'logout',
+                'lookupCentre',
+              ],
+              allowTypeImports: true,
+              message: 'Usa accountApi.ts, que comprueba la cuenta antes de enviar.',
+            },
+            {
+              regex: '^\\.{1,2}/(.*/)?client$',
+              allowImportNames: ['getCapabilities'],
+              allowTypeImports: true,
+              message: 'Usa skills/accountClient.ts, que comprueba la cuenta antes de enviar.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['eslint.config.js', 'scripts/**/*.{js,mjs,cjs}'],
     languageOptions: {
       globals: { console: 'readonly', process: 'readonly', URL: 'readonly', fetch: 'readonly' },
