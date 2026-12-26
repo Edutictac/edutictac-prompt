@@ -8,15 +8,12 @@ export const LOCAL_OWNER = 'local:device'
 export const promptOwner = (sub?: string) => (sub ? sub : LOCAL_OWNER)
 export const belongsTo = (prompt: SavedPrompt, ownerId: string) => (prompt.ownerId || LOCAL_OWNER) === ownerId
 
-// Las categorías no tienen propietario, pero su nombre puede ser personal: las
-// que solo usan los prompts de otra cuenta de este navegador no se enseñan (ni
-// se exportan). Las iniciales y las que no usa nadie sí.
+// Las categorías antiguas no tienen propietario. Solo se reconocen por un
+// prompt propio que ya las use o por su nombre predeterminado.
 export async function listCategories(ownerId: string, defaults: string[] = []): Promise<Category[]> {
-  const mine = new Set<string | undefined>()
-  const others = new Set<string | undefined>()
-  for (const prompt of await db.prompts.toArray()) (belongsTo(prompt, ownerId) ? mine : others).add(prompt.categoryId)
-  return (await db.categories.toArray()).filter(
-    ({ id, name }) => mine.has(id) || !others.has(id) || defaults.includes(name),
+  const mine = new Set((await listPrompts(ownerId)).map((prompt) => prompt.categoryId))
+  return (await db.categories.toArray()).filter((category) =>
+    category.ownerId ? category.ownerId === ownerId : mine.has(category.id) || defaults.includes(category.name),
   )
 }
 
@@ -30,19 +27,31 @@ export async function ensureDefaultCategories(names: string[]): Promise<Category
   return created
 }
 
-export async function getCategory(id: string): Promise<Category | undefined> {
-  return db.categories.get(id)
+export async function getCategory(id: string, ownerId: string, defaults: string[] = []): Promise<Category | undefined> {
+  const category = await db.categories.get(id)
+  if (!category) return
+  if (category.ownerId) return category.ownerId === ownerId ? category : undefined
+  if (defaults.includes(category.name)) return category
+  const linked = await db.prompts
+    .where('categoryId')
+    .equals(id)
+    .filter((item) => belongsTo(item, ownerId))
+    .first()
+  return linked ? category : undefined
 }
 
-export async function addCategory(name: string): Promise<Category> {
-  const category: Category = { id: uid(), name, createdAt: new Date().toISOString() }
+export async function addCategory(name: string, ownerId: string): Promise<Category> {
+  const category: Category = { id: uid(), name, ownerId, createdAt: new Date().toISOString() }
   await db.categories.add(category)
   return category
 }
 
-export async function findCategoryByName(name: string): Promise<Category | undefined> {
+export async function findCategoryByName(name: string, ownerId: string): Promise<Category | undefined> {
   const normalized = name.toLocaleLowerCase()
-  return (await db.categories.toArray()).find((item) => item.name.toLocaleLowerCase() === normalized)
+  for (const item of await db.categories.toArray()) {
+    if (item.name.toLocaleLowerCase() === normalized && (await getCategory(item.id, ownerId))) return item
+  }
+  return undefined
 }
 
 export async function listPrompts(ownerId: string): Promise<SavedPrompt[]> {

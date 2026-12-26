@@ -83,6 +83,16 @@ describe('sincronización de la biblioteca', () => {
     expect((await getPrompt('p'))?.syncStatus).toBe('local')
   })
 
+  it('no completa una descarga antigua con la categoría privada de otra cuenta', async () => {
+    await db.categories.add({ id: 'c', name: 'Privada', createdAt: '2026-01-01' })
+    await db.prompts.add(prompt({ ownerId: 'user-b', categoryId: 'c' }))
+    remoteGet.mockResolvedValue({ prompts: [prompt({ id: 'p', ownerId: 'user-a', categoryId: 'c' })] })
+    await downloadRemote('user-a')
+    const item = await getPrompt('p')
+    expect(item?.categoryName).toBeUndefined()
+    expect(item?.categoryId).toBeUndefined()
+  })
+
   it('mantiene pendiente el prompt si falla la red', async () => {
     const mine = prompt({ ownerId: 'user-a' })
     await db.prompts.put(mine)

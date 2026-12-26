@@ -21,17 +21,17 @@ export async function downloadRemote(ownerId: string): Promise<number> {
       let categoryName = typeof item.categoryName === 'string' ? item.categoryName.trim() : ''
       let needsCategoryUpload = false
       if (categoryId && !categoryName) {
-        const existing = await getCategory(categoryId)
+        const existing = await getCategory(categoryId, ownerId)
         if (existing) {
           categoryName = existing.name
           needsCategoryUpload = true
-        }
+        } else categoryId = undefined
       }
       if (categoryName) {
-        const existing = categoryId ? await getCategory(categoryId) : undefined
+        const existing = categoryId ? await getCategory(categoryId, ownerId) : undefined
         if (!existing || existing.name !== categoryName) {
-          const matching = await findCategoryByName(categoryName)
-          const category = matching || (await addCategory(categoryName))
+          const matching = await findCategoryByName(categoryName, ownerId)
+          const category = matching || (await addCategory(categoryName, ownerId))
           categoryId = category.id
         }
       }
@@ -85,7 +85,7 @@ async function runUpload(ownerId: string): Promise<number> {
     for (const item of pending) {
       // Las copias antiguas pueden tener solo el identificador local de la categoría.
       const categoryName =
-        item.categoryId && !item.categoryName ? (await getCategory(item.categoryId))?.name : item.categoryName
+        item.categoryId && !item.categoryName ? (await getCategory(item.categoryId, ownerId))?.name : item.categoryName
       const snapshot = categoryName ? { ...item, categoryName } : item
       await requireAccount(ownerId)
       const synced = await putRemotePrompt(snapshot)

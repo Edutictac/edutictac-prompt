@@ -105,6 +105,17 @@ describe('exportación e importación', () => {
     expect(await db.prompts.get('p2')).toBeTruthy()
   })
 
+  it('respeta el nombre importado aunque otra cuenta ya tenga el mismo identificador', async () => {
+    await db.categories.add({ ...category, name: 'Privada' })
+    await db.prompts.add(prompt({ id: 'a', categoryId: category.id }))
+    const data = buildExportData([prompt({ id: 'b', categoryId: category.id })], [category])
+    await importExportData(data, 'user-b')
+    const imported = await db.prompts.get('b')
+    expect((await db.categories.get(imported!.categoryId!))?.name).toBe(category.name)
+    expect((await db.categories.get(category.id))?.name).toBe('Privada')
+    expect(await importExportData(data, 'user-b')).toEqual({ categories: 0, prompts: 0 })
+  })
+
   it('revierte la transacción si falla una escritura', async () => {
     const data: ExportData = {
       format: 'edutictac-prompts',

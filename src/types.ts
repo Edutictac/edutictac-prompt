@@ -32,6 +32,7 @@ export interface SavedPrompt {
   lastSyncedAt?: string
 }
 export interface Category {
+  ownerId?: string
   id: string
   name: string
   createdAt: string

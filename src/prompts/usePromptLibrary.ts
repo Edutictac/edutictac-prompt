@@ -159,11 +159,12 @@ export function usePromptLibrary({
 
   const create = useCallback(
     async (draft: PromptDraft) => {
+      const owner = ownerRef.current
       let categoryId = draft.categoryId
       const categoryName = draft.categoryName?.trim()
       if (categoryName) {
-        const existing = await findCategoryByName(categoryName)
-        categoryId = existing?.id ?? (await addCategory(categoryName)).id
+        const existing = await findCategoryByName(categoryName, owner)
+        categoryId = existing?.id ?? (await addCategory(categoryName, owner)).id
       }
       const now = new Date().toISOString()
       const item: SavedPrompt = {
@@ -174,7 +175,7 @@ export function usePromptLibrary({
         values: draft.values,
         language: draft.language,
         categoryId,
-        categoryName: categoryId ? (await getCategory(categoryId))?.name : undefined,
+        categoryName: categoryId ? (await getCategory(categoryId, owner, defaultsRef.current))?.name : undefined,
         tags: draft.tags,
         notes: draft.notes,
         favorite: draft.favorite,
@@ -182,7 +183,7 @@ export function usePromptLibrary({
         updatedAt: now,
         version: 1,
         syncStatus: 'local',
-        ownerId: ownerRef.current,
+        ownerId: owner,
       }
       await addPrompt(item)
       setSaved((current) => [item, ...current])
@@ -219,7 +220,7 @@ export function usePromptLibrary({
       if (!current || !belongsTo(current, owner)) throw new Error('prompt unavailable')
       let categoryId = metadata.categoryId
       const name = metadata.categoryName?.trim()
-      if (name) categoryId = (await findCategoryByName(name))?.id ?? (await addCategory(name)).id
+      if (name) categoryId = (await findCategoryByName(name, owner))?.id ?? (await addCategory(name, owner)).id
       if (ownerRef.current !== owner) throw new Error('account changed')
       const next: SavedPrompt = {
         ...current,
@@ -228,7 +229,7 @@ export function usePromptLibrary({
         notes: metadata.notes,
         favorite: metadata.favorite,
         categoryId,
-        categoryName: categoryId ? (await getCategory(categoryId))?.name : undefined,
+        categoryName: categoryId ? (await getCategory(categoryId, owner, defaultsRef.current))?.name : undefined,
         updatedAt: new Date().toISOString(),
         version: current.version + 1,
         syncStatus: current.remoteId ? 'modified' : 'local',
@@ -291,7 +292,7 @@ export function usePromptLibrary({
     async (file: File) => {
       try {
         const data = parseExportData(JSON.parse(await readText(file)))
-        const summary = await importExportData(data, ownerRef.current)
+        const summary = await importExportData(data, ownerRef.current, defaultsRef.current)
         await refresh()
         emit('importOk')
         triggerUpload()

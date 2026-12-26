@@ -1,4 +1,5 @@
-import { db } from '../db'
+import { listCategories } from './repository'
+import { db, uid } from '../db'
 import type { Category, ExportData, Language, SavedPrompt } from '../types'
 
 const languages: Language[] = ['es', 'ca-valencia', 'ca', 'en']
@@ -23,7 +24,7 @@ export function buildExportData(
     format: 'edutictac-prompts',
     version: 1,
     exportedAt,
-    categories,
+    categories: categories.map(({ id, name, createdAt }) => ({ id, name, createdAt })),
     tags: [...new Set(prompts.flatMap((prompt) => prompt.tags))],
     prompts,
   }
@@ -85,17 +86,32 @@ export interface ImportSummary {
 // La importación es una acción explícita: los prompts pasan a pertenecer a la
 // cuenta o biblioteca actual y se desvinculan de cualquier copia remota anterior.
 // Los identificadores ya existentes se conservan sin sobrescribir.
-export async function importExportData(data: ExportData, ownerId: string): Promise<ImportSummary> {
+export async function importExportData(
+  data: ExportData,
+  ownerId: string,
+  defaults: string[] = [],
+): Promise<ImportSummary> {
   const summary: ImportSummary = { categories: 0, prompts: 0 }
   await db.transaction('rw', [db.categories, db.prompts], async () => {
+    const ids = new Map<string, string>()
+    const byName = new Map((await listCategories(ownerId, defaults)).map((item) => [item.name, item.id]))
     for (const category of data.categories) {
-      if (await db.categories.get(category.id)) continue
-      await db.categories.add(category)
+      if (ids.has(category.id)) continue
+      const existing = byName.get(category.name)
+      if (existing) {
+        ids.set(category.id, existing)
+        continue
+      }
+      const id = (await db.categories.get(category.id)) ? uid() : category.id
+      await db.categories.add({ ...category, id, ownerId })
+      ids.set(category.id, id)
+      byName.set(category.name, id)
       summary.categories += 1
     }
     for (const prompt of data.prompts) {
       if (await db.prompts.get(prompt.id)) continue
-      await db.prompts.add({ ...prompt, ownerId, remoteId: undefined, syncStatus: 'local' })
+      const categoryId = prompt.categoryId ? ids.get(prompt.categoryId) : undefined
+      await db.prompts.add({ ...prompt, categoryId, ownerId, remoteId: undefined, syncStatus: 'local' })
       summary.prompts += 1
     }
   })

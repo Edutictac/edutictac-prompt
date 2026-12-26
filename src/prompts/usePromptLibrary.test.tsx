@@ -89,8 +89,26 @@ describe('estado de la biblioteca', () => {
     await waitFor(() => expect(result.current.saved).toHaveLength(1))
     await waitFor(() => expect(result.current.categories).not.toHaveLength(0))
     const names = (items: { name: string }[]) => items.map((item) => item.name).sort()
-    expect(names(result.current.categories)).toEqual(['A', 'Mía', 'Sin usar'])
-    expect(names(result.current.exportData().categories)).toEqual(['A', 'Mía', 'Sin usar'])
+    expect(names(result.current.categories)).toEqual(['A', 'Mía'])
+    expect(names(result.current.exportData().categories)).toEqual(['A', 'Mía'])
+  })
+
+  it('mantiene una categoría personal separada incluso después de borrar el último prompt', async () => {
+    const { result, rerender } = renderHook(
+      ({ current }: { current: AuthUser }) => usePromptLibrary({ user: current, defaultCategories: ['A'] }),
+      { initialProps: { current: user } },
+    )
+    await waitFor(() => expect(result.current.categories).toHaveLength(1))
+    await act(async () => {
+      const item = await result.current.create({ ...prompt(), notes: '', categoryName: 'Privada' })
+      await result.current.remove(item)
+    })
+    await waitFor(async () => expect(await db.prompts.count()).toBe(0))
+    await act(async () => result.current.refresh())
+    expect(result.current.categories.map((c) => c.name)).toContain('Privada')
+    rerender({ current: { sub: 'user-b' } })
+    await act(async () => result.current.refresh())
+    expect(result.current.exportData().categories.map((c) => c.name)).not.toContain('Privada')
   })
 
   it('conserva el prompt si falla el borrado remoto', async () => {

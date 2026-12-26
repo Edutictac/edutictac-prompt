@@ -72,7 +72,7 @@ describe('repositorio local de prompts', () => {
   it('crea las categorías iniciales solo cuando la base está vacía', async () => {
     expect((await ensureDefaultCategories(['A', 'B'])).map((item) => item.name).sort()).toEqual(['A', 'B'])
     expect((await ensureDefaultCategories(['C'])).map((item) => item.name).sort()).toEqual(['A', 'B'])
-    const added = await addCategory('C')
-    expect((await findCategoryByName('c'))?.id).toBe(added.id)
+    const added = await addCategory('C', 'user-a')
+    expect((await findCategoryByName('c', 'user-a'))?.id).toBe(added.id)
   })
 })

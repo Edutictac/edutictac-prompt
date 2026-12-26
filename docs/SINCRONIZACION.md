@@ -39,8 +39,10 @@ Comprobado en `~/github/web/edutictac-prompt-api/app/main.py`:
   incorporan respuestas de sincronización del propietario esperado. La consulta
   previa y la escritura son peticiones distintas. La garantía de que coinciden
   requiere que el servidor compruebe la cuenta esperada al escribir.
-- Las categorías no tienen propietario. Las que solo usan prompts de otra cuenta
-  no se muestran ni se exportan.
+- Las categorías personales nuevas se guardan por propietario. Las antiguas sin
+  propietario solo se muestran y exportan si son predeterminadas o están en uso
+  por un prompt propio. Los identificadores de categorías importadas se reasignan
+  si coinciden con los de otra cuenta.
 
 ## Cuándo se sincroniza
 
