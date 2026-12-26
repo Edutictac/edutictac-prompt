@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { templates } from '../../templates'
+import { generatePrompt } from '../../generator'
+import type { Language } from '../../types'
+import { deliverableIds, deliverablesFor } from './deliverables'
+
+const languages: Language[] = ['es', 'ca-valencia', 'ca', 'en']
+const template = (id: string) => templates.find((item) => item.id === id)!
+const bullets = (text: string) => text.split('\n').filter((line) => line.startsWith('- ')).length
+
+describe('contenido que debe tener la respuesta', () => {
+  it('existe para plantillas reales y con los mismos puntos en los cuatro idiomas', () => {
+    for (const id of deliverableIds) {
+      expect(template(id), id).toBeDefined()
+      const counts = languages.map((language) => bullets(deliverablesFor(id, language)))
+      expect(counts[0], id).toBeGreaterThan(2)
+      expect(new Set(counts).size, id).toBe(1)
+    }
+  })
+
+  it('da un encargo propio a cada herramienta de planificación y actividades', () => {
+    for (const language of languages) {
+      const tasks = ['learning-situation', 'lesson', 'sequence', 'competency-activity', 'project', 'challenge'].map(
+        (id) => generatePrompt(template(id), { topic: 'TEMA' }, language).match(/^.* TEMA\.$/m)?.[0],
+      )
+      expect(tasks).not.toContain(undefined)
+      expect(new Set(tasks).size).toBe(tasks.length)
+    }
+  })
+
+  it('conserva el tema aunque se escriba un encargo propio', () => {
+    for (const id of ['student-tutor', 'analogies'])
+      for (const language of languages) {
+        const prompt = generatePrompt(template(id), { topic: 'TEMA', task: 'ENCARGO' }, language)
+        expect(prompt).toContain('TEMA')
+        expect(prompt).toContain('ENCARGO')
+      }
+  })
+
+  it('redacta bien el rol con materia, etapa y curso', () => {
+    const role = (values: Record<string, string>, language: Language) =>
+      generatePrompt(template('lesson'), values, language).split('\n')[1]
+    expect(role({ subject: 'Matemáticas' }, 'es')).toBe('Actúa como docente especialista en Matemáticas.')
+    expect(role({ subject: 'Matemáticas', level: 'ESO', course: '2.º' }, 'es')).toBe(
+      'Actúa como docente especialista en Matemáticas de ESO (2.º).',
+    )
+    expect(role({ subject: 'Matemàtiques', level: 'ESO', course: '2n d’ESO' }, 'ca-valencia')).toBe(
+      'Actua com a docent especialista en Matemàtiques de 2n d’ESO.',
+    )
+    expect(role({ subject: 'Matemàtiques', level: 'ESO' }, 'ca-valencia')).toBe(
+      'Actua com a docent especialista en Matemàtiques d’ESO.',
+    )
+    expect(role({}, 'es')).toBe(
+      'Actúa como docente especialista en educación y diseño de actividades para alumnado de la etapa indicada.',
+    )
+  })
+
+  it('no pide revisar niveles ni versiones donde no los hay', () => {
+    const levels = 'niveles de desempeño'
+    for (const id of ['checklist', 'written-test', 'feedback', 'portfolio', 'systematic-observation'])
+      expect(generatePrompt(template(id), {}, 'es'), id).not.toContain(levels)
+    expect(generatePrompt(template('rating-scale'), {}, 'es')).toContain(levels)
+    expect(generatePrompt(template('bias-check'), {}, 'es')).not.toContain('todas las versiones')
+  })
+
+  it('en las plantillas de imagen pide la imagen aunque el formato sea de texto', () => {
+    for (const id of ['scientific-illustration', 'infographic'])
+      expect(generatePrompt(template(id), { outputFormat: 'Markdown' }, 'es')).toContain('Genera la imagen y entrega')
+  })
+})

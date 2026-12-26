@@ -1,3 +1,4 @@
+import { ofLevel } from './roles'
 import type { Language } from '../../types'
 
 // Encargo de la plantilla «Adaptación para un perfil concreto». Cada perfil
@@ -100,7 +101,7 @@ Mantén el objetivo de aprendizaje y el nivel de exigencia: se adapta la forma d
 
 No etiquetes ni diagnostiques al alumnado, no hagas suposiciones y usa solo la información aportada; si falta un dato necesario, pregúntalo. No menciones diagnósticos en el material que vaya a leer el alumnado.`,
   'ca-valencia': (taskBlock, level, subject, profile, note) =>
-    `Adapta esta tasca per a un estudiant de ${level}${subject ? ` de ${subject}` : ''} amb este perfil: ${profile}.${note ? ` ${note}` : ''}
+    `Adapta esta tasca ${ofLevel('per a un estudiant de', level, 'ca-valencia')}${subject ? ` de ${subject}` : ''} amb este perfil: ${profile}.${note ? ` ${note}` : ''}
 
 Mantín l’objectiu d’aprenentatge i el nivell d’exigència: s’adapta la manera d’accedir, comprendre, organitzar i demostrar el que s’ha aprés, no l’objectiu. Tingues en compte les fortaleses, interessos i suports que ja funcionen si s’han indicat. Entrega:
 1. La versió adaptada de la tasca, amb l’enunciat llest per a donar a l’alumnat i els mateixos aprenentatges esperats.
@@ -112,7 +113,7 @@ Mantín l’objectiu d’aprenentatge i el nivell d’exigència: s’adapta la 
 
 No etiquetes ni diagnostiques l’alumnat, no faces suposicions i usa només la informació aportada; si falta una dada necessària, pregunta-la. No menciones diagnòstics en el material que haja de llegir l’alumnat.`,
   ca: (taskBlock, level, subject, profile, note) =>
-    `Adapta aquesta tasca per a un estudiant de ${level}${subject ? ` de ${subject}` : ''} amb aquest perfil: ${profile}.${note ? ` ${note}` : ''}
+    `Adapta aquesta tasca ${ofLevel('per a un estudiant de', level, 'ca')}${subject ? ` de ${subject}` : ''} amb aquest perfil: ${profile}.${note ? ` ${note}` : ''}
 
 Mantén l’objectiu d’aprenentatge i el nivell d’exigència: s’adapta la manera d’accedir, comprendre, organitzar i demostrar el que s’ha après, no l’objectiu. Tingues en compte les fortaleses, interessos i suports que ja funcionen si s’han indicat. Entrega:
 1. La versió adaptada de la tasca, amb l’enunciat a punt per donar a l’alumnat i els mateixos aprenentatges esperats.

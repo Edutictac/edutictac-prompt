@@ -2,15 +2,21 @@
 
 exports[`salidas de referencia del generador > feedback permanece estable en ca 1`] = `
 "## Rol
-Actua com a docent especialista en Tecnología ESO.
+Actua com a docent especialista en Tecnología d’ESO.
 
 ## Context
-Treball amb alumnat de ESO.
+Treball amb alumnat d’ESO.
 
 Trabajo cooperativo de tres sesiones.
 
 ## Objectiu i tasca
 comentario sobre el prototipo de un grupo
+
+La resposta ha d’incloure:
+- Si no s’aporta el treball ni una descripció, no suposis encerts ni errors: ofereix models de comentari amb buits marcats amb [ ].
+- En cada comentari: un encert concret, l’aspecte de millora més important i un pas següent que es pugui fer de seguida.
+- Comentaris breus, en segona persona i amb paraules que l’alumnat entengui.
+- Referències a la tasca i als criteris, no a la persona; sense nota ni comparacions.
 
 ## Criteris
 Justificación y uso de fuentes.
@@ -18,7 +24,6 @@ Justificación y uso de fuentes.
 ## Revisió docent
 - Ofereix un primer esborrany revisable, no el presentis com a definitiu.
 - Comprova que els criteris són observables i no ambigus.
-- Revisa que els nivells de rendiment estiguin ben definits.
 - Assenyala qualsevol dada, font o supòsit que hagi de verificar el docent.
 - No inventis normativa, referències ni informació sobre l’alumnat.
 - Si falta informació imprescindible per fer-ho bé, pregunta’m abans de continuar; no la inventes.
@@ -29,15 +34,21 @@ Retorna el resultat en Text."
 
 exports[`salidas de referencia del generador > feedback permanece estable en ca-valencia 1`] = `
 "## Rol
-Actua com a docent especialista en Tecnología ESO.
+Actua com a docent especialista en Tecnología d’ESO.
 
 ## Context
-Treball amb alumnat de ESO.
+Treball amb alumnat d’ESO.
 
 Trabajo cooperativo de tres sesiones.
 
 ## Objectiu i tasca
 comentario sobre el prototipo de un grupo
+
+La resposta ha d’incloure:
+- Si no s’aporta el treball ni una descripció, no suposes encerts ni errors: oferix models de comentari amb buits marcats amb [ ].
+- En cada comentari: un encert concret, l’aspecte de millora més important i un pas següent que es puga fer de seguida.
+- Comentaris breus, en segona persona i amb paraules que l’alumnat entenga.
+- Referències a la tasca i als criteris, no a la persona; sense nota ni comparacions.
 
 ## Criteris
 Justificación y uso de fuentes.
@@ -45,7 +56,6 @@ Justificación y uso de fuentes.
 ## Revisió docent
 - Oferix un primer esborrany revisable, no el presentes com a definitiu.
 - Comprova que els criteris són observables i no ambigus.
-- Revisa que els nivells de rendiment estiguen ben definits.
 - Assenyala qualsevol dada, font o supòsit que haja de verificar la persona docent.
 - No inventes normativa, referències ni informació sobre l’alumnat.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
@@ -56,7 +66,7 @@ Retorna el resultat en Text."
 
 exports[`salidas de referencia del generador > feedback permanece estable en en 1`] = `
 "## Role
-Act as a teacher specialising in Tecnología ESO.
+Act as a teacher specialising in Tecnología at ESO.
 
 ## Context
 Working with learners in ESO.
@@ -66,13 +76,18 @@ Trabajo cooperativo de tres sesiones.
 ## Objective and task
 comentario sobre el prototipo de un grupo
 
+The response must include:
+- If neither the work nor a description is supplied, do not assume strengths or mistakes: offer model comments with gaps marked with [ ].
+- In each comment: one specific strength, the most important improvement and a next step that can be taken straight away.
+- Short comments, addressed to the learner, in words they understand.
+- References to the task and the criteria, not to the person; no grade or comparisons.
+
 ## Criteria
 Justificación y uso de fuentes.
 
 ## Teacher review
 - Deliver a reviewable first draft; do not present it as definitive.
 - Check that the criteria are observable and unambiguous.
-- Review that the performance levels are well defined.
 - Flag any data, source or assumption the teacher should verify.
 - Do not invent regulations, references or information about learners.
 - If essential information is missing to do this well, ask me before continuing; do not invent it.
@@ -83,7 +98,7 @@ Return the result in Text."
 
 exports[`salidas de referencia del generador > feedback permanece estable en es 1`] = `
 "## Rol
-Actúa como docente especialista en Tecnología ESO.
+Actúa como docente especialista en Tecnología de ESO.
 
 ## Contexto
 Trabajo con alumnado de ESO.
@@ -93,13 +108,18 @@ Trabajo cooperativo de tres sesiones.
 ## Objetivo y tarea
 comentario sobre el prototipo de un grupo
 
+La respuesta debe incluir:
+- Si no se aporta el trabajo ni una descripción, no supongas aciertos ni errores: ofrece modelos de comentario con huecos marcados con [ ].
+- En cada comentario: un acierto concreto, el aspecto de mejora más importante y un siguiente paso que se pueda hacer enseguida.
+- Comentarios breves, en segunda persona y con palabras que el alumnado entienda.
+- Referencias a la tarea y a los criterios, no a la persona; sin nota ni comparaciones.
+
 ## Criterios
 Justificación y uso de fuentes.
 
 ## Revisión docente
 - Entrega un primer borrador revisable, no lo presentes como definitivo.
 - Comprueba que los criterios son observables y no ambiguos.
-- Revisa que los niveles de desempeño estén bien definidos.
 - Señala cualquier dato, fuente o supuesto que deba verificar la persona docente.
 - No inventes normativa, referencias ni información sobre el alumnado.
 - Si falta información imprescindible para hacerlo bien, pregúntame antes de continuar; no la inventes.
@@ -110,10 +130,10 @@ Devuelve el resultado en Texto."
 
 exports[`salidas de referencia del generador > gift permanece estable en ca 1`] = `
 "## Rol
-Actua com a docent especialista en Matemáticas ESO.
+Actua com a docent especialista en Matemáticas d’ESO.
 
 ## Context
-Treball amb alumnat de ESO.
+Treball amb alumnat d’ESO.
 
 ## Objectiu i tasca
 Genera un banc de preguntes en format GIFT (Moodle/Aules) sobre las fracciones.
@@ -153,10 +173,10 @@ Entrega només el codi GIFT, sense text d’introducció, sense explicacions, se
 
 exports[`salidas de referencia del generador > gift permanece estable en ca-valencia 1`] = `
 "## Rol
-Actua com a docent especialista en Matemáticas ESO.
+Actua com a docent especialista en Matemáticas d’ESO.
 
 ## Context
-Treball amb alumnat de ESO.
+Treball amb alumnat d’ESO.
 
 ## Objectiu i tasca
 Genera un banc de preguntes en format GIFT (Moodle/Aules) sobre las fracciones.
@@ -196,7 +216,7 @@ Entrega només el codi GIFT, sense text d’introducció, sense explicacions, se
 
 exports[`salidas de referencia del generador > gift permanece estable en en 1`] = `
 "## Role
-Act as a teacher specialising in Matemáticas ESO.
+Act as a teacher specialising in Matemáticas at ESO.
 
 ## Context
 Working with learners in ESO.
@@ -239,7 +259,7 @@ Output only the GIFT code: no introduction, no explanations, no code fences and 
 
 exports[`salidas de referencia del generador > gift permanece estable en es 1`] = `
 "## Rol
-Actúa como docente especialista en Matemáticas ESO.
+Actúa como docente especialista en Matemáticas de ESO.
 
 ## Contexto
 Trabajo con alumnado de ESO.
@@ -282,13 +302,20 @@ Entrega únicamente el código GIFT, sin texto de introducción, sin explicacion
 
 exports[`salidas de referencia del generador > infographic permanece estable en ca 1`] = `
 "## Rol
-Actua com a docent especialista en Ciencias Primària.
+Actua com a docent especialista en Ciencias de Primària.
 
 ## Context
 Treball amb alumnat de Primària.
 
 ## Objectiu i tasca
 Genera una infografia educativa clara sobre el ciclo del agua.
+
+La resposta ha d’incloure:
+- Títol, entre tres i sis blocs ordenats i una idea principal per bloc.
+- Textos molt breus, sense faltes i en l’idioma d’aquest prompt, amb una icona o un dibuix que ajudi a entendre cada bloc.
+- Només dades aportades o comprovables, amb la font al peu. No inventis xifres.
+- Lletra llegible en projectar i imprimir, bon contrast i informació que no depengui només del color.
+- A més de la imatge, el text complet i un text alternatiu.
 
 ## Estil visual
 Infografia plana
@@ -305,26 +332,31 @@ Conclusión
 Genera directament la imatge. Si porta text, escriu-lo exactament igual que a les etiquetes indicades i comprova l’ortografia.
 
 ## Revisió docent
-- Ofereix un primer esborrany revisable, no el presentis com a definitiu.
-- Utilitza instruccions clares, observables i adequades al nivell.
-- Comprova que la proposta és viable amb el temps i els recursos indicats.
-- Assenyala qualsevol dada, font o supòsit que hagi de verificar el docent.
-- No inventis normativa, referències ni informació sobre l’alumnat.
+- Revisa l’ortografia de tots els textos i etiquetes de la imatge.
+- Assenyala qualsevol dada, forma o relació que hagi de verificar la persona docent.
+- Representa les persones amb diversitat i sense estereotips; no facis servir rostres reals.
 - Si falta informació imprescindible per fer-ho bé, pregunta’m abans de continuar; no la inventes.
 
 ## Format de sortida
-Retorna el resultat en Markdown."
+Genera la imatge i lliura a part els textos que l’acompanyen en Markdown. Si no pots generar imatges, digues-ho i lliura una descripció detallada a punt per enganxar-la en una eina d’imatge."
 `;
 
 exports[`salidas de referencia del generador > infographic permanece estable en ca-valencia 1`] = `
 "## Rol
-Actua com a docent especialista en Ciencias Primària.
+Actua com a docent especialista en Ciencias de Primària.
 
 ## Context
 Treball amb alumnat de Primària.
 
 ## Objectiu i tasca
 Genera una infografia educativa clara sobre el ciclo del agua.
+
+La resposta ha d’incloure:
+- Títol, entre tres i sis blocs ordenats i una idea principal per bloc.
+- Textos molt breus, sense faltes i en l’idioma d’este prompt, amb una icona o un dibuix que ajude a entendre cada bloc.
+- Només dades aportades o comprovables, amb la font al peu. No inventes xifres.
+- Lletra llegible en projectar i imprimir, bon contrast i informació que no depenga només del color.
+- A més de la imatge, el text complet i un text alternatiu.
 
 ## Estil visual
 Infografia plana
@@ -341,26 +373,31 @@ Conclusión
 Genera directament la imatge. Si porta text, escriu-lo exactament igual que en les etiquetes indicades i comprova l’ortografia.
 
 ## Revisió docent
-- Oferix un primer esborrany revisable, no el presentes com a definitiu.
-- Usa instruccions clares, observables i adequades al nivell.
-- Comprova que la proposta és viable amb el temps i els recursos indicats.
-- Assenyala qualsevol dada, font o supòsit que haja de verificar la persona docent.
-- No inventes normativa, referències ni informació sobre l’alumnat.
+- Revisa l’ortografia de tots els textos i etiquetes de la imatge.
+- Assenyala qualsevol dada, forma o relació que haja de verificar la persona docent.
+- Representa les persones amb diversitat i sense estereotips; no uses rostres reals.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
 
 ## Format d’eixida
-Retorna el resultat en Markdown."
+Genera la imatge i entrega a banda els textos que l’acompanyen en Markdown. Si no pots generar imatges, digues-ho i entrega una descripció detallada preparada per a apegar-la en una ferramenta d’imatge."
 `;
 
 exports[`salidas de referencia del generador > infographic permanece estable en en 1`] = `
 "## Role
-Act as a teacher specialising in Ciencias Primary.
+Act as a teacher specialising in Ciencias at Primary.
 
 ## Context
 Working with learners in Primary.
 
 ## Objective and task
 Generate a clear educational infographic about el ciclo del agua.
+
+The response must include:
+- A title, between three and six ordered blocks and one main idea per block.
+- Very short text with correct spelling in the language of this prompt, with an icon or drawing that helps to understand each block.
+- Only supplied or verifiable data, with the source at the bottom. Do not invent figures.
+- Lettering that is legible when projected and printed, good contrast and information that does not rely on colour alone.
+- Along with the image, its full text and alternative text.
 
 ## Visual style
 Flat infographic
@@ -377,26 +414,31 @@ Conclusión
 Generate the image directly. If it includes text, write it exactly as in the labels given and check the spelling.
 
 ## Teacher review
-- Deliver a reviewable first draft; do not present it as definitive.
-- Use clear, observable instructions appropriate to the level.
-- Check that the proposal is feasible with the stated time and resources.
-- Flag any data, source or assumption the teacher should verify.
-- Do not invent regulations, references or information about learners.
+- Check the spelling of all text and labels in the image.
+- Point out any fact, shape or relationship the teacher should verify.
+- Show people in their diversity and without stereotypes; do not use real faces.
 - If essential information is missing to do this well, ask me before continuing; do not invent it.
 
 ## Output format
-Return the result in Markdown."
+Generate the image and provide the accompanying text separately in Markdown. If you cannot generate images, say so and provide a detailed description ready to paste into an image tool."
 `;
 
 exports[`salidas de referencia del generador > infographic permanece estable en es 1`] = `
 "## Rol
-Actúa como docente especialista en Ciencias Primaria.
+Actúa como docente especialista en Ciencias de Primaria.
 
 ## Contexto
 Trabajo con alumnado de Primaria.
 
 ## Objetivo y tarea
 Genera una infografía educativa clara sobre el ciclo del agua.
+
+La respuesta debe incluir:
+- Título, entre tres y seis bloques ordenados y una idea principal por bloque.
+- Textos muy breves, sin faltas y en el idioma de este prompt, con un icono o dibujo que ayude a entender cada bloque.
+- Solo datos aportados o comprobables, con la fuente al pie. No inventes cifras.
+- Letra legible al proyectar e imprimir, buen contraste e información que no dependa solo del color.
+- Además de la imagen, su texto completo y un texto alternativo.
 
 ## Estilo visual
 Infografía plana
@@ -413,23 +455,21 @@ Conclusión
 Genera directamente la imagen. Si lleva texto, escríbelo exactamente igual que en las etiquetas indicadas y comprueba la ortografía.
 
 ## Revisión docente
-- Entrega un primer borrador revisable, no lo presentes como definitivo.
-- Usa instrucciones claras, observables y adecuadas al nivel.
-- Comprueba que la propuesta es viable con el tiempo y los recursos indicados.
-- Señala cualquier dato, fuente o supuesto que deba verificar la persona docente.
-- No inventes normativa, referencias ni información sobre el alumnado.
+- Revisa la ortografía de todos los textos y etiquetas de la imagen.
+- Señala cualquier dato, forma o relación que deba verificar la persona docente.
+- Representa a las personas con diversidad y sin estereotipos; no uses rostros reales.
 - Si falta información imprescindible para hacerlo bien, pregúntame antes de continuar; no la inventes.
 
 ## Formato de salida
-Devuelve el resultado en Markdown."
+Genera la imagen y entrega aparte los textos que la acompañan en Markdown. Si no puedes generar imágenes, dilo y entrega una descripción detallada lista para pegarla en una herramienta de imagen."
 `;
 
 exports[`salidas de referencia del generador > learning-situation permanece estable en ca 1`] = `
 "## Rol
-Actua com a docent especialista en Ciencias Primària 4.º.
+Actua com a docent especialista en Ciencias de Primària (4.º).
 
 ## Context
-Treball amb alumnat de Primària 4.º.
+Treball amb alumnat de Primària (4.º).
 
 Grupo heterogéneo de 24 estudiantes.
 
@@ -438,7 +478,14 @@ Grupo heterogéneo de 24 estudiantes.
 - Identificar problemas ambientales.
 
 ## Objectiu i tasca
-Dissenya una activitat sobre Los ecosistemas.
+Dissenya una situació d’aprenentatge completa sobre Los ecosistemas.
+
+La resposta ha d’incloure:
+- Títol i repte inicial situat en un context proper i creïble, amb el producte o l’actuació final que el resol.
+- Elements curriculars: només els aportats (a FP, resultats d’aprenentatge i criteris d’avaluació). Si en falten, escriu «[per completar]»; no inventis codis.
+- Taula amb la seqüència d’activitats, de l’activació al tancament: què fa l’alumnat, agrupament, temps, recursos i evidència que s’obté.
+- Avaluació: quin objectiu comprova cada evidència, amb quin instrument i en quin moment.
+- Suports i propostes d’ampliació que mantinguin el mateix objectiu.
 
 ## Objectius
 Comprender las relaciones de una cadena trófica.
@@ -490,10 +537,10 @@ Retorna el resultat en Markdown."
 
 exports[`salidas de referencia del generador > learning-situation permanece estable en ca-valencia 1`] = `
 "## Rol
-Actua com a docent especialista en Ciencias Primària 4.º.
+Actua com a docent especialista en Ciencias de Primària (4.º).
 
 ## Context
-Treball amb alumnat de Primària 4.º.
+Treball amb alumnat de Primària (4.º).
 
 Grupo heterogéneo de 24 estudiantes.
 
@@ -502,7 +549,14 @@ Grupo heterogéneo de 24 estudiantes.
 - Identificar problemas ambientales.
 
 ## Objectiu i tasca
-Dissenya una activitat sobre Los ecosistemas.
+Dissenya una situació d’aprenentatge completa sobre Los ecosistemas.
+
+La resposta ha d’incloure:
+- Títol i repte inicial situat en un context pròxim i creïble, amb el producte o l’actuació final que el resol.
+- Elements curriculars: només els aportats (en FP, resultats d’aprenentatge i criteris d’avaluació). Si en falten, escriu «[per completar]»; no inventes codis.
+- Taula amb la seqüència d’activitats, de l’activació al tancament: què fa l’alumnat, agrupament, temps, recursos i evidència que s’obté.
+- Avaluació: quin objectiu comprova cada evidència, amb quin instrument i en quin moment.
+- Suports i propostes d’ampliació que mantinguen el mateix objectiu.
 
 ## Objectius
 Comprender las relaciones de una cadena trófica.
@@ -554,10 +608,10 @@ Retorna el resultat en Markdown."
 
 exports[`salidas de referencia del generador > learning-situation permanece estable en en 1`] = `
 "## Role
-Act as a teacher specialising in Ciencias Primary 4.º.
+Act as a teacher specialising in Ciencias at Primary (4.º).
 
 ## Context
-Working with learners in Primary 4.º.
+Working with learners in Primary (4.º).
 
 Grupo heterogéneo de 24 estudiantes.
 
@@ -566,7 +620,14 @@ Grupo heterogéneo de 24 estudiantes.
 - Identificar problemas ambientales.
 
 ## Objective and task
-Design an activity about Los ecosistemas.
+Design a complete learning situation about Los ecosistemas.
+
+The response must include:
+- A title and an opening challenge set in a familiar, believable context, with the final product or action that solves it.
+- Curriculum elements: only those supplied (in vocational training, learning outcomes and assessment criteria). If any are missing, write “[to be completed]”; do not invent codes.
+- A table with the sequence of activities, from activation to closure: what learners do, grouping, time, resources and the evidence obtained.
+- Assessment: which objective each piece of evidence checks, with which tool and when.
+- Supports and extension tasks that keep the same objective.
 
 ## Objectives
 Comprender las relaciones de una cadena trófica.
@@ -618,10 +679,10 @@ Return the result in Markdown."
 
 exports[`salidas de referencia del generador > learning-situation permanece estable en es 1`] = `
 "## Rol
-Actúa como docente especialista en Ciencias Primaria 4.º.
+Actúa como docente especialista en Ciencias de Primaria (4.º).
 
 ## Contexto
-Trabajo con alumnado de Primaria 4.º.
+Trabajo con alumnado de Primaria (4.º).
 
 Grupo heterogéneo de 24 estudiantes.
 
@@ -630,7 +691,14 @@ Grupo heterogéneo de 24 estudiantes.
 - Identificar problemas ambientales.
 
 ## Objetivo y tarea
-Diseña una actividad sobre Los ecosistemas.
+Diseña una situación de aprendizaje completa sobre Los ecosistemas.
+
+La respuesta debe incluir:
+- Título y reto inicial situado en un contexto cercano y creíble, con el producto o la actuación final que lo resuelve.
+- Elementos curriculares: solo los aportados (en FP, resultados de aprendizaje y criterios de evaluación). Si faltan, escribe «[por completar]»; no inventes códigos.
+- Tabla con la secuencia de actividades, de la activación al cierre: qué hace el alumnado, agrupamiento, tiempo, recursos y evidencia que se obtiene.
+- Evaluación: qué objetivo comprueba cada evidencia, con qué instrumento y en qué momento.
+- Apoyos y propuestas de ampliación que mantengan el mismo objetivo.
 
 ## Objetivos
 Comprender las relaciones de una cadena trófica.

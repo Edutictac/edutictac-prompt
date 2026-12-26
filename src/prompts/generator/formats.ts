@@ -40,3 +40,25 @@ export const fileFormatInstructions: Record<Language, Record<string, string>> = 
 export function fileFormatInstructionFor(language: Language, outputFormat: string): string | undefined {
   return fileFormatInstructions[language][outputFormat]
 }
+
+// En las plantillas de imagen, «Texto» o «Markdown» es el formato de lo que
+// acompaña a la imagen, no del resultado: sin aclararlo, la IA responde con texto.
+const imageFormats: Record<Language, (format: string) => string> = {
+  es: (format) =>
+    `Genera la imagen y entrega aparte los textos que la acompañan en ${format}. Si no puedes generar imágenes, dilo y entrega una descripción detallada lista para pegarla en una herramienta de imagen.`,
+  'ca-valencia': (format) =>
+    `Genera la imatge i entrega a banda els textos que l’acompanyen en ${format}. Si no pots generar imatges, digues-ho i entrega una descripció detallada preparada per a apegar-la en una ferramenta d’imatge.`,
+  ca: (format) =>
+    `Genera la imatge i lliura a part els textos que l’acompanyen en ${format}. Si no pots generar imatges, digues-ho i lliura una descripció detallada a punt per enganxar-la en una eina d’imatge.`,
+  en: (format) =>
+    `Generate the image and provide the accompanying text separately in ${format}. If you cannot generate images, say so and provide a detailed description ready to paste into an image tool.`,
+}
+
+export function imageFormatInstructionFor(
+  templateId: string,
+  language: Language,
+  outputFormat: string,
+): string | undefined {
+  if (!['scientific-illustration', 'infographic'].includes(templateId) || !outputFormat) return undefined
+  return outputFormat in fileFormatInstructions[language] ? undefined : imageFormats[language](outputFormat)
+}

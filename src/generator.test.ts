@@ -24,7 +24,7 @@ describe('generatePrompt', () => {
 
     expect(prompt).toContain('## Rol')
     expect(prompt).toContain('## Contexto')
-    expect(prompt).toContain('Primaria 4.º')
+    expect(prompt).toContain('Primaria (4.º)')
     expect(prompt).toContain('Grupo heterogéneo de 24 alumnos')
     expect(prompt).toContain('## Objetivo y tarea')
     expect(prompt).toContain('Los ecosistemas')

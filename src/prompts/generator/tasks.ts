@@ -1,3 +1,4 @@
+import { deliverablesFor } from './deliverables'
 import { threeLevelsTask } from './threeLevels'
 import { editableLatexTask } from './editableLatex'
 import { codingActivityTask } from './codingActivity'
@@ -10,6 +11,45 @@ import { classActivityIds, classActivityTask } from './classActivities'
 import { localizeOption } from '../../optionLocales'
 import type { Language } from '../../types'
 import type { AssessmentTexts, DefaultTexts, GameTexts, UdlTexts } from './texts'
+
+// El encargo escrito por el docente se suma al de la plantilla: si lo
+// sustituyera, el tema y el método de la herramienta se perderían.
+const withOwnTask = (base: string, own: string) => (own ? `${base}\n${own}` : base)
+
+const designOpenings: Record<Language, Record<string, string>> = {
+  es: {
+    'learning-situation': 'Diseña una situación de aprendizaje completa sobre',
+    lesson: 'Diseña una sesión de clase lista para impartir sobre',
+    sequence: 'Diseña una secuencia didáctica de varias sesiones sobre',
+    'competency-activity': 'Diseña una actividad competencial sobre',
+    project: 'Planifica un proyecto de aprendizaje (ABP) sobre',
+    challenge: 'Plantea un reto abierto para que el alumnado investigue sobre',
+  },
+  'ca-valencia': {
+    'learning-situation': 'Dissenya una situació d’aprenentatge completa sobre',
+    lesson: 'Dissenya una sessió de classe preparada per a impartir sobre',
+    sequence: 'Dissenya una seqüència didàctica de diverses sessions sobre',
+    'competency-activity': 'Dissenya una activitat competencial sobre',
+    project: 'Planifica un projecte d’aprenentatge (ABP) sobre',
+    challenge: 'Planteja un repte obert perquè l’alumnat investigue sobre',
+  },
+  ca: {
+    'learning-situation': 'Dissenya una situació d’aprenentatge completa sobre',
+    lesson: 'Dissenya una sessió de classe a punt per impartir sobre',
+    sequence: 'Dissenya una seqüència didàctica de diverses sessions sobre',
+    'competency-activity': 'Dissenya una activitat competencial sobre',
+    project: 'Planifica un projecte d’aprenentatge (ABP) sobre',
+    challenge: 'Planteja un repte obert perquè l’alumnat investigui sobre',
+  },
+  en: {
+    'learning-situation': 'Design a complete learning situation about',
+    lesson: 'Design a ready-to-teach lesson about',
+    sequence: 'Design a teaching sequence of several sessions about',
+    'competency-activity': 'Design a competency-based activity about',
+    project: 'Plan a project-based learning (PBL) project about',
+    challenge: 'Set an open challenge for learners to investigate, about',
+  },
+}
 
 export function buildTask({
   templateId,
@@ -100,19 +140,23 @@ export function buildTask({
     'udl-review': () => u.review,
     'udl-matrix': () => `${u.matrix} ${topic}. ${u.matrixFormat}`,
     'student-tutor': () =>
-      value('task') ||
-      (language === 'en'
-        ? `Help the learner understand ${topic}. Ask one question at a time, adapt to each answer, offer hints rather than the solution, and end with a brief reflection.`
-        : catalan
-          ? `Ajuda l’estudiant a comprendre ${topic}. Fes una pregunta cada vegada, adapta el diàleg a cada resposta, dona pistes en lloc de donar la solució i acaba amb una breu reflexió.`
-          : `Ayuda al estudiante a comprender ${topic}. Haz una pregunta cada vez, adapta el diálogo a cada respuesta, ofrece pistas en lugar de dar la solución y termina con una breve reflexión.`),
+      withOwnTask(
+        language === 'en'
+          ? `Help the learner understand ${topic}. Ask one question at a time, adapt to each answer, offer hints rather than the solution, and end with a brief reflection.`
+          : catalan
+            ? `Ajuda l’estudiant a comprendre ${topic}. Fes una pregunta cada vegada, adapta el diàleg a cada resposta, dona pistes en lloc de donar la solució i acaba amb una breu reflexió.`
+            : `Ayuda al estudiante a comprender ${topic}. Haz una pregunta cada vez, adapta el diálogo a cada respuesta, ofrece pistas en lugar de dar la solución y termina con una breve reflexión.`,
+        value('task'),
+      ),
     analogies: () =>
-      value('task') ||
-      (language === 'en'
-        ? `Suggest five accurate, varied analogies to explain ${topic}. Connect them to learners’ everyday interests, explain what each analogy clarifies, and state where it stops being accurate.`
-        : catalan
-          ? `Proposa cinc analogies variades i rigoroses per explicar ${topic}. Relaciona-les amb interessos quotidians de l’alumnat, explica què ajuda a entendre cadascuna i indica on deixa de ser vàlida.`
-          : `Propón cinco analogías variadas y rigurosas para explicar ${topic}. Conéctalas con intereses cotidianos del alumnado, explica qué aclara cada una e indica dónde deja de ser válida.`),
+      withOwnTask(
+        language === 'en'
+          ? `Suggest five accurate, varied analogies to explain ${topic}. Connect them to learners’ everyday interests, explain what each analogy clarifies, and state where it stops being accurate.`
+          : catalan
+            ? `Proposa cinc analogies variades i rigoroses per explicar ${topic}. Relaciona-les amb interessos quotidians de l’alumnat, explica què ajuda a entendre cadascuna i indica on deixa de ser vàlida.`
+            : `Propón cinco analogías variadas y rigurosas para explicar ${topic}. Conéctalas con intereses cotidianos del alumnado, explica qué aclara cada una e indica dónde deja de ser válida.`,
+        value('task'),
+      ),
     participation: () =>
       language === 'en'
         ? `Suggest practical routines for equitable participation in work on ${topic}. Include quiet and written ways to contribute, clear turn-taking, thinking time, and a way to check whose voices are missing. Avoid putting learners on the spot.`
@@ -268,5 +312,9 @@ export function buildTask({
             : `Crea un documental breve sobre este tema: ${topic}. Se cuenta sobre un tablero de investigación con un mapa real, imágenes clavadas y notas mecanografiadas. Ten en cuenta el público y el objetivo indicados. Sigue el método por fases: primero investiga y verifica, después el guion, y no construyas nada hasta que se apruebe el guion.`,
   }
 
-  return (taskBuilders[templateId] || (() => value('task') || `${d.design} ${topic}.`))()
+  // Encargos de planificación y actividades que nombran lo que promete la herramienta.
+  const opening = designOpenings[language][templateId]
+  const build =
+    taskBuilders[templateId] || (() => (opening ? `${opening} ${topic}.` : value('task') || `${d.design} ${topic}.`))
+  return `${build()}${deliverablesFor(templateId, language)}`
 }

@@ -3,6 +3,20 @@ import type { DefaultTexts } from './texts'
 
 const commTemplates = new Set(['family-note', 'tutoring-script', 'conflict-mediation', 'school-document'])
 
+// «Primaria (5.º)»; si el curso ya nombra la etapa («1.º de ESO»), basta el curso.
+export function levelText(level: string, course: string): string {
+  if (!level || !course) return level || course
+  return course.toLocaleLowerCase().includes(level.toLocaleLowerCase()) ? course : `${level} (${course})`
+}
+
+// Une un texto acabado en «de» con el nivel y apostrofa en valenciano y catalán: «d’ESO».
+export function ofLevel(text: string, level: string, language: Language): string {
+  const catalan = language === 'ca' || language === 'ca-valencia'
+  return catalan && /(^| )de$/.test(text) && /^[aeiouhàèéíòóú]/i.test(level)
+    ? `${text.slice(0, -1)}’${level}`
+    : `${text} ${level}`
+}
+
 export function buildRoleDefault(
   templateId: string,
   language: Language,
@@ -59,5 +73,7 @@ export function buildRoleDefault(
                   : `Actúa como docente de programación${value('subject') ? ` de ${value('subject')}` : ''} y ayuda al estudiante a depurar por sí mismo.`
               : commTemplates.has(templateId)
                 ? d.roleComm
-                : `${d.role} ${value('subject') || d.education} ${level || d.stage}.`
+                : value('subject')
+                  ? `${d.role} ${value('subject')}${level ? ` ${ofLevel(language === 'en' ? 'at' : 'de', level, language)}` : ''}.`
+                  : `${d.role} ${ofLevel(d.education, level || d.stage, language)}.`
 }
