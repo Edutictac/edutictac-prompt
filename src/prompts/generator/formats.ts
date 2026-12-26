@@ -54,11 +54,19 @@ const imageFormats: Record<Language, (format: string) => string> = {
     `Generate the image and provide the accompanying text separately in ${format}. If you cannot generate images, say so and provide a detailed description ready to paste into an image tool.`,
 }
 
+const imageTemplates = ['scientific-illustration', 'infographic']
+
+// Con Midjourney y Canva se pide «solo ese prompt» (imageToolTexts): encargar
+// además la imagen o los textos que la acompañan sería contradictorio.
+export function asksOnlyForImagePrompt(templateId: string, tool?: string): boolean {
+  return imageTemplates.includes(templateId) && ['Midjourney', 'Canva'].includes(tool || '')
+}
+
 export function imageFormatInstructionFor(
   templateId: string,
   language: Language,
   outputFormat: string,
 ): string | undefined {
-  if (!['scientific-illustration', 'infographic'].includes(templateId) || !outputFormat) return undefined
+  if (!imageTemplates.includes(templateId) || !outputFormat) return undefined
   return outputFormat in fileFormatInstructions[language] ? undefined : imageFormats[language](outputFormat)
 }

@@ -1,4 +1,5 @@
 import { deliverablesFor } from './deliverables'
+import { asksOnlyForImagePrompt } from './formats'
 import { threeLevelsTask } from './threeLevels'
 import { editableLatexTask } from './editableLatex'
 import { codingActivityTask } from './codingActivity'
@@ -316,5 +317,5 @@ export function buildTask({
   const opening = designOpenings[language][templateId]
   const build =
     taskBuilders[templateId] || (() => (opening ? `${opening} ${topic}.` : value('task') || `${d.design} ${topic}.`))
-  return `${build()}${deliverablesFor(templateId, language)}`
+  return asksOnlyForImagePrompt(templateId, raw.aiTool) ? build() : `${build()}${deliverablesFor(templateId, language)}`
 }

@@ -63,6 +63,16 @@ describe('contenido que debe tener la respuesta', () => {
     expect(generatePrompt(template('bias-check'), {}, 'es')).not.toContain('todas las versiones')
   })
 
+  it('con Midjourney o Canva pide solo el prompt, sin encargar la imagen ni otros textos', () => {
+    for (const id of ['scientific-illustration', 'infographic'])
+      for (const aiTool of ['Midjourney', 'Canva']) {
+        const prompt = generatePrompt(template(id), { aiTool, outputFormat: 'Texto' }, 'es')
+        expect(prompt).toContain('No generes la imagen')
+        expect(prompt).not.toContain('Genera la imagen y entrega')
+        expect(prompt).not.toContain('La respuesta debe incluir')
+      }
+  })
+
   it('en las plantillas de imagen pide la imagen aunque el formato sea de texto', () => {
     for (const id of ['scientific-illustration', 'infographic'])
       expect(generatePrompt(template(id), { outputFormat: 'Markdown' }, 'es')).toContain('Genera la imagen y entrega')

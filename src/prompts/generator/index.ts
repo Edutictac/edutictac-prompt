@@ -3,7 +3,7 @@ import { educationalOptions } from './educationalOptions'
 import { generateRubricCsv, RUBRIC_CSV_FORMAT } from './rubricCsv'
 import { ADULT_LEVEL } from '../../templates'
 import type { Language, PromptTemplate } from '../../types'
-import { fileFormatInstructionFor, imageFormatInstructionFor, returnTextFor } from './formats'
+import { asksOnlyForImagePrompt, fileFormatInstructionFor, imageFormatInstructionFor, returnTextFor } from './formats'
 import { buildRoleDefault, levelText, ofLevel } from './roles'
 import { referenceExampleSection } from './referenceExample'
 import { buildTask } from './tasks'
@@ -148,7 +148,8 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
   if (template.id === 'explainer-video') lines.push(`## ${l.videoBrief}\n${videoBriefs[language]}`)
   if (template.id === 'documentary') lines.push(`## ${l.videoBrief}\n${documentaryBrief(values, language)}`)
   const fileFormatInstruction =
-    imageFormatInstructionFor(template.id, language, value('outputFormat')) ||
+    (!asksOnlyForImagePrompt(template.id, tool) &&
+      imageFormatInstructionFor(template.id, language, value('outputFormat'))) ||
     fileFormatInstructionFor(language, value('outputFormat'))
   const review = udlTemplates.has(template.id)
     ? u.checks
