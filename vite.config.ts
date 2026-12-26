@@ -11,12 +11,12 @@ export default defineConfig({
   // Las pruebas de interfaz (jsdom + userEvent) superan los 5 s por defecto
   // cuando la máquina está cargada; 20 s evita fallos falsos.
   test: { testTimeout: 20000, setupFiles: ['./src/test/setup.ts'] },
-  plugins: [react(), VitePWA({ registerType: 'prompt', includeAssets: ['favicon.svg', 'favicon.ico'], workbox: {
+  plugins: [react(), VitePWA({ registerType: 'prompt', includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'], workbox: {
     globPatterns: ['**/*.{js,css,html,woff2}'],
     cacheId: `edutictac-prompt-v${packageJson.version}`,
       cleanupOutdatedCaches: true,
     clientsClaim: true
   }, manifest: {
-    name: 'EduTicTac Prompt', short_name: 'EduTicTac Prompt', description: 'Crea y organiza prompts educativos', theme_color: '#123c69', background_color: '#f6f8fb', display: 'standalone', start_url: './', scope: './', icons: [{ src: './pwa-192.svg', sizes: '192x192', type: 'image/svg+xml' }, { src: './pwa-512.svg', sizes: '512x512', type: 'image/svg+xml' }]
+    id: './', name: 'EduTicTac Prompt', short_name: 'EduTicTac Prompt', description: 'Crea y organiza prompts educativos', theme_color: '#123c69', background_color: '#f6f8fb', display: 'standalone', start_url: './', scope: './', icons: [{ src: './pwa-192.svg', sizes: '192x192', type: 'image/svg+xml' }, { src: './pwa-512.svg', sizes: '512x512', type: 'image/svg+xml' }, { src: './pwa-192.png', sizes: '192x192', type: 'image/png' }, { src: './pwa-512.png', sizes: '512x512', type: 'image/png' }, { src: './pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
   } })]
 })
