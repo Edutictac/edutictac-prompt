@@ -1,5 +1,14 @@
 # Changelog
 
+## Sense publicar
+
+- Prompts: 25 plantilles que demanaven poc més que «Dissenya una activitat sobre…» ara indiquen què ha d’incloure la resposta (situació d’aprenentatge, sessió, seqüència, activitat competencial, projecte, repte, instruments d’avaluació, H5P, QTI, Common Cartridge, lectura fàcil, biaixos, glossari, famílies, tutoria i imatges).
+- El tutor per a l’alumnat i les analogies ja no perden el tema quan s’escriu un encàrrec propi, i les plantilles de conversa tenen una revisió pensada per a dialogar.
+- QTI 2.1 ja no diu que es puga importar en Moodle o Aules, que no l’admeten de sèrie.
+- Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
+- Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat i moviment reduït.
+- Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
+
 ## 1.20.0
 
 - Torna el botó «Usar en EduCrea» al costat del prompt generat.
