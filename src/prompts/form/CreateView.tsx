@@ -21,6 +21,12 @@ import { hasDraftContent } from './hasDraftContent'
 
 type FormMode = 'advanced' | 'guided'
 
+const scrollToId = (id: string) =>
+  document.getElementById(id)?.scrollIntoView?.({
+    behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  })
+
 // Cada vez que se abre una herramienta se empieza en «Paso a paso»; «Avanzado» se elige
 // a mano y no se recuerda entre visitas (el modo «Sencillo» desapareció en la 0.28.0).
 const defaultFormMode: FormMode = 'guided'
@@ -114,11 +120,14 @@ export function CreateView({
   const generateAndShow = async () => {
     await generate()
     setShowPreview(true)
-    if (window.matchMedia?.('(max-width:800px)').matches)
-      window.setTimeout(
-        () => document.querySelector('.preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-        60,
-      )
+    // El resultado puede quedar fuera de la vista (debajo en móvil, arriba en
+    // escritorio con el formulario avanzado): se lleva allí la vista y el foco.
+    window.setTimeout(() => {
+      const top = document.getElementById('prompt-result')?.getBoundingClientRect().top
+      if (top === undefined) return
+      if (top < 0 || top > window.innerHeight / 2) scrollToId('prompt-result')
+      document.getElementById('prompt-result-title')?.focus({ preventScroll: true })
+    }, 60)
   }
   const openEduCrea = async () => {
     if (!prompt) return
@@ -173,10 +182,18 @@ export function CreateView({
           ) : null
         })()}
         <div className="mode-switch" role="group" aria-label={t.formMode}>
-          <button className={mode === 'guided' ? 'active' : ''} onClick={() => changeMode('guided')}>
+          <button
+            className={mode === 'guided' ? 'active' : ''}
+            aria-pressed={mode === 'guided'}
+            onClick={() => changeMode('guided')}
+          >
             {t.guidedMode}
           </button>
-          <button className={mode === 'advanced' ? 'active' : ''} onClick={() => changeMode('advanced')}>
+          <button
+            className={mode === 'advanced' ? 'active' : ''}
+            aria-pressed={mode === 'advanced'}
+            onClick={() => changeMode('advanced')}
+          >
             {t.advancedMode}
           </button>
         </div>
@@ -213,7 +230,7 @@ export function CreateView({
         {mode === 'guided' ? (
           <section className="guided-step">
             <div className="guided-progress">
-              <div className="guided-progress-text">
+              <div className="guided-progress-text" aria-live="polite">
                 <strong>
                   {t.stepOf.replace('{current}', String(stepIndex + 1)).replace('{total}', String(totalSteps))}
                 </strong>
@@ -226,6 +243,7 @@ export function CreateView({
               <div
                 className="guided-bar"
                 role="progressbar"
+                aria-label={t.stepOf.replace('{current}', String(stepIndex + 1)).replace('{total}', String(totalSteps))}
                 aria-valuemin={1}
                 aria-valuemax={totalSteps}
                 aria-valuenow={stepIndex + 1}
@@ -271,11 +289,7 @@ export function CreateView({
         )}
         {mode === 'guided' && canGenerateNow && <p className="generate-now-hint">⚡ {t.generateNowHint}</p>}
         {showPreview && (
-          <button
-            type="button"
-            className="workspace-jump"
-            onClick={() => document.getElementById('prompt-result')?.scrollIntoView({ behavior: 'smooth' })}
-          >
+          <button type="button" className="workspace-jump" onClick={() => scrollToId('prompt-result')}>
             ↓ {t.preview}
           </button>
         )}
@@ -338,7 +352,9 @@ export function CreateView({
           <div className="preview-head">
             <div>
               <p className="eyebrow">{t.preview}</p>
-              <h2>{getTemplateName(selected.id, t)}</h2>
+              <h2 id="prompt-result-title" tabIndex={-1}>
+                {getTemplateName(selected.id, t)}
+              </h2>
               <small>{t.editableHint}</small>
             </div>
             <div className="preview-tools">
@@ -384,11 +400,7 @@ export function CreateView({
             )}
           </div>
           {!isFullscreen && (
-            <button
-              type="button"
-              className="workspace-jump"
-              onClick={() => document.getElementById('prompt-form')?.scrollIntoView({ behavior: 'smooth' })}
-            >
+            <button type="button" className="workspace-jump" onClick={() => scrollToId('prompt-form')}>
               ↑{' '}
               {language === 'en' ? 'Back to form' : language === 'es' ? 'Volver al formulario' : 'Tornar al formulari'}
             </button>

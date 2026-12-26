@@ -297,6 +297,8 @@ export default function App() {
     })
     draft.beginEditing(created.id)
     setModal(false)
+    // «Guardar» pasa a ser «Actualizar»: sin esto el foco se pierde al cerrar el diálogo.
+    window.setTimeout(() => document.getElementById('prompt-result-title')?.focus({ preventScroll: true }), 60)
   }
   // Sobrescribe el prompt de la biblioteca que se está editando en lugar de crear una copia.
   async function update() {
@@ -365,7 +367,9 @@ export default function App() {
       {notice && (
         <div className="notice" role="status">
           {notice}
-          <button onClick={() => setNotice('')}>×</button>
+          <button onClick={() => setNotice('')} aria-label={t.close}>
+            ×
+          </button>
         </div>
       )}
       {updateAvailable && (

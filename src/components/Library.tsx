@@ -196,11 +196,13 @@ export function Library({
           </div>
           <input
             className="library-search"
+            type="search"
+            aria-label={t.librarySearch}
             placeholder={t.librarySearch}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <div className="library-filters" aria-label={t.libraryFilters}>
+          <div className="library-filters" role="group" aria-label={t.libraryFilters}>
             <label className="library-favorite-filter">
               <input type="checkbox" checked={onlyFavorites} onChange={(e) => setOnlyFavorites(e.target.checked)} />
               {t.favoritesOnly}

@@ -43,7 +43,7 @@ export function HomeView({
           <h1>{t.tagline}</h1>
           <p className="lead">{t.lead}</p>
           <button className="primary" onClick={onCreate}>
-            {t.create} <span>→</span>
+            {t.create} <span aria-hidden="true">→</span>
           </button>
           <a className="hero-shortcut" href="https://prompt.edutictac.es/">
             <span>{t.shortLink}</span>
@@ -51,8 +51,8 @@ export function HomeView({
           </a>
         </div>
         <div className="hero-card">
-          <span>✦</span>
-          <h3>{t.choose}</h3>
+          <span aria-hidden="true">✦</span>
+          <p className="hero-card-title">{t.choose}</p>
           <p>
             {templates.length} {t.toolsCount}
           </p>
@@ -121,7 +121,7 @@ export function HomeView({
                   'view' in item ? (item.view === 'library' ? onLibrary() : onAgents()) : onChoose(item.templateId)
                 }
               >
-                <span className="tool-icon">
+                <span className="tool-icon" aria-hidden="true">
                   {'view' in item
                     ? item.view === 'library'
                       ? '▤'
@@ -149,7 +149,12 @@ export function HomeView({
         </div>
         <div className="filters">
           {categoryIds.map((id) => (
-            <button className={category === id ? 'active' : ''} onClick={() => setCategory(id)} key={id}>
+            <button
+              className={category === id ? 'active' : ''}
+              aria-pressed={category === id}
+              onClick={() => setCategory(id)}
+              key={id}
+            >
               {categoryLabel(id)}
             </button>
           ))}
@@ -160,7 +165,9 @@ export function HomeView({
           <div className="cards">
             {visibleTemplates.map((template) => (
               <button className="tool-card" key={template.id} onClick={() => onChoose(template.id)}>
-                <span className="tool-icon">{template.icon}</span>
+                <span className="tool-icon" aria-hidden="true">
+                  {template.icon}
+                </span>
                 <strong>{templateName(template.id)}</strong>
                 <small>{categoryLabel(template.category)}</small>
               </button>

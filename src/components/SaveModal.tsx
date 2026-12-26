@@ -83,6 +83,7 @@ export function SaveModal({
           <input
             value={categoryName}
             onChange={(e) => setCategoryName(e.target.value)}
+            aria-label={t.newCategoryPlaceholder}
             placeholder={t.newCategoryPlaceholder}
           />
         </label>

@@ -32,7 +32,7 @@ export function AppHeader({
 }) {
   return (
     <header>
-      <button className="brand" onClick={() => onNavigate('home')}>
+      <button className="brand" aria-label={t.app} onClick={() => onNavigate('home')}>
         <img className="brand-icon" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="34" height="34" />
         <strong>{t.app}</strong>
       </button>
