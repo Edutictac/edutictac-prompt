@@ -1,4 +1,4 @@
-import { getRemotePrompts, putRemotePrompt } from '../api'
+import { getRemotePrompts, putRemotePrompt, requireAccount } from '../api'
 import { db } from '../db'
 import { belongsTo, getPrompt, getCategory, addCategory, findCategoryByName, pendingPrompts } from './repository'
 
@@ -8,6 +8,7 @@ const inFlight = new Map<string, Promise<number>>()
 const rerun = new Set<string>()
 
 export async function downloadRemote(ownerId: string): Promise<number> {
+  await requireAccount(ownerId)
   const remote = (await getRemotePrompts()).prompts
   let changed = 0
   for (const item of remote) {
@@ -80,7 +81,9 @@ async function runUpload(ownerId: string): Promise<number> {
   let again = true
   while (again) {
     again = false
-    for (const item of await pendingPrompts(ownerId)) {
+    const pending = await pendingPrompts(ownerId)
+    if (pending.length) await requireAccount(ownerId)
+    for (const item of pending) {
       // Las copias antiguas pueden tener solo el identificador local de la categoría.
       const categoryName =
         item.categoryId && !item.categoryName ? (await getCategory(item.categoryId))?.name : item.categoryName

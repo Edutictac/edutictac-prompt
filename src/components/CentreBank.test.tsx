@@ -15,6 +15,7 @@ vi.mock('../api', async (original) => ({
   shareWithCentre: vi.fn(),
   unshareFromCentre: vi.fn(),
   leaveCentre: vi.fn(),
+  requireAccount: vi.fn(async () => undefined),
 }))
 
 const t = translations['ca-valencia']
@@ -79,12 +80,23 @@ describe('banc del centre', () => {
   it('avisa de les dades personals i permet compartir sense nom', async () => {
     vi.mocked(api.shareWithCentre).mockResolvedValue(shared)
     const onClose = vi.fn()
-    const prompt = makePrompt({ id: 'p1', title: 'Rúbrica' })
+    const prompt = makePrompt({ id: 'p1', title: 'Rúbrica', ownerId: 'docent-a' })
     render(<ShareCentreDialog t={t} prompt={prompt} centre={montgo} onClose={onClose} />)
     expect(screen.getByText(t.centreShareWarning)).toBeTruthy()
     await userEvent.click(screen.getByLabelText(t.centreShareAnonymous))
     await userEvent.click(screen.getByRole('button', { name: t.centreShareConfirm }))
     expect(api.shareWithCentre).toHaveBeenCalledWith(prompt, true)
     await vi.waitFor(() => expect(onClose).toHaveBeenCalledWith(true))
+  })
+
+  it('no compartix res si el navegador ja té la sessió d’un altre compte', async () => {
+    vi.mocked(api.shareWithCentre).mockClear()
+    vi.mocked(api.requireAccount).mockRejectedValueOnce(new Error('account changed'))
+    const prompt = makePrompt({ id: 'p1', title: 'Rúbrica', ownerId: 'docent-a' })
+    render(<ShareCentreDialog t={t} prompt={prompt} centre={montgo} onClose={vi.fn()} />)
+    await userEvent.click(screen.getByRole('button', { name: t.centreShareConfirm }))
+    expect((await screen.findByRole('alert')).textContent).toBe(t.centreError)
+    expect(api.requireAccount).toHaveBeenLastCalledWith('docent-a')
+    expect(api.shareWithCentre).not.toHaveBeenCalled()
   })
 })

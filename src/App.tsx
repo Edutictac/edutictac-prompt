@@ -424,6 +424,7 @@ export default function App() {
       )}
       {view === 'library' && (
         <Library
+          key={user?.sub || 'local'}
           t={t}
           saved={saved}
           categories={categories}

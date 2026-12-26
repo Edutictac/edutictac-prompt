@@ -13,7 +13,7 @@ import {
 import { getPreferenceSyncStatus, useAccountPreferencesSync } from './useAccountPreferencesSync'
 import { usePreferences } from './usePreferences'
 
-vi.mock('../api', () => ({ getPreferences: vi.fn(), putPreferences: vi.fn() }))
+vi.mock('../api', () => ({ getPreferences: vi.fn(), putPreferences: vi.fn(), requireAccount: vi.fn() }))
 const empty = { defaultOutputFormat: null, defaultCurriculum: null, preferredAi: null, language: null, theme: null }
 const profile = valencianProfiles[0].id
 const ai = aiTargets[1].id

@@ -11,6 +11,7 @@ import { downloadRemote, uploadPending } from './sync'
 vi.mock('../api', () => ({
   getRemotePrompts: vi.fn(),
   putRemotePrompt: vi.fn(),
+  requireAccount: vi.fn(),
 }))
 
 const remoteGet = vi.mocked(getRemotePrompts)

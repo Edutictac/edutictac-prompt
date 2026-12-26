@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Language, SavedPrompt } from '../types'
+import { requireAccount } from '../api'
 import { db } from '../db'
 import { builtinSkills } from './seeds'
 import { blankDefinition, SkillError, slugify, validateDefinition } from './model'
@@ -85,6 +86,7 @@ export default function SkillsView({
   }
   const sync = async () => {
     // Explicit action only; never auto-upload imported or local-device skills.
+    if (sub) await requireAccount(sub)
     for (const skill of await listSkills(owner)) {
       await putSkill(skill)
       await db.skills.update(skill.id, { synced: true })
@@ -301,7 +303,10 @@ export default function SkillsView({
                   onClick={() => {
                     if (window.confirm(t.confirmDelete))
                       void safe(async () => {
-                        if (selected.synced) await deleteRemoteSkill(selected.id)
+                        if (selected.synced) {
+                          if (sub) await requireAccount(sub)
+                          await deleteRemoteSkill(selected.id)
+                        }
                         await deleteSkill(selected.id, owner)
                         setSelected(null)
                         await refresh()

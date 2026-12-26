@@ -26,6 +26,16 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
 }
 
 export const authMe = () => apiRequest<AuthState>('/api/auth/me')
+// La sesión es del navegador, no de la pestaña: otra pestaña puede haberla
+// cambiado. Se comprueba antes de enviar o guardar datos de una cuenta para no
+// mezclar los de dos personas en un ordenador compartido.
+export const accountChangedEvent = 'prompt:account-changed'
+export async function requireAccount(sub: string): Promise<void> {
+  const { user } = await authMe()
+  if (user?.sub === sub) return
+  window.dispatchEvent(new Event(accountChangedEvent))
+  throw new Error('account changed')
+}
 export const login = () => {
   window.location.href = apiUrl(`/api/auth/login?next=${encodeURIComponent(window.location.href)}`)
 }

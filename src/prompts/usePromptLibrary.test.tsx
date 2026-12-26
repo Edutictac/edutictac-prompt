@@ -11,6 +11,7 @@ vi.mock('../api', () => ({
   getRemotePrompts: vi.fn(),
   putRemotePrompt: vi.fn(),
   deleteRemotePrompt: vi.fn(),
+  requireAccount: vi.fn(),
 }))
 
 const remoteGet = vi.mocked(getRemotePrompts)

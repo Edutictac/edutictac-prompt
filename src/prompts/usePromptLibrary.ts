@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { uid } from '../db'
 import type { AuthUser } from '../api'
-import { deleteRemotePrompt } from '../api'
+import { deleteRemotePrompt, requireAccount } from '../api'
 import type { Category, Language, SavedPrompt } from '../types'
 import {
   addCategory,
@@ -247,6 +247,7 @@ export function usePromptLibrary({
       // posterior no puede resucitar el prompt. No hay tombstones en esta fase.
       if (userRef.current && item.remoteId) {
         try {
+          await requireAccount(ownerRef.current)
           await deleteRemotePrompt(item.remoteId)
         } catch {
           emit('deleteFailed')

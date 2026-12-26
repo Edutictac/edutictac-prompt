@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { getPreferences, putPreferences } from '../api'
+import { getPreferences, putPreferences, requireAccount } from '../api'
 import { valencianProfiles } from '../curriculum'
 import {
   aiTargets,
@@ -162,6 +162,7 @@ export function useAccountPreferencesSync(sub?: string) {
       while (active && Object.keys(queued).length) {
         const sent = { ...queued }
         try {
+          await requireAccount(sub)
           await putPreferences(sent)
           if (!active) break
           const rest: PreferenceValues = {}
@@ -193,6 +194,7 @@ export function useAccountPreferencesSync(sub?: string) {
     const load = async () => {
       setStatus('syncing')
       try {
+        await requireAccount(sub)
         const remote = await getPreferences()
         if (!active) return
         const owner = read(ownerKey) ?? read(legacyOwnerKey)

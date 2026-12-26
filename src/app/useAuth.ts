@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { authMe, type AuthUser } from '../api'
+import { accountChangedEvent, authMe, type AuthUser } from '../api'
 
 // Estado de cuenta compartido por la cabecera, la biblioteca y el chip central.
 // La sesión de la biblioteca remota y la identidad central se resuelven juntas.
@@ -9,19 +9,27 @@ export function useAuth() {
 
   useEffect(() => {
     let active = true
-    void authMe()
-      .then((state) => {
-        if (!active) return
-        setUser(state.user)
-        setCentral(state.central === true)
-      })
-      .catch(() => {
-        if (!active) return
-        setUser(null)
-        setCentral(false)
-      })
+    let latest = 0
+    const refresh = () => {
+      const request = ++latest
+      void authMe()
+        .then((state) => {
+          if (!active || request !== latest) return
+          // La misma cuenta conserva el objeto: si no, se volvería a sincronizar.
+          setUser((current) => (current?.sub === state.user?.sub ? current : state.user))
+          setCentral(state.central === true)
+        })
+        .catch(() => {
+          // Sin red no se sabe nada nuevo: se mantiene la cuenta que ya había.
+        })
+    }
+    refresh()
+    // Otra pestaña puede cerrar la sesión o entrar con otra cuenta.
+    const events = ['focus', 'edutictac:sessionchange', accountChangedEvent]
+    for (const name of events) window.addEventListener(name, refresh)
     return () => {
       active = false
+      for (const name of events) window.removeEventListener(name, refresh)
     }
   }, [])
 

@@ -5,6 +5,7 @@ import {
   joinCentre,
   leaveCentre,
   lookupCentre,
+  requireAccount,
   shareWithCentre,
   unshareFromCentre,
   type Centre,
@@ -310,7 +311,8 @@ export function ShareCentreDialog({
           e.preventDefault()
           setBusy(true)
           setError('')
-          void shareWithCentre(prompt, anonymous)
+          void requireAccount(prompt.ownerId || '')
+            .then(() => shareWithCentre(prompt, anonymous))
             .then(() => onClose(true))
             .catch(() => setError(t.centreError))
             .finally(() => setBusy(false))
