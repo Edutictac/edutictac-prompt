@@ -28,15 +28,17 @@ Comprobado en `~/github/web/edutictac-prompt-api/app/main.py`:
   adoptan silenciosamente** al iniciar sesión.
 - La biblioteca muestra solo los prompts del propietario actual. Al iniciar
   sesión se ocultan los anónimos; al cerrar sesión vuelven a mostrarse.
-- Solo se sube el propietario actual. Un prompt anónimo o de otra cuenta no se
-  envía nunca a la API.
+- La cola de subida incluye solo los prompts del propietario actual.
 - Una descarga remota no sobrescribe un prompt local de otra cuenta aunque
   coincida el identificador.
 
 - La cookie de sesión es del navegador, no de la pestaña: antes de descargar,
   subir, borrar o compartir se pregunta a la API qué cuenta hay. Si no es la de
-  la página, no se envía nada y la página pasa a la cuenta actual. También se
-  consulta al volver a la pestaña.
+  la página, se interrumpe la operación y se actualiza la sesión. La consulta
+  se repite antes de cada envío de un lote y al volver a la pestaña. Solo se
+  incorporan respuestas de sincronización del propietario esperado. La consulta
+  previa y la escritura son peticiones distintas. La garantía de que coinciden
+  requiere que el servidor compruebe la cuenta esperada al escribir.
 - Las categorías no tienen propietario. Las que solo usan prompts de otra cuenta
   no se muestran ni se exportan.
 

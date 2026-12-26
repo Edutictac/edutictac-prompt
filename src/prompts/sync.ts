@@ -12,7 +12,7 @@ export async function downloadRemote(ownerId: string): Promise<number> {
   const remote = (await getRemotePrompts()).prompts
   let changed = 0
   for (const item of remote) {
-    if (!item || typeof item.id !== 'string') continue
+    if (!item || typeof item.id !== 'string' || item.ownerId !== ownerId) continue
     const local = await getPrompt(item.id)
     // Nunca se pisa un prompt local de otra cuenta aunque coincida el id.
     if (local && !belongsTo(local, ownerId)) continue
@@ -82,13 +82,14 @@ async function runUpload(ownerId: string): Promise<number> {
   while (again) {
     again = false
     const pending = await pendingPrompts(ownerId)
-    if (pending.length) await requireAccount(ownerId)
     for (const item of pending) {
       // Las copias antiguas pueden tener solo el identificador local de la categoría.
       const categoryName =
         item.categoryId && !item.categoryName ? (await getCategory(item.categoryId))?.name : item.categoryName
       const snapshot = categoryName ? { ...item, categoryName } : item
+      await requireAccount(ownerId)
       const synced = await putRemotePrompt(snapshot)
+      if (synced.ownerId !== ownerId) throw new Error('account changed')
       // La comprobación y la escritura deben ser atómicas frente a otra edición.
       const saved = await db.transaction('rw', db.prompts, async () => {
         const current = await db.prompts.get(snapshot.id)

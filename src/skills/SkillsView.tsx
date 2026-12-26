@@ -86,11 +86,14 @@ export default function SkillsView({
   }
   const sync = async () => {
     // Explicit action only; never auto-upload imported or local-device skills.
-    if (sub) await requireAccount(sub)
+    if (!sub) return
     for (const skill of await listSkills(owner)) {
-      await putSkill(skill)
+      await requireAccount(sub)
+      const synced = await putSkill(skill)
+      if (synced.ownerId !== owner) throw new SkillError('permission')
       await db.skills.update(skill.id, { synced: true })
     }
+    await requireAccount(sub)
     const incoming = (await remoteSkills()).skills
     for (const raw of incoming) {
       const d = validateDefinition(raw)

@@ -2,7 +2,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { db } from '../db'
-import { getRemotePrompts, putRemotePrompt } from '../api'
+import { getRemotePrompts, putRemotePrompt, requireAccount } from '../api'
 import type { SavedPrompt } from '../types'
 import { belongsTo, getPrompt, putPrompt } from './repository'
 import * as repository from './repository'
@@ -40,6 +40,7 @@ describe('sincronización de la biblioteca', () => {
     await db.categories.clear()
     remoteGet.mockReset()
     remotePut.mockReset()
+    vi.mocked(requireAccount).mockReset()
   })
 
   it('sube solo los prompts del propietario actual', async () => {
@@ -55,6 +56,31 @@ describe('sincronización de la biblioteca', () => {
     expect((await getPrompt(mine.id))?.syncStatus).toBe('synced')
     expect((await getPrompt(other.id))?.syncStatus).toBe('local')
     expect((await getPrompt(anonymous.id))?.syncStatus).toBe('local')
+  })
+
+  it('interrumpe el lote si cambia la cuenta después del primer envío', async () => {
+    await db.prompts.bulkPut(['a', 'b'].map((id) => prompt({ id, ownerId: 'user-a' })))
+    remotePut.mockImplementation(async (item) => {
+      vi.mocked(requireAccount).mockRejectedValueOnce(new Error('account changed'))
+      return { ...item, remoteId: item.id, syncStatus: 'synced' }
+    })
+
+    await expect(uploadPending('user-a')).rejects.toThrow('account changed')
+    expect(remotePut).toHaveBeenCalledTimes(1)
+    expect((await getPrompt('b'))?.syncStatus).toBe('local')
+  })
+
+  it('descarta una descarga que pertenece a otra cuenta', async () => {
+    remoteGet.mockResolvedValue({ prompts: [prompt({ id: 'foreign', ownerId: 'user-b' })] })
+    expect(await downloadRemote('user-a')).toBe(0)
+    expect(await getPrompt('foreign')).toBeUndefined()
+  })
+
+  it('mantiene pendiente el envío si la respuesta identifica otra cuenta', async () => {
+    await db.prompts.put(prompt({ id: 'p', ownerId: 'user-a' }))
+    remotePut.mockImplementation(async (item) => ({ ...item, ownerId: 'user-b' }))
+    await expect(uploadPending('user-a')).rejects.toThrow()
+    expect((await getPrompt('p'))?.syncStatus).toBe('local')
   })
 
   it('mantiene pendiente el prompt si falla la red', async () => {

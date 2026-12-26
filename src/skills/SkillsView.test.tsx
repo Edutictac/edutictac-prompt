@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SkillsView from './SkillsView'
+import { putSkill, remoteSkills } from './client'
+import { skillLocales } from './locales'
+import { makeSkill } from '../test/fixtures'
 import { db } from '../db'
 import { exportPackage } from './packages'
 import { builtinSkills } from './seeds'
@@ -20,9 +23,10 @@ afterEach(async () => {
   await db.skillRevisions.clear()
   vi.restoreAllMocks()
 })
-const mount = () =>
+const mount = (sub?: string) =>
   render(
     <SkillsView
+      sub={sub}
       language="es"
       prompts={[]}
       copy={async () => true}
@@ -30,6 +34,23 @@ const mount = () =>
     />,
   )
 describe('Skills teacher workflows', () => {
+  it('stops syncing when the account changes between skills', async () => {
+    let sub = 'a'
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ user: { sub } }))
+    vi.mocked(putSkill).mockImplementation(async (skill) => {
+      sub = 'b'
+      return skill
+    })
+    await db.skills.bulkAdd([makeSkill({ ownerId: 'oidc:a' }), makeSkill({ ownerId: 'oidc:a' })])
+    mount(sub)
+    const t = skillLocales.es
+    await userEvent.click(screen.getByRole('button', { name: t.mine }))
+    await userEvent.click(screen.getByRole('button', { name: t.sync }))
+    await screen.findByText(t.error)
+    expect(putSkill).toHaveBeenCalledTimes(1)
+    expect(remoteSkills).not.toHaveBeenCalled()
+  })
+
   it('creates, edits, duplicates and deletes a skill through forms', async () => {
     const user = userEvent.setup()
     mount()
