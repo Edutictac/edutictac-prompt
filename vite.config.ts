@@ -12,6 +12,7 @@ export default defineConfig({
   // cuando la máquina está cargada; 20 s evita fallos falsos.
   test: { testTimeout: 20000, setupFiles: ['./src/test/setup.ts'] },
   plugins: [react(), VitePWA({ registerType: 'prompt', includeAssets: ['favicon.svg', 'favicon.ico'], workbox: {
+    globPatterns: ['**/*.{js,css,html,woff2}'],
     cacheId: `edutictac-prompt-v${packageJson.version}`,
       cleanupOutdatedCaches: true,
     clientsClaim: true

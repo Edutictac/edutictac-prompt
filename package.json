@@ -16,6 +16,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\" eslint.config.js"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.0",
     "@vitejs/plugin-react": "latest",
     "dexie": "latest",
     "fflate": "^0.8.3",
