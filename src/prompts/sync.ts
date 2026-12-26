@@ -1,4 +1,4 @@
-import { getRemotePrompts, putRemotePrompt, requireAccount } from '../api'
+import { getRemotePrompts, putRemotePrompt } from '../accountApi'
 import { db } from '../db'
 import { belongsTo, getPrompt, getCategory, addCategory, findCategoryByName, pendingPrompts } from './repository'
 
@@ -8,8 +8,7 @@ const inFlight = new Map<string, Promise<number>>()
 const rerun = new Set<string>()
 
 export async function downloadRemote(ownerId: string): Promise<number> {
-  await requireAccount(ownerId)
-  const remote = (await getRemotePrompts()).prompts
+  const remote = (await getRemotePrompts(ownerId)).prompts
   let changed = 0
   for (const item of remote) {
     if (!item || typeof item.id !== 'string' || item.ownerId !== ownerId) continue
@@ -87,8 +86,7 @@ async function runUpload(ownerId: string): Promise<number> {
       const categoryName =
         item.categoryId && !item.categoryName ? (await getCategory(item.categoryId, ownerId))?.name : item.categoryName
       const snapshot = categoryName ? { ...item, categoryName } : item
-      await requireAccount(ownerId)
-      const synced = await putRemotePrompt(snapshot)
+      const synced = await putRemotePrompt(ownerId, snapshot)
       if (synced.ownerId !== ownerId) throw new Error('account changed')
       // La comprobación y la escritura deben ser atómicas frente a otra edición.
       const saved = await db.transaction('rw', db.prompts, async () => {

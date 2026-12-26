@@ -1,16 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import {
-  getCentre,
-  getCentrePrompts,
-  joinCentre,
-  leaveCentre,
-  lookupCentre,
-  requireAccount,
-  shareWithCentre,
-  unshareFromCentre,
-  type Centre,
-  type CentrePrompt,
-} from '../api'
+import { getCentre, getCentrePrompts, joinCentre, leaveCentre, shareWithCentre, unshareFromCentre } from '../accountApi'
+import { lookupCentre, type Centre, type CentrePrompt } from '../api'
 import type { SavedPrompt } from '../types'
 import { AiButtons } from './AiButtons'
 import { CopyPromptButton } from './CopyPromptButton'
@@ -35,8 +25,7 @@ export function useCentre(sub: string): CentreState {
   const reload = useCallback(async () => {
     if (!sub) return
     try {
-      await requireAccount(sub)
-      const data = await getCentre()
+      const data = await getCentre(sub)
       setAvailable(data.available)
       setCentre(data.centre)
     } catch {
@@ -92,8 +81,7 @@ function JoinCentre({
     if (!found) return
     setBusy(true)
     try {
-      await requireAccount(sub)
-      onJoined((await joinCentre(found.code)).centre)
+      onJoined((await joinCentre(sub, found.code)).centre)
     } catch {
       setError(t.centreError)
     } finally {
@@ -168,8 +156,7 @@ export function CentreBank({
     if (!centre) return
     setError('')
     try {
-      await requireAccount(sub)
-      const data = await getCentrePrompts()
+      const data = await getCentrePrompts(sub)
       if (data.centre.code !== centre.code) throw new Error('centre changed')
       setItems(data.prompts)
     } catch {
@@ -200,8 +187,7 @@ export function CentreBank({
           className="secondary"
           onClick={() => {
             if (!window.confirm(t.centreLeaveConfirm)) return
-            void requireAccount(sub)
-              .then(() => leaveCentre())
+            void leaveCentre(sub)
               .then(() => state.setCentre(null))
               .catch(() => setError(t.centreError))
           }}
@@ -282,8 +268,7 @@ export function CentreBank({
                     className="danger"
                     onClick={() => {
                       if (!window.confirm(t.centreUnshareConfirm)) return
-                      void requireAccount(sub)
-                        .then(() => unshareFromCentre(item.id))
+                      void unshareFromCentre(sub, item.id)
                         .then(() => setItems((current) => current.filter((x) => x.id !== item.id)))
                         .catch(() => setStatus({ id: item.id, text: t.centreError }))
                     }}
@@ -327,8 +312,7 @@ export function ShareCentreDialog({
           e.preventDefault()
           setBusy(true)
           setError('')
-          void requireAccount(prompt.ownerId || '')
-            .then(() => shareWithCentre(prompt, anonymous))
+          void shareWithCentre(prompt.ownerId || '', prompt, anonymous)
             .then(() => onClose(true))
             .catch(() => setError(t.centreError))
             .finally(() => setBusy(false))
