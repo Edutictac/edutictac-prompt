@@ -21,6 +21,7 @@ vi.mock('../api', async (original) => ({
 const t = translations['ca-valencia']
 const montgo = { code: '03009993', name: 'CEIP Montgó', locality: 'Dénia' }
 const state = (patch: Partial<CentreState> = {}): CentreState => ({
+  sub: 'docent-a',
   available: true,
   centre: null,
   loaded: true,
@@ -75,6 +76,18 @@ describe('banc del centre', () => {
     await userEvent.click(screen.getByRole('button', { name: t.centreUnshare }))
     expect(api.unshareFromCentre).toHaveBeenCalledWith('e1')
     expect(await screen.findByText(t.centreBankEmpty)).toBeTruthy()
+  })
+
+  it('no abandona el centre si ha canviat el compte', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    vi.mocked(api.getCentrePrompts).mockResolvedValue({ centre: montgo, prompts: [shared] })
+    vi.mocked(api.leaveCentre).mockResolvedValue(undefined)
+    render(<CentreBank t={t} state={state({ centre: montgo })} copyPrompt={vi.fn()} copyToLibrary={vi.fn()} />)
+    await screen.findByText(shared.title)
+    vi.mocked(api.requireAccount).mockRejectedValueOnce(new Error('account changed'))
+    await userEvent.click(screen.getByRole('button', { name: t.centreLeave }))
+    expect(api.leaveCentre).not.toHaveBeenCalled()
+    expect((await screen.findByRole('alert')).textContent).toBe(t.centreError)
   })
 
   it('avisa de les dades personals i permet compartir sense nom', async () => {

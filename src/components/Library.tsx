@@ -61,7 +61,7 @@ export function Library({
   const [sessionIds, setSessionIds] = useState<string[]>([])
   const [showSession, setShowSession] = useState(false)
   const teacher = Boolean(user) && !isStudentAccount(user)
-  const centreState = useCentre(teacher)
+  const centreState = useCentre(teacher && user ? user.sub : '')
   const [tab, setTab] = useState<'mine' | 'centre'>(() =>
     new URLSearchParams(window.location.search).has('centre') ? 'centre' : 'mine',
   )

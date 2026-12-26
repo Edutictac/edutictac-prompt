@@ -19,6 +19,7 @@ import { useDialogFocus } from './useDialogFocus'
 export const CENTRE_CODE_PATTERN = /^(03|12|46)\d{6}$/
 
 export interface CentreState {
+  sub: string
   available: boolean
   centre: Centre | null
   loaded: boolean
@@ -27,13 +28,14 @@ export interface CentreState {
 }
 
 // Estat del centre de la persona; només es consulta amb un compte docent.
-export function useCentre(enabled: boolean): CentreState {
+export function useCentre(sub: string): CentreState {
   const [available, setAvailable] = useState(false)
   const [centre, setCentre] = useState<Centre | null>(null)
   const [loaded, setLoaded] = useState(false)
   const reload = useCallback(async () => {
-    if (!enabled) return
+    if (!sub) return
     try {
+      await requireAccount(sub)
       const data = await getCentre()
       setAvailable(data.available)
       setCentre(data.centre)
@@ -42,11 +44,11 @@ export function useCentre(enabled: boolean): CentreState {
     } finally {
       setLoaded(true)
     }
-  }, [enabled])
+  }, [sub])
   useEffect(() => {
     void reload()
   }, [reload])
-  return { available, centre, loaded, reload, setCentre }
+  return { sub, available, centre, loaded, reload, setCentre }
 }
 
 // El QR de la formació pot portar ?centre=03009993 per a omplir el codi.
@@ -59,7 +61,15 @@ const codeFromUrl = () => {
   }
 }
 
-function JoinCentre({ t, onJoined }: { t: Record<string, string>; onJoined: (centre: Centre) => void }) {
+function JoinCentre({
+  sub,
+  t,
+  onJoined,
+}: {
+  sub: string
+  t: Record<string, string>
+  onJoined: (centre: Centre) => void
+}) {
   const [code, setCode] = useState(codeFromUrl)
   const [found, setFound] = useState<Centre | null>(null)
   const [error, setError] = useState('')
@@ -82,6 +92,7 @@ function JoinCentre({ t, onJoined }: { t: Record<string, string>; onJoined: (cen
     if (!found) return
     setBusy(true)
     try {
+      await requireAccount(sub)
       onJoined((await joinCentre(found.code)).centre)
     } catch {
       setError(t.centreError)
@@ -152,22 +163,25 @@ export function CentreBank({
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
   const [status, setStatus] = useState<{ id: string; text: string } | null>(null)
-  const { centre } = state
+  const { centre, sub } = state
   const load = useCallback(async () => {
     if (!centre) return
     setError('')
     try {
-      setItems((await getCentrePrompts()).prompts)
+      await requireAccount(sub)
+      const data = await getCentrePrompts()
+      if (data.centre.code !== centre.code) throw new Error('centre changed')
+      setItems(data.prompts)
     } catch {
       setError(t.centreError)
     }
-  }, [centre, t.centreError])
+  }, [centre, sub, t.centreError])
   useEffect(() => {
     void load()
   }, [load])
   if (!state.loaded) return <p className="mode-hint">…</p>
   if (!state.available) return <div className="empty">{t.centreBankOff}</div>
-  if (!centre) return <JoinCentre t={t} onJoined={state.setCentre} />
+  if (!centre) return <JoinCentre sub={sub} t={t} onJoined={state.setCentre} />
   const normalize = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase()
   const filtered = items.filter((item) =>
     normalize(`${item.title} ${item.prompt} ${item.tags.join(' ')} ${item.authorName}`).includes(
@@ -186,7 +200,8 @@ export function CentreBank({
           className="secondary"
           onClick={() => {
             if (!window.confirm(t.centreLeaveConfirm)) return
-            void leaveCentre()
+            void requireAccount(sub)
+              .then(() => leaveCentre())
               .then(() => state.setCentre(null))
               .catch(() => setError(t.centreError))
           }}
@@ -267,7 +282,8 @@ export function CentreBank({
                     className="danger"
                     onClick={() => {
                       if (!window.confirm(t.centreUnshareConfirm)) return
-                      void unshareFromCentre(item.id)
+                      void requireAccount(sub)
+                        .then(() => unshareFromCentre(item.id))
                         .then(() => setItems((current) => current.filter((x) => x.id !== item.id)))
                         .catch(() => setStatus({ id: item.id, text: t.centreError }))
                     }}
