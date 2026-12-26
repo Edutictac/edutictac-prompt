@@ -152,7 +152,9 @@ export function applyExtended2(translations: Record<Language, Record<string, str
           ? 'E.g. Announce a school trip and ask for authorisation...'
           : language === 'es'
             ? 'Ex. Comunicar una salida didáctica y pedir la autorización...'
-            : 'Ex. Comunicar una eixida didàctica i demanar l’autorització...',
+            : language === 'ca'
+              ? 'Ex. Comunicar una sortida didàctica i demanar l’autorització...'
+              : 'Ex. Comunicar una eixida didàctica i demanar l’autorització...',
       'placeholderTask-tutoring-script':
         language === 'en'
           ? 'E.g. Prepare a meeting with a family about their child’s progress...'

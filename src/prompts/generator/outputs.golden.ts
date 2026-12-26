@@ -330,7 +330,7 @@ export const goldenOutputs: Record<string, string> = {
   'worksheet:en:example': 'a45b4f9a630e2aaa',
   'coloring-page:es:empty': 'e6e7ab8aa30d64c5',
   'coloring-page:es:example': 'd27f3eb4e1c44897',
-  'coloring-page:ca-valencia:empty': 'd0fe9542d9242654',
+  'coloring-page:ca-valencia:empty': '5094bee04839fcb2',
   'coloring-page:ca-valencia:example': '5e6c98a69bb688b4',
   'coloring-page:ca:empty': '641a5bd0e547b729',
   'coloring-page:ca:example': '749b3b8d7e57390b',

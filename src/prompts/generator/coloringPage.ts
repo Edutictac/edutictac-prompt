@@ -112,7 +112,7 @@ export function coloringPagePrompt(values: Record<string, string>, language: Lan
   }
   if (values.outputFormat)
     lines.push(
-      `${language === 'en' ? 'Output format' : language === 'es' ? 'Formato de salida' : 'Format de sortida'}: ${values.outputFormat}`,
+      `${language === 'en' ? 'Output format' : language === 'es' ? 'Formato de salida' : language === 'ca' ? 'Format de sortida' : 'Format d’eixida'}: ${values.outputFormat}`,
     )
   if (values.aiTool && values.aiTool !== 'Sin preferencia') lines.push(`${texts.tool}: ${values.aiTool}`)
   return lines.filter(Boolean).join('\n\n')

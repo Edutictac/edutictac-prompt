@@ -305,7 +305,14 @@ export function applyExtended1(translations: Record<Language, Record<string, str
       methodology: language === 'en' ? 'Methodology' : language === 'es' ? 'Metodología' : 'Metodologia',
       duration: language === 'en' ? 'Duration' : language === 'es' ? 'Duración' : 'Duració',
       resources: language === 'en' ? 'Available resources' : 'Recursos disponibles',
-      format: language === 'en' ? 'Output format' : language === 'es' ? 'Formato de salida' : 'Format d’eixida',
+      format:
+        language === 'en'
+          ? 'Output format'
+          : language === 'es'
+            ? 'Formato de salida'
+            : language === 'ca'
+              ? 'Format de sortida'
+              : 'Format d’eixida',
       activity: language === 'en' ? 'Activity' : language === 'es' ? 'Actividad' : 'Activitat',
       rubricMaxScore:
         language === 'en'
