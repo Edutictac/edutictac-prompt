@@ -55,6 +55,15 @@ describe('contenido que debe tener la respuesta', () => {
     )
   })
 
+  it('contrae la preposición y el artículo', () => {
+    const product = (activity: string, language: Language) =>
+      generatePrompt(template('product'), { activity }, language)
+    expect(product('el cartel', 'es')).toContain('el producto final del cartel.')
+    expect(product('El Quijote ilustrado', 'es')).toContain('el producto final de El Quijote ilustrado.')
+    expect(product('els cartells', 'ca-valencia')).toContain('el producte final dels cartells.')
+    expect(generatePrompt(template('portfolio'), {}, 'ca')).toContain('per al tema indicat.')
+  })
+
   it('no pide revisar niveles ni versiones donde no los hay', () => {
     const levels = 'niveles de desempeño'
     for (const id of ['checklist', 'written-test', 'feedback', 'portfolio', 'systematic-observation'])

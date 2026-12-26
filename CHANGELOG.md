@@ -6,6 +6,7 @@
 - El tutor per a l’alumnat i les analogies ja no perden el tema quan s’escriu un encàrrec propi, i les plantilles de conversa tenen una revisió pensada per a dialogar.
 - QTI 2.1 ja no diu que es puga importar en Moodle o Aules, que no l’admeten de sèrie.
 - Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
+- Contraccions correctes en els instruments d’avaluació («producte final del tema», no «de el tema»).
 - Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat i moviment reduït.
 - Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
 

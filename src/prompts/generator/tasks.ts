@@ -17,6 +17,12 @@ import type { AssessmentTexts, DefaultTexts, GameTexts, UdlTexts } from './texts
 // sustituyera, el tema y el método de la herramienta se perderían.
 const withOwnTask = (base: string, own: string) => (own ? `${base}\n${own}` : base)
 
+// Contrae la preposición final con el artículo: «de el» → «del», «per a els» → «per als».
+const withArticle = (text: string, topic: string, language: Language) =>
+  language !== 'en' && / (de|a)$/.test(text) && (language === 'es' ? /^el / : /^els? /).test(topic)
+    ? `${text}${topic.slice(1)}`
+    : `${text} ${topic}`
+
 const designOpenings: Record<Language, Record<string, string>> = {
   es: {
     'learning-situation': 'Diseña una situación de aprendizaje completa sobre',
@@ -109,9 +115,11 @@ export function buildTask({
           ? ' Crea un document Word editable amb un disseny cuidat i professional: usa estils de títol coherents, tipografia llegible, colors harmònics, marges i espais adequats, imatges alineades i salts de pàgina nets, sense elements superposats. Usa llenguatge accessible i una maquetació equilibrada per a imprimir en color i en blanc i negre. Inclou una introducció breu, glossari i activitats progressives de comprensió, reflexió crítica i aplicació quan siguen adequades al tema i als exercicis demanats. Afig suports visuals i instruccions clares i previsibles. Si pots, genera imatges adequades i inserix-les al document; si no, demana a la persona usuària que les puge al xat abans d’acabar. No afirmes que has cercat o inserit imatges si no ho has fet. Afig a cada imatge un peu, text alternatiu contextual i crèdits precisos; per a imatges generades amb Microsoft Copilot, indica: «Imatge educativa generada amb Microsoft Copilot per a ús didàctic.» Si no pots obtindre imatges o crear el DOCX, explica la limitació i entrega el contingut editable amb els llocs de les imatges clarament indicats. Comprova el text editable, les imatges inserides i els crèdits abans de l’entrega.'
           : ' Crea un documento Word editable con un diseño cuidado y profesional: utiliza estilos de título coherentes, tipografía legible, colores armónicos, márgenes y espacios adecuados, imágenes alineadas y saltos de página limpios, sin elementos superpuestos. Usa lenguaje accesible y una maquetación equilibrada para imprimir en color y en blanco y negro. Incluye una breve introducción, glosario y actividades progresivas de comprensión, reflexión crítica y aplicación cuando sean adecuadas al tema y a los ejercicios solicitados. Añade apoyos visuales e instrucciones claras y predecibles. Si puedes, genera imágenes adecuadas e insértalas en el documento; si no, pide al usuario que las suba al chat antes de terminar. No afirmes haber buscado o insertado imágenes si no lo has hecho. Añade a cada imagen un pie de foto, texto alternativo contextual y créditos precisos; para imágenes generadas con Microsoft Copilot, indica: «Imagen educativa generada con Microsoft Copilot para uso didáctico.» Si no puedes obtener imágenes o crear el DOCX, explica la limitación y entrega el contenido editable con los lugares de las imágenes claramente señalados. Comprueba el texto editable, las imágenes insertadas y los créditos antes de la entrega.'
   const taskBuilders: Record<string, () => string> = {
-    ...Object.fromEntries(Object.keys(a.tasks).map((id) => [id, () => `${a.tasks[id]} ${activity}.`])),
-    rubric: () => `${d.rubric} ${activity}.`,
-    checklist: () => `${d.checklist} ${activity}.`,
+    ...Object.fromEntries(
+      Object.keys(a.tasks).map((id) => [id, () => `${withArticle(a.tasks[id], activity, language)}.`]),
+    ),
+    rubric: () => `${withArticle(d.rubric, activity, language)}.`,
+    checklist: () => `${withArticle(d.checklist, activity, language)}.`,
     h5p: () => `${d.h5p} ${value('activityType') || d.interactive} ${language === 'en' ? 'about' : 'sobre'} ${topic}.`,
     'easy-reading': () => `${d.easyReading}${value('topic') ? ` ${a.topic}: ${value('topic')}.` : ''}`,
     'bias-check': () => `${d.biasCheck}${value('topic') ? ` ${a.topic}: ${value('topic')}.` : ''}`,
