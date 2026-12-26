@@ -17,6 +17,6 @@ export default defineConfig({
       cleanupOutdatedCaches: true,
     clientsClaim: true
   }, manifest: {
-    id: './', name: 'EduTicTac Prompt', short_name: 'EduTicTac Prompt', description: 'Crea y organiza prompts educativos', theme_color: '#123c69', background_color: '#f6f8fb', display: 'standalone', start_url: './', scope: './', icons: [{ src: './pwa-192.svg', sizes: '192x192', type: 'image/svg+xml' }, { src: './pwa-512.svg', sizes: '512x512', type: 'image/svg+xml' }, { src: './pwa-192.png', sizes: '192x192', type: 'image/png' }, { src: './pwa-512.png', sizes: '512x512', type: 'image/png' }, { src: './pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
+    name: 'EduTicTac Prompt', short_name: 'EduTicTac Prompt', description: 'Crea y organiza prompts educativos', theme_color: '#123c69', background_color: '#f6f8fb', display: 'standalone', start_url: './', scope: './', icons: [{ src: './pwa-192.svg', sizes: '192x192', type: 'image/svg+xml' }, { src: './pwa-512.svg', sizes: '512x512', type: 'image/svg+xml' }, { src: './pwa-192.png', sizes: '192x192', type: 'image/png' }, { src: './pwa-512.png', sizes: '512x512', type: 'image/png' }, { src: './pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
   } })]
 })
