@@ -7,7 +7,7 @@
 - QTI 2.1 ja no diu que es puga importar en Moodle o Aules, que no l’admeten de sèrie.
 - Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
 - Contraccions correctes en els instruments d’avaluació («producte final del tema», no «de el tema»).
-- Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat i moviment reduït.
+- Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat, moviment reduït i portada sense desbordament a 320 px.
 - Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
 
 ## 1.20.0
