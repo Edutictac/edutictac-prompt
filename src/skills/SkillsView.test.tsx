@@ -4,14 +4,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SkillsView from './SkillsView'
-import { putSkill, remoteSkills } from './client'
+import { getCapabilities, inferSkill, proposeSkill, putSkill, remoteSkills } from './client'
 import { skillLocales } from './locales'
 import { makeSkill } from '../test/fixtures'
 import { db } from '../db'
 import { exportPackage } from './packages'
 import { builtinSkills } from './seeds'
 vi.mock('./client', () => ({
-  getCapabilities: async () => ({ providers: [] }),
+  getCapabilities: vi.fn(async () => ({ providers: [] })),
   inferSkill: vi.fn(),
   proposeSkill: vi.fn(),
   remoteSkills: vi.fn(),
@@ -49,6 +49,30 @@ describe('Skills teacher workflows', () => {
     await screen.findByText(t.error)
     expect(putSkill).toHaveBeenCalledTimes(1)
     expect(remoteSkills).not.toHaveBeenCalled()
+  })
+
+  it.each(['create', 'execute'])('checks the account before an AI request (%s)', async (mode) => {
+    const t = skillLocales.es
+    vi.mocked(getCapabilities).mockResolvedValueOnce({ providers: [{ id: 'test', name: 'Test', models: ['m'] }] })
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ user: { sub: 'b' } }))
+    const user = userEvent.setup()
+    mount('a')
+    if (mode === 'create') {
+      await user.click(screen.getByRole('button', { name: t.create }))
+      await user.click(screen.getByText(t.ai))
+      await user.type(screen.getByLabelText(t.goal), 'Preparar una actividad de cálculo')
+      await user.click(screen.getByRole('button', { name: t.prepareAi }))
+    } else {
+      const card = (await screen.findByRole('heading', { name: 'Crear rúbricas' })).closest('article')!
+      await user.click(within(card).getByRole('button', { name: t.details }))
+      await user.type(screen.getByLabelText(/Contexto y tarea/), 'Evaluar una exposición oral')
+      await user.click(screen.getAllByRole('button', { name: t.run }).at(-1)!)
+    }
+    await user.click((await screen.findAllByLabelText(t.consent)).at(-1)!)
+    await user.click(screen.getByRole('button', { name: mode === 'create' ? t.ai : t.execute }))
+    await screen.findByText(t.error)
+    expect(inferSkill).not.toHaveBeenCalled()
+    expect(proposeSkill).not.toHaveBeenCalled()
   })
 
   it('creates, edits, duplicates and deletes a skill through forms', async () => {

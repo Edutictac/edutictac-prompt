@@ -2,6 +2,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
+import { requireAccount } from '../api'
 import { db } from '../db'
 import { usePromptLibrary } from '../prompts/usePromptLibrary'
 import type { SavedPrompt } from '../types'
@@ -80,4 +81,11 @@ it('sin red conserva la cuenta y no repite la sincronización si es la misma', a
   vi.mocked(fetch).mockRejectedValueOnce(new TypeError('offline'))
   await act(async () => void window.dispatchEvent(new Event('focus')))
   expect(result.current.user).toBe(user)
+})
+
+it('solo mantiene la acción anónima si el navegador sigue sin sesión', async () => {
+  session = null
+  await expect(requireAccount(undefined)).resolves.toBeUndefined()
+  session = 'docente-b'
+  await expect(requireAccount(undefined)).rejects.toThrow('account changed')
 })

@@ -30,9 +30,9 @@ export const authMe = () => apiRequest<AuthState>('/api/auth/me')
 // cambiado. Se comprueba antes de enviar o guardar datos de una cuenta para no
 // mezclar los de dos personas en un ordenador compartido.
 export const accountChangedEvent = 'prompt:account-changed'
-export async function requireAccount(sub: string): Promise<void> {
+export async function requireAccount(sub: string | undefined): Promise<void> {
   const { user } = await authMe()
-  if (user?.sub === sub) return
+  if (sub ? user?.sub === sub : sub === undefined && user === null) return
   window.dispatchEvent(new Event(accountChangedEvent))
   throw new Error('account changed')
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { requireAccount } from '../api'
 import type { Language } from '../types'
 import { defaultValues } from './model'
 import { prepareExecution } from './execution'
@@ -11,6 +12,7 @@ import type { Safe } from './safe'
 import { languages, type Skill, type Value } from './types'
 
 export function Runner({
+  sub,
   skill,
   language,
   copy,
@@ -18,6 +20,7 @@ export function Runner({
   onReview,
   onSaveResult,
 }: {
+  sub?: string
   skill: Skill
   language: Language
   copy: (v: string) => Promise<boolean>
@@ -129,6 +132,7 @@ export function Runner({
                   void safe(async () => {
                     setBusy(true)
                     try {
+                      await requireAccount(sub)
                       setResult((await inferSkill(skill, values, responseLanguage, p.provider, p.model)).text)
                     } finally {
                       setBusy(false)

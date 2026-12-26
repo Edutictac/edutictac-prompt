@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { requireAccount } from '../api'
 import type { Language } from '../types'
 import { assistedPrompt, parseProposal } from './execution'
 import { proposeSkill } from './client'
@@ -8,11 +9,13 @@ import type { Safe } from './safe'
 import type { SkillDefinition } from './types'
 
 export function AiCreator({
+  sub,
   language,
   copy,
   safe,
   open,
 }: {
+  sub?: string
   language: Language
   copy: (v: string) => Promise<boolean>
   safe: Safe
@@ -63,6 +66,7 @@ export function AiCreator({
                   void safe(async () => {
                     setBusy(true)
                     try {
+                      await requireAccount(sub)
                       const result = await proposeSkill(goal, language, p.provider, p.model)
                       open(parseProposal(result.text))
                     } finally {

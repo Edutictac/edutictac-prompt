@@ -179,7 +179,7 @@ export default function SkillsView({
           />
           <details>
             <summary>{t.ai}</summary>
-            <AiCreator language={language} copy={copy} safe={safe} open={(d) => newDraft(d)} />
+            <AiCreator sub={sub} language={language} copy={copy} safe={safe} open={(d) => newDraft(d)} />
           </details>
           <details>
             <summary>{t.fromPrompt}</summary>
@@ -341,6 +341,7 @@ export default function SkillsView({
             </p>
           ))}
           <Runner
+            sub={sub}
             key={selected.id}
             skill={selected}
             language={language}
