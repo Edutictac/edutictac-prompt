@@ -65,6 +65,28 @@ describe('exportación e importación', () => {
     expect(stored?.remoteId).toBeUndefined()
   })
 
+  it('descarta los campos opcionales con un tipo que la biblioteca no puede mostrar', () => {
+    const [item] = parseExportData({
+      format: 'edutictac-prompts',
+      version: 1,
+      prompts: [
+        {
+          id: 'p1',
+          title: 'Importado',
+          prompt: 'Texto',
+          notes: { a: 1 },
+          categoryId: 3,
+          templateId: ['free'],
+          values: { topic: 'El agua', level: { b: 2 } },
+        },
+      ],
+    }).prompts
+    expect(item.notes).toBeUndefined()
+    expect(item.categoryId).toBeUndefined()
+    expect(item.templateId).toBeUndefined()
+    expect(item.values).toEqual({ topic: 'El agua' })
+  })
+
   it('conserva los identificadores existentes y no sobrescribe', async () => {
     const existing = prompt({ id: 'p1' })
     await db.prompts.put(existing)

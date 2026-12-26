@@ -5,6 +5,15 @@ const languages: Language[] = ['es', 'ca-valencia', 'ca', 'en']
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
+// Un campo opcional con otro tipo rompería la biblioteca al mostrarla.
+const text = (value: unknown) => (typeof value === 'string' ? value : undefined)
+const textValues = (value: unknown) =>
+  isRecord(value)
+    ? Object.fromEntries(
+        Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+      )
+    : undefined
+
 export function buildExportData(
   prompts: SavedPrompt[],
   categories: Category[],
@@ -47,6 +56,11 @@ export function parseExportData(value: unknown): ExportData {
       prompt: raw.prompt,
       language: languages.includes(raw.language as Language) ? (raw.language as Language) : 'es',
       tags: Array.isArray(raw.tags) ? raw.tags.filter((tag): tag is string => typeof tag === 'string') : [],
+      categoryId: text(raw.categoryId),
+      categoryName: text(raw.categoryName),
+      templateId: text(raw.templateId),
+      values: textValues(raw.values),
+      notes: text(raw.notes),
       favorite: raw.favorite === true,
       version: typeof raw.version === 'number' ? raw.version : 1,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : now,
