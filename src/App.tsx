@@ -40,7 +40,6 @@ const eventNoticeKeys: Record<PromptLibraryEvent, string> = {
 const TEMPLATE_HASH = '#template/'
 type View = 'home' | 'create' | 'library' | 'privacy' | 'help' | 'agents' | 'settings'
 type NavigationState = {
-  promptNavigation: true
   index: number
   view: View
   draft: { templateId: string; values: Record<string, string>; prompt: string; editingId: string | null }
@@ -85,11 +84,21 @@ export async function sharedValuesFromHash(hash: string): Promise<Record<string,
 }
 
 export default function App() {
+  const auth = useAuth()
+  const pwa = usePwaUpdate()
+  return <Workspace key={auth.user ? `account:${auth.user.sub}` : 'local'} {...auth} {...pwa} />
+}
+
+function Workspace({
+  user,
+  central,
+  checking,
+  updateAvailable,
+  applyUpdate,
+}: ReturnType<typeof useAuth> & ReturnType<typeof usePwaUpdate>) {
   const { lang, setLang, themeMode, setThemeMode, darkMode } = usePreferences()
-  const { user, central } = useAuth()
   useAccountPreferencesSync(user?.sub)
   const chipReady = useAccountChip()
-  const { updateAvailable, applyUpdate } = usePwaUpdate()
   const t = translations[lang]
   const [view, setView] = useState<View>(() => viewFromHash(location.hash))
   const [initialHash] = useState(() => location.hash)
@@ -109,10 +118,16 @@ export default function App() {
   const editing = saved.find((p) => p.id === editingId)
   const restoring = useRef(false)
   const returningToDraft = useRef(false)
-  const navigationIndex = useRef((history.state as NavigationState | null)?.index ?? 0)
+  // Los borradores viven solo en esta sesión. El historial conserva una referencia.
+  const [session] = useState(() => crypto.getRandomValues(new Uint32Array(2)).join('-'))
+  const entries = useRef(new Map<number, NavigationState>())
+  const navigationIndex = useRef(0)
+  function remember(state: NavigationState) {
+    entries.current.set(state.index, state)
+    return { session, index: state.index }
+  }
   const lastLocation = useRef(location.href)
   const snapshot: NavigationState = {
-    promptNavigation: true,
     index: navigationIndex.current,
     view,
     draft: { templateId: selected.id, values, prompt, editingId },
@@ -130,14 +145,16 @@ export default function App() {
     }
     const hash = hashForView(view, selected.id)
     const url = location.pathname + location.search + hash
-    history.replaceState(snapshot, '', url)
+    // Mantener el enlace compartido durante la primera consulta de la sesión.
+    if (checking && splitTemplateHash(location.hash).data) return
+    history.replaceState(remember(snapshot), '', url)
     lastLocation.current = location.href
-  }, [view, selected.id, values, prompt, editingId])
+  }, [view, selected.id, values, prompt, editingId, checking])
 
   function navigate(next: View, templateId = selected.id) {
     const hash = hashForView(next, templateId)
     if (view === next && location.hash === hash) return
-    history.replaceState(latestSnapshot.current, '', location.href)
+    history.replaceState(remember(latestSnapshot.current), '', location.href)
     history.pushState(null, '', location.pathname + location.search + hash)
     navigationIndex.current += 1
     lastLocation.current = location.href
@@ -163,26 +180,27 @@ export default function App() {
       }
       // popstate y hashchange pueden llegar para el mismo movimiento.
       if (event.type === 'hashchange' && lastLocation.current === location.href) return
-      const state = history.state as NavigationState | null
+      const entry = history.state
+      const state = entry?.session === session ? entries.current.get(entry.index) : undefined
       const current = latestSnapshot.current
-      const destinationView = state?.promptNavigation ? state.view : viewFromHash(location.hash)
-      const destinationId = state?.promptNavigation ? state.draft.templateId : templateIdFromHash(location.hash)
+      const destinationView = state ? state.view : viewFromHash(location.hash)
+      const destinationId = state ? state.draft.templateId : templateIdFromHash(location.hash)
       if (
         current.view === 'create' &&
         (destinationView !== 'create' || destinationId !== current.draft.templateId) &&
         hasDraftContent(current.draft.templateId, current.draft.values, current.draft.prompt, latestLanguage.current) &&
         !window.confirm(translations[latestLanguage.current].leaveDraftConfirm)
       ) {
-        if (state?.promptNavigation && typeof state.index === 'number' && state.index !== current.index) {
+        if (state && typeof state.index === 'number' && state.index !== current.index) {
           returningToDraft.current = true
           history.go(current.index - state.index)
         } else {
-          history.pushState(current, '', lastLocation.current)
+          history.pushState(remember(current), '', lastLocation.current)
         }
         return
       }
       lastLocation.current = location.href
-      if (state?.promptNavigation) {
+      if (state) {
         navigationIndex.current = state.index ?? navigationIndex.current
         restoring.current = true
         draft.restore(state.draft)
@@ -424,7 +442,6 @@ export default function App() {
       )}
       {view === 'library' && (
         <Library
-          key={user?.sub || 'local'}
           t={t}
           saved={saved}
           categories={categories}
@@ -455,7 +472,6 @@ export default function App() {
           }
         >
           <AgentsView
-            key={user?.sub || 'local'}
             language={lang}
             sub={user?.sub}
             prompts={saved}

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { db } from './db'
-import { seedFixtures } from './test/fixtures'
+import { makePrompt, seedFixtures } from './test/fixtures'
 
 const readBlob = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
@@ -37,6 +37,32 @@ afterEach(async () => {
 })
 
 describe('recorridos de la biblioteca', () => {
+  it('separa la edición y el historial del navegador al cerrar sesión', async () => {
+    let sub: string | null = 'a'
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      if (String(url).endsWith('/auth/me')) return Response.json({ user: sub ? { sub } : null })
+      return Response.json({ prompts: [] })
+    })
+    await db.prompts.put(makePrompt({ ownerId: sub, syncStatus: 'synced', remoteId: 'p' }))
+    history.replaceState(null, '', '/#library')
+    render(<App />)
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    await screen.findByRole('button', { name: 'Actualizar' })
+    const previous = history.state
+    await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+    expect(screen.getByDisplayValue('Los ecosistemas')).toBeTruthy()
+    sub = null
+    fireEvent.focus(window)
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull())
+    expect(previous).not.toHaveProperty('draft')
+    expect(screen.queryByDisplayValue('Los ecosistemas')).toBeNull()
+    history.replaceState(previous, '', location.href)
+    fireEvent.popState(window, { state: previous })
+    await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+    expect(screen.queryByDisplayValue('Los ecosistemas')).toBeNull()
+  })
+
   it('guarda, reabre y actualiza un prompt sin duplicarlo', async () => {
     const user = userEvent.setup()
     render(<App />)
