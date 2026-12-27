@@ -20,11 +20,14 @@ export async function listCategories(ownerId: string, defaults: string[] = []): 
 // Mantiene el comportamiento anterior: solo se crean las categorías iniciales si
 // la base está vacía, para no reintroducirlas después de que el usuario las borre.
 export async function ensureDefaultCategories(names: string[]): Promise<Category[]> {
-  const existing = await db.categories.toArray()
-  if (existing.length) return existing
-  const created = names.map((name) => ({ id: uid(), name, createdAt: new Date().toISOString() }))
-  await db.categories.bulkAdd(created)
-  return created
+  // En una transacción: dos llamadas seguidas no deben crearlas dos veces.
+  return db.transaction('rw', db.categories, async () => {
+    const existing = await db.categories.toArray()
+    if (existing.length) return existing
+    const created = names.map((name) => ({ id: uid(), name, createdAt: new Date().toISOString() }))
+    await db.categories.bulkAdd(created)
+    return created
+  })
 }
 
 export async function getCategory(id: string, ownerId: string, defaults: string[] = []): Promise<Category | undefined> {
