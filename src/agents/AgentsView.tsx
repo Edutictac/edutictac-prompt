@@ -39,12 +39,14 @@ export default function AgentsView({
       structuredClone(presets.find((p) => p.id === 'crear-rubricas')!.draft),
     ),
     [source, setSource] = useState<Skill | undefined>(),
-    [editing, setEditing] = useState<SavedAgent | undefined>(),
+    [opened, setEditing] = useState<SavedAgent | undefined>(),
     [editorKey, setEditorKey] = useState(0),
     [notice, setNotice] = useState(''),
     [search, setSearch] = useState(''),
     [history, setHistory] = useState<AgentRevision[]>([]),
     [presetId, setPresetId] = useState('crear-rubricas')
+  // Un diseño abierto antes de entrar en la cuenta se guarda en ella como nuevo.
+  const editing = opened?.ownerId === owner ? opened : undefined
   const refresh = async () => setItems(await listAgents(owner))
   const safe = async (work: () => Promise<void>) => {
     setNotice('')

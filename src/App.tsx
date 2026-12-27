@@ -84,18 +84,17 @@ export async function sharedValuesFromHash(hash: string): Promise<Record<string,
 }
 
 export default function App() {
-  const auth = useAuth()
+  const { workspace, ...auth } = useAuth()
   const pwa = usePwaUpdate()
-  return <Workspace key={auth.user ? `account:${auth.user.sub}` : 'local'} {...auth} {...pwa} />
+  return <Workspace key={workspace} {...auth} {...pwa} />
 }
 
 function Workspace({
   user,
   central,
-  checking,
   updateAvailable,
   applyUpdate,
-}: ReturnType<typeof useAuth> & ReturnType<typeof usePwaUpdate>) {
+}: Omit<ReturnType<typeof useAuth>, 'workspace'> & ReturnType<typeof usePwaUpdate>) {
   const { lang, setLang, themeMode, setThemeMode, darkMode } = usePreferences()
   useAccountPreferencesSync(user?.sub)
   const chipReady = useAccountChip()
@@ -145,11 +144,9 @@ function Workspace({
     }
     const hash = hashForView(view, selected.id)
     const url = location.pathname + location.search + hash
-    // Mantener el enlace compartido durante la primera consulta de la sesión.
-    if (checking && splitTemplateHash(location.hash).data) return
     history.replaceState(remember(snapshot), '', url)
     lastLocation.current = location.href
-  }, [view, selected.id, values, prompt, editingId, checking])
+  }, [view, selected.id, values, prompt, editingId])
 
   function navigate(next: View, templateId = selected.id) {
     const hash = hashForView(next, templateId)
@@ -442,6 +439,7 @@ function Workspace({
       )}
       {view === 'library' && (
         <Library
+          key={user?.sub || 'local'}
           t={t}
           saved={saved}
           categories={categories}

@@ -4,8 +4,13 @@ import { accountChangedEvent, authMe, type AuthUser } from '../api'
 // Estado de cuenta compartido por la cabecera, la biblioteca y el chip central.
 // La sesión de la biblioteca remota y la identidad central se resuelven juntas.
 export function useAuth() {
-  const [user, setUser] = useState<AuthUser | null>(null)
-  const [checking, setChecking] = useState(true)
+  // `workspace` solo cambia al dejar una cuenta: entonces se descarta lo que había
+  // en pantalla. Pasar de no saber la cuenta, o de no tenerla, a entrar en una
+  // conserva lo que se estaba escribiendo.
+  const [{ user, workspace }, setAccount] = useState<{ user: AuthUser | null; workspace: number }>({
+    user: null,
+    workspace: 0,
+  })
   const [central, setCentral] = useState(false)
 
   useEffect(() => {
@@ -17,12 +22,14 @@ export function useAuth() {
         .then((state) => {
           if (!active || request !== latest) return
           // La misma cuenta conserva el objeto: si no, se volvería a sincronizar.
-          setUser((current) => (current?.sub === state.user?.sub ? current : state.user))
+          setAccount((current) =>
+            current.user?.sub === state.user?.sub
+              ? current
+              : { user: state.user, workspace: current.workspace + (current.user ? 1 : 0) },
+          )
           setCentral(state.central === true)
-          setChecking(false)
         })
         .catch(() => {
-          if (active && request === latest) setChecking(false)
           // Sin red no se sabe nada nuevo: se mantiene la cuenta que ya había.
         })
     }
@@ -36,5 +43,5 @@ export function useAuth() {
     }
   }, [])
 
-  return { user, central, checking }
+  return { user, central, workspace }
 }

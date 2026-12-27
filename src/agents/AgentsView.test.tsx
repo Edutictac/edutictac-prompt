@@ -5,6 +5,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AgentsView from './AgentsView'
 import { db } from '../db'
+import { makeAgent } from '../test/fixtures'
 afterEach(async () => {
   cleanup()
   await db.agents.clear()
@@ -85,4 +86,27 @@ it('uses Valencian Agents naming and preserves unsaved changes between tabs', as
     ).value,
   ).toBe('Llenguatge musical')
   expect(screen.getByRole('button', { name: 'Els meus agents' })).toBeTruthy()
+})
+it('keeps an open design when signing in and saves it as new in the account', async () => {
+  const local = makeAgent()
+  await db.agents.add(local)
+  const user = userEvent.setup()
+  const view = (sub?: string) => (
+    <AgentsView language="es" sub={sub} prompts={[]} copy={async () => true} onSaveResult={async () => {}} />
+  )
+  const { rerender } = render(view())
+  await user.click(screen.getByRole('button', { name: 'Avanzado' }))
+  await user.click(screen.getByRole('button', { name: 'Mis agentes' }))
+  await user.click(await screen.findByRole('button', { name: 'Editar y adaptar' }))
+  await user.type(screen.getByRole('combobox', { name: /Materia, ámbito/ }), 'Música')
+  rerender(view('a'))
+  await user.click(screen.getByRole('button', { name: 'Preparar configuración' }))
+  await user.click(screen.getByRole('button', { name: 'Guardar diseño' }))
+  await screen.findByText('Diseño guardado en Mis agentes.')
+  const saved = await db.agents.toArray()
+  expect(saved.find((agent) => agent.id === local.id)).toEqual(local)
+  expect(saved.find((agent) => agent.id !== local.id)).toMatchObject({
+    ownerId: 'oidc:a',
+    draft: { subject: 'Música' },
+  })
 })

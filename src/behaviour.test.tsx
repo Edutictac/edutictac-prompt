@@ -63,6 +63,63 @@ describe('recorridos de la biblioteca', () => {
     expect(screen.queryByDisplayValue('Los ecosistemas')).toBeNull()
   })
 
+  it('conserva lo escrito mientras se resuelve la primera consulta de la sesión', async () => {
+    let answer: () => void = () => {}
+    const pending = new Promise<void>((resolve) => (answer = resolve))
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      if (!String(url).endsWith('/auth/me')) return Response.json({ prompts: [] })
+      await pending
+      return Response.json({ user: { sub: 'a' } })
+    })
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: /Situación de aprendizaje/ }))
+    await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+    await user.type(screen.getByRole('textbox', { name: /^Tema/ }), 'Los volcanes')
+    answer()
+    await screen.findByRole('button', { name: 'Cerrar sesión' })
+    expect(screen.getByDisplayValue('Los volcanes')).toBeTruthy()
+  })
+
+  it('conserva el agente que se está diseñando al resolver la primera consulta', async () => {
+    let answer: () => void = () => {}
+    const pending = new Promise<void>((resolve) => (answer = resolve))
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      if (!String(url).endsWith('/auth/me')) return Response.json({ prompts: [] })
+      await pending
+      return Response.json({ user: { sub: 'a' } })
+    })
+    history.replaceState(null, '', '/#agents')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+    await user.type(screen.getByRole('combobox', { name: /Materia, ámbito/ }), 'Música')
+    answer()
+    await screen.findByRole('button', { name: 'Cerrar sesión' })
+    expect(screen.getByDisplayValue('Música')).toBeTruthy()
+  })
+
+  it('conserva lo escrito sin red al recuperar la sesión y lo descarta al cambiar de cuenta', async () => {
+    let sub: string | null = null
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      if (!sub) throw new TypeError('offline')
+      return Response.json(String(url).endsWith('/auth/me') ? { user: { sub } } : { prompts: [] })
+    })
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: /Situación de aprendizaje/ }))
+    await user.click(await screen.findByRole('button', { name: 'Avanzado' }))
+    await user.type(screen.getByRole('textbox', { name: /^Tema/ }), 'Los volcanes')
+    sub = 'a'
+    fireEvent.focus(window)
+    await screen.findByRole('button', { name: 'Cerrar sesión' })
+    expect(screen.getByDisplayValue('Los volcanes')).toBeTruthy()
+
+    sub = 'b'
+    fireEvent.focus(window)
+    await waitFor(() => expect(screen.queryByDisplayValue('Los volcanes')).toBeNull())
+  })
+
   it('guarda, reabre y actualiza un prompt sin duplicarlo', async () => {
     const user = userEvent.setup()
     render(<App />)
