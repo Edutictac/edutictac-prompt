@@ -72,6 +72,20 @@ describe('contenido que debe tener la respuesta', () => {
     expect(generatePrompt(template('bias-check'), {}, 'es')).not.toContain('todas las versiones')
   })
 
+  it('en H5P pide los textos para el editor, no un archivo', () => {
+    const closing: Record<Language, string> = {
+      es: 'listos para copiarlos y pegarlos',
+      'ca-valencia': 'preparats per a copiar-los i apegar-los',
+      ca: 'a punt per copiar-los i enganxar-los',
+      en: 'ready to copy and paste',
+    }
+    for (const language of languages) {
+      const format = generatePrompt(template('h5p'), { outputFormat: 'H5P' }, language).split('\n## ').at(-1)
+      expect(format).toContain(closing[language])
+      expect(format).not.toMatch(/ (en|in) H5P\./)
+    }
+  })
+
   it('con Midjourney o Canva pide solo el prompt, sin encargar la imagen ni otros textos', () => {
     for (const id of ['scientific-illustration', 'infographic'])
       for (const aiTool of ['Midjourney', 'Canva']) {
