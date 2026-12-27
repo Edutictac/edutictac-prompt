@@ -303,7 +303,7 @@ export default function SkillsView({
                   onClick={() => {
                     if (window.confirm(t.confirmDelete))
                       void safe(async () => {
-                        if (selected.synced) await deleteRemoteSkill(sub, selected.id)
+                        if (selected.synced) await deleteRemoteSkill(sub, selected)
                         await deleteSkill(selected.id, owner)
                         setSelected(null)
                         await refresh()
