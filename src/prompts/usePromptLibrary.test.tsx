@@ -5,6 +5,8 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { deleteRemotePrompt, getRemotePrompts, putRemotePrompt, type AuthUser } from '../api'
 import { db } from '../db'
 import type { SavedPrompt } from '../types'
+import { translations } from '../locales'
+import { defaultCategories } from './defaultCategories'
 import { usePromptLibrary } from './usePromptLibrary'
 
 vi.mock('../api', () => ({
@@ -51,7 +53,7 @@ afterEach(async () => {
 describe('estado de la biblioteca', () => {
   it('crea el prompt con el propietario de la sesión y lo sube', async () => {
     const onEvent = vi.fn()
-    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'], onEvent }))
+    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['Evaluación'], onEvent }))
     await waitFor(() => expect(result.current.categories).toHaveLength(1))
 
     let created: SavedPrompt | undefined
@@ -75,7 +77,7 @@ describe('estado de la biblioteca', () => {
   it('no enseña ni exporta las categorías que solo usa otra cuenta', async () => {
     const createdAt = '2026-11-09T08:00:00.000Z'
     await db.categories.bulkAdd([
-      { id: 'default', name: 'A', createdAt },
+      { id: 'default', name: 'Evaluación', createdAt },
       { id: 'mine', name: 'Mía', createdAt },
       { id: 'other', name: 'De otra persona', createdAt },
       { id: 'unused', name: 'Sin usar', createdAt },
@@ -85,17 +87,17 @@ describe('estado de la biblioteca', () => {
       prompt({ categoryId: 'other', ownerId: 'user-b' }),
       prompt({ categoryId: 'default', ownerId: 'user-b' }),
     ])
-    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'] }))
+    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['Evaluación'] }))
     await waitFor(() => expect(result.current.saved).toHaveLength(1))
     await waitFor(() => expect(result.current.categories).not.toHaveLength(0))
     const names = (items: { name: string }[]) => items.map((item) => item.name).sort()
-    expect(names(result.current.categories)).toEqual(['A', 'Mía'])
-    expect(names(result.current.exportData().categories)).toEqual(['A', 'Mía'])
+    expect(names(result.current.categories)).toEqual(['Evaluación', 'Mía'])
+    expect(names(result.current.exportData().categories)).toEqual(['Evaluación', 'Mía'])
   })
 
   it('mantiene una categoría personal separada incluso después de borrar el último prompt', async () => {
     const { result, rerender } = renderHook(
-      ({ current }: { current: AuthUser }) => usePromptLibrary({ user: current, defaultCategories: ['A'] }),
+      ({ current }: { current: AuthUser }) => usePromptLibrary({ user: current, defaultCategories: ['Evaluación'] }),
       { initialProps: { current: user } },
     )
     await waitFor(() => expect(result.current.categories).toHaveLength(1))
@@ -111,11 +113,73 @@ describe('estado de la biblioteca', () => {
     expect(result.current.exportData().categories.map((c) => c.name)).not.toContain('Privada')
   })
 
+  it('no duplica una categoría predeterminada al descargar un prompt', async () => {
+    const [planning] = defaultCategories(translations.es)
+    const remote = prompt({
+      remoteId: 'r1',
+      syncStatus: 'synced',
+      categoryId: 'otro-dispositivo',
+      categoryName: planning,
+    })
+    remoteGet.mockResolvedValue({ prompts: [remote] })
+    const { result, rerender } = renderHook(
+      ({ current }: { current: AuthUser | null }) =>
+        usePromptLibrary({ user: current, defaultCategories: defaultCategories(translations.es) }),
+      { initialProps: { current: null as AuthUser | null } },
+    )
+    await waitFor(() => expect(result.current.categories).toHaveLength(4))
+    rerender({ current: user })
+    await waitFor(() => expect(result.current.saved).toHaveLength(1))
+    const { id } = result.current.categories.find((item) => item.name === planning)!
+    expect(result.current.saved[0].categoryId).toBe(id)
+    expect(await db.categories.count()).toBe(4)
+  })
+
+  it('no duplica una categoría predeterminada al crear un prompt o editar sus datos', async () => {
+    const [planning] = defaultCategories(translations.es)
+    const { result } = renderHook(() =>
+      usePromptLibrary({ user, defaultCategories: defaultCategories(translations.es) }),
+    )
+    await waitFor(() => expect(result.current.categories).toHaveLength(4))
+    const { id } = result.current.categories.find((item) => item.name === planning)!
+    let created: SavedPrompt | undefined
+    await act(async () => {
+      created = await result.current.create({ ...prompt(), notes: '', categoryName: planning })
+    })
+    expect(created?.categoryId).toBe(id)
+    const plain = prompt()
+    await db.prompts.clear()
+    await db.prompts.add(plain)
+    await act(async () => result.current.updateMetadata(plain, { ...plain, notes: '', categoryName: planning }))
+    expect((await db.prompts.get(plain.id))?.categoryId).toBe(id)
+    expect(await db.categories.count()).toBe(4)
+    expect(result.current.categories).toHaveLength(4)
+  })
+
+  it('mantiene las categorías predeterminadas al cambiar la lengua y oculta las de otra cuenta', async () => {
+    const { result, rerender } = renderHook(
+      ({ names }: { names: string[] }) => usePromptLibrary({ user, defaultCategories: names }),
+      { initialProps: { names: defaultCategories(translations['ca-valencia']) } },
+    )
+    await waitFor(() => expect(result.current.categories).toHaveLength(4))
+    await db.categories.bulkAdd([
+      { id: 'b', name: 'Tutoría de B', ownerId: 'user-b', createdAt: '2026-11-09T08:00:00.000Z' },
+      { id: 'antigua', name: 'Antigua de B', createdAt: '2026-11-09T08:00:00.000Z' },
+    ])
+    await db.prompts.add(prompt({ ownerId: 'user-b', categoryId: 'antigua' }))
+    const expected = defaultCategories(translations['ca-valencia']).sort()
+    for (const lang of ['es', 'ca', 'en', 'ca-valencia'] as const) {
+      rerender({ names: defaultCategories(translations[lang]) })
+      await act(async () => result.current.refresh())
+      expect(result.current.categories.map((item) => item.name).sort()).toEqual(expected)
+    }
+  })
+
   it('conserva el prompt si falla el borrado remoto', async () => {
     const item = prompt({ remoteId: 'remote-1', syncStatus: 'synced' })
     await db.prompts.put(item)
     const onEvent = vi.fn()
-    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'], onEvent }))
+    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['Evaluación'], onEvent }))
     await waitFor(() => expect(result.current.saved).toHaveLength(1))
     remoteDelete.mockRejectedValue(new Error('offline'))
 
@@ -135,7 +199,8 @@ describe('estado de la biblioteca', () => {
     const anonymous = prompt({ ownerId: undefined })
     await db.prompts.bulkPut([fromA, fromB, anonymous])
     const { result, rerender } = renderHook(
-      ({ current }: { current: AuthUser | null }) => usePromptLibrary({ user: current, defaultCategories: ['A'] }),
+      ({ current }: { current: AuthUser | null }) =>
+        usePromptLibrary({ user: current, defaultCategories: ['Evaluación'] }),
       { initialProps: { current: user as AuthUser | null } },
     )
     await waitFor(() => expect(result.current.saved.map((item) => item.id)).toEqual([fromA.id]))
@@ -151,7 +216,7 @@ describe('estado de la biblioteca', () => {
     const anonymous = prompt({ ownerId: undefined, syncStatus: 'local' })
     const mine = prompt({ ownerId: 'user-a', syncStatus: 'local' })
     await db.prompts.bulkPut([anonymous, mine])
-    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'] }))
+    const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['Evaluación'] }))
     await waitFor(() => expect(result.current.saved).toHaveLength(1))
 
     await act(async () => {
@@ -169,7 +234,7 @@ it('guarda metadatos sin modificar el texto y conserva el cambio pendiente si la
   await db.prompts.put(item)
   remotePut.mockRejectedValue(new Error('offline'))
   const onEvent = vi.fn()
-  const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['A'], onEvent }))
+  const { result } = renderHook(() => usePromptLibrary({ user, defaultCategories: ['Evaluación'], onEvent }))
   await waitFor(() => expect(result.current.saved).toHaveLength(1))
   await act(async () => {
     await result.current.updateMetadata(item, {

@@ -86,15 +86,11 @@ export interface ImportSummary {
 // La importación es una acción explícita: los prompts pasan a pertenecer a la
 // cuenta o biblioteca actual y se desvinculan de cualquier copia remota anterior.
 // Los identificadores ya existentes se conservan sin sobrescribir.
-export async function importExportData(
-  data: ExportData,
-  ownerId: string,
-  defaults: string[] = [],
-): Promise<ImportSummary> {
+export async function importExportData(data: ExportData, ownerId: string): Promise<ImportSummary> {
   const summary: ImportSummary = { categories: 0, prompts: 0 }
   await db.transaction('rw', [db.categories, db.prompts], async () => {
     const ids = new Map<string, string>()
-    const byName = new Map((await listCategories(ownerId, defaults)).map((item) => [item.name, item.id]))
+    const byName = new Map((await listCategories(ownerId)).map((item) => [item.name, item.id]))
     for (const category of data.categories) {
       if (ids.has(category.id)) continue
       const existing = byName.get(category.name)

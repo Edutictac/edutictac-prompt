@@ -44,8 +44,8 @@ Comprobado en `~/github/web/edutictac-prompt-api/app/main.py`:
   entrar en una desde la biblioteca del dispositivo; un diseño o una Skill que
   estuviera abierto se guarda entonces como nuevo en la cuenta.
 - Las categorías personales nuevas se guardan por propietario. Las antiguas sin
-  propietario solo se muestran y exportan si son predeterminadas o están en uso
-  por un prompt propio. Los identificadores de categorías importadas se reasignan
+  propietario solo se muestran y exportan si son predeterminadas (por su nombre
+  en cualquiera de las lenguas) o están en uso por un prompt propio. Los identificadores de categorías importadas se reasignan
   si coinciden con los de otra cuenta.
 
 ## Cuándo se sincroniza

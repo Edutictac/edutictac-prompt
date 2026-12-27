@@ -3,6 +3,7 @@ import { templates } from './templates'
 import { translations } from './locales'
 import type { SavedPrompt } from './types'
 import { login, logout, type CentrePrompt } from './api'
+import { defaultCategories } from './prompts/defaultCategories'
 import { usePromptLibrary, type PromptLibraryEvent } from './prompts/usePromptLibrary'
 import { useAuth } from './app/useAuth'
 import { usePreferences } from './app/usePreferences'
@@ -110,7 +111,7 @@ function Workspace({
   const [notice, setNotice] = useState('')
   const library = usePromptLibrary({
     user,
-    defaultCategories: [t.planning, t.assessment, t.activities, t.digital],
+    defaultCategories: defaultCategories(t),
     onEvent: (event) => setNotice(t[eventNoticeKeys[event]]),
   })
   const { saved, categories, syncBusy } = library
