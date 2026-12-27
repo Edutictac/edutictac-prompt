@@ -22,11 +22,11 @@ const user = { sub: 'a' }
 const centre: Centre = { code: '03009993', name: 'CEIP Fictici', locality: 'Dénia' }
 const shared = { id: 'e1', title: 'Rúbrica', prompt: 'Texto', language: 'es', tags: [], authorName: '', mine: true }
 
-let session: string
+let session: string | null
 let requests: string[]
 
 function answer(request: string, body: unknown): unknown {
-  if (request === 'GET /api/auth/me') return { user: { sub: session } }
+  if (request === 'GET /api/auth/me') return { user: session ? { sub: session } : null }
   if (request === 'GET /api/prompts') return { prompts: [] }
   if (request === 'GET /api/skills') return { skills: [] }
   if (request === 'GET /api/skills/capabilities') return { providers: [{ id: 'x', name: 'X', models: ['m'] }] }
@@ -227,4 +227,17 @@ it.each(Object.keys(operations))('%s: no envía nada si la sesión ya es de otra
   await act(() => new Promise((resolve) => setTimeout(resolve, 30)))
   window.removeEventListener(accountChangedEvent, changed)
   expect(new Set(requests)).toEqual(new Set(['GET /api/auth/me']))
+})
+
+it('conserva las peticiones al borrar una skill local marcada como sincronizada', async () => {
+  // La interfaz no sincroniza sin cuenta, pero IndexedDB admite este estado.
+  session = null
+  await db.skills.add(makeSkill({ id: 's1', ownerId: 'local:device', synced: true }))
+  render(<SkillsView language="es" prompts={[]} copy={async () => true} onSaveResult={async () => {}} />)
+  await click(s.mine)
+  await click(s.details)
+  requests.length = 0
+  await click(s.remove)
+  await waitFor(() => expect(requests).toContain('DELETE /api/skills/s1'))
+  expect(requests).toEqual(['DELETE /api/skills/s1'])
 })
