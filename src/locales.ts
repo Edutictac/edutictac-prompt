@@ -547,6 +547,8 @@ export function detectLanguage(): Language {
   const value = localStorage.getItem('edutictac-language')
   if (value === 'es' || value === 'ca' || value === 'ca-valencia' || value === 'en') return value
   const browser = navigator.language.toLowerCase()
+  // «ca-ES-valencia» y «ca-valencia» piden valenciano de forma expresa.
+  if (/^ca-(.+-)?valencia\b/.test(browser)) return 'ca-valencia'
   return browser.startsWith('en') ? 'en' : browser.startsWith('ca') ? 'ca' : 'es'
 }
 

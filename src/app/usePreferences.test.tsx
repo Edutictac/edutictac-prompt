@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { usePreferences } from './usePreferences'
 
@@ -9,7 +9,27 @@ beforeEach(() => {
   document.documentElement.lang = ''
 })
 
+afterEach(() => vi.restoreAllMocks())
+
 describe('preferencias de idioma y tema', () => {
+  it.each([
+    ['ca-ES-valencia', 'ca-valencia'],
+    ['ca-valencia', 'ca-valencia'],
+    ['ca-ES', 'ca'],
+    ['ca', 'ca'],
+    ['es-ES', 'es'],
+    ['en-GB', 'en'],
+  ])('con el navegador en %s abre en %s', (browser, expected) => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser)
+    expect(renderHook(() => usePreferences()).result.current.lang).toBe(expected)
+  })
+
+  it('respeta el idioma guardado aunque el navegador indique valenciano', () => {
+    localStorage.setItem('edutictac-language', 'ca')
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('ca-ES-valencia')
+    expect(renderHook(() => usePreferences()).result.current.lang).toBe('ca')
+  })
+
   it('persiste el idioma y actualiza el documento', async () => {
     const { result } = renderHook(() => usePreferences())
 
