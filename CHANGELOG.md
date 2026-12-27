@@ -8,6 +8,9 @@
 - Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
 - Contraccions correctes en els instruments d’avaluació («producte final del tema», no «de el tema»).
 - Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat, moviment reduït i portada sense desbordament a 320 px.
+- Mode fosc: el menú principal i el botó de tornar ja es poden llegir amb el ratolí damunt i amb el focus del teclat.
+- Un navegador configurat en valencià (`ca-ES-valencia`) obri l’aplicació en valencià, no en català central.
+- H5P: el prompt acaba demanant els textos per a copiar en l’editor, no «el resultat en H5P».
 - Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
 
 ## 1.20.0
