@@ -30,7 +30,7 @@ export default tseslint.config(
         {
           patterns: [
             {
-              regex: '^\\.{1,2}/(.*/)?api$',
+              regex: '^\\.{1,2}/(.*/)?api(?:\\.[jt]s)?$',
               allowImportNames: [
                 'accountChangedEvent',
                 'authMe',
@@ -43,7 +43,7 @@ export default tseslint.config(
               message: 'Usa accountApi.ts, que comprueba la cuenta antes de enviar.',
             },
             {
-              regex: '^\\.{1,2}/(.*/)?client$',
+              regex: '^\\.{1,2}/(.*/)?client(?:\\.[jt]s)?$',
               allowImportNames: ['getCapabilities'],
               allowTypeImports: true,
               message: 'Usa skills/accountClient.ts, que comprueba la cuenta antes de enviar.',
