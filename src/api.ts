@@ -52,7 +52,8 @@ export const login = () => {
   window.location.href = apiUrl(`/api/auth/login?next=${encodeURIComponent(window.location.href)}`)
 }
 export const logout = () => {
-  window.location.href = apiUrl('/api/auth/logout')
+  const home = window.location.origin + window.location.pathname
+  window.location.href = apiUrl(`/api/auth/logout?next=${encodeURIComponent(home)}`)
 }
 export const getRemotePrompts = () => apiRequest<{ prompts: SavedPrompt[] }>('/api/prompts')
 export const putRemotePrompt = (prompt: SavedPrompt) =>

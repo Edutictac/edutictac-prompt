@@ -20,12 +20,15 @@ import { usePromptDraft } from './prompts/form/usePromptDraft'
 import { hasDraftContent } from './prompts/form/hasDraftContent'
 import { continuationValues } from './prompts/form/continueActivity'
 import { splitTemplateHash } from './shareHash'
+import { isMoveTarget, showMoveNotice } from './move/channel'
 import { readRecentTools, rememberRecentTool } from './recentTools'
 const SettingsView = lazy(() =>
   import('./components/SettingsView').then((module) => ({ default: module.SettingsView })),
 )
 const AgentsView = lazy(() => import('./agents/AgentsView'))
 const CreateView = lazy(() => import('./prompts/form/CreateView').then((module) => ({ default: module.CreateView })))
+const MoveNotice = lazy(() => import('./move/MoveNotice'))
+const MoveReceiver = lazy(() => import('./move/MoveReceiver'))
 const HelpView = lazy(() => import('./components/HelpView').then((module) => ({ default: module.HelpView })))
 const eventNoticeKeys: Record<PromptLibraryEvent, string> = {
   saved: 'savedOk',
@@ -108,6 +111,7 @@ function Workspace({
   const [category, setCategory] = useState('all')
   const [recentTools, setRecentTools] = useState(readRecentTools)
   const [modal, setModal] = useState(false)
+  const [receiving, setReceiving] = useState(isMoveTarget)
   const [notice, setNotice] = useState('')
   const library = usePromptLibrary({
     user,
@@ -395,6 +399,16 @@ function Workspace({
             {t.updateButton}
           </button>
         </div>
+      )}
+      {showMoveNotice && (
+        <Suspense fallback={null}>
+          <MoveNotice language={lang} />
+        </Suspense>
+      )}
+      {receiving && (
+        <Suspense fallback={null}>
+          <MoveReceiver language={lang} onClose={() => setReceiving(false)} />
+        </Suspense>
       )}
       {view === 'home' && (
         <HomeView
