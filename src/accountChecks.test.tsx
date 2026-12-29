@@ -24,6 +24,9 @@ const shared = { id: 'e1', title: 'Rúbrica', prompt: 'Texto', language: 'es', t
 
 let session: string | null
 let requests: string[]
+let accounts: Record<string, string | null>
+// Cambia la sesión justo después de responder qué cuenta hay.
+let switchAfterCheck: boolean
 
 function answer(request: string, body: unknown): unknown {
   if (request === 'GET /api/auth/me') return { user: session ? { sub: session } : null }
@@ -42,11 +45,22 @@ function answer(request: string, body: unknown): unknown {
 beforeEach(() => {
   session = 'a'
   requests = []
+  accounts = {}
+  switchAfterCheck = false
   localStorage.clear()
   vi.spyOn(window, 'confirm').mockReturnValue(true)
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
     const request = `${init?.method || 'GET'} ${String(url).replace(/^https?:\/\/[^/]+/, '')}`
     requests.push(request)
+    const expected = new Headers(init?.headers).get('X-Prompt-Account')
+    accounts[request] = expected
+    if (expected !== null && decodeURIComponent(expected) !== session)
+      return Response.json({ detail: 'account changed' }, { status: 412 })
+    if (switchAfterCheck && request === 'GET /api/auth/me') {
+      const response = Response.json(answer(request, undefined))
+      session = 'b'
+      return response
+    }
     return Response.json(answer(request, init?.body ? JSON.parse(String(init.body)) : undefined))
   })
 })
@@ -212,6 +226,21 @@ it.each(Object.keys(operations))('%s: pregunta por la cuenta justo antes de envi
   await run()
   await waitFor(() => expect(requests).toContain(request))
   expect(requests[requests.indexOf(request) - 1]).toBe('GET /api/auth/me')
+  expect(accounts[request]).toBe('a')
+  expect(accounts['GET /api/auth/me']).toBeNull()
+})
+
+it.each(Object.keys(operations))('%s: avisa si la sesión cambia entre la pregunta y el envío', async (name) => {
+  const { request, prepare, run } = operations[name]
+  await prepare?.()
+  requests.length = 0
+  const changed = vi.fn()
+  window.addEventListener(accountChangedEvent, changed)
+  switchAfterCheck = true
+  await run()
+  await waitFor(() => expect(requests).toContain(request))
+  await waitFor(() => expect(changed).toHaveBeenCalled())
+  window.removeEventListener(accountChangedEvent, changed)
 })
 
 it.each(Object.keys(operations))('%s: no envía nada si la sesión ya es de otra cuenta', async (name) => {

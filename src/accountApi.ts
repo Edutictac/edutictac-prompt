@@ -1,4 +1,5 @@
 import * as api from './api'
+import { asAccount } from './expectedAccount'
 import type { SavedPrompt } from './types'
 
 // Peticiones que leen o cambian datos de una cuenta. Todas reciben primero la
@@ -8,7 +9,7 @@ export const forAccount =
   <Args extends unknown[], Result>(request: (...args: Args) => Promise<Result>) =>
   async (sub: string | undefined, ...args: Args): Promise<Result> => {
     await api.requireAccount(sub)
-    return request(...args)
+    return asAccount(sub, () => request(...args))
   }
 
 export const getRemotePrompts = forAccount(() => api.getRemotePrompts())

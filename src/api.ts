@@ -1,3 +1,4 @@
+import { currentExpectedAccount } from './expectedAccount'
 import type { PreferenceName, PreferenceValues } from './app/preferenceEvents'
 import type { SavedPrompt } from './types'
 
@@ -15,12 +16,24 @@ export interface AuthState {
   central?: boolean
 }
 
+export const accountChangedEvent = 'prompt:account-changed'
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const account = currentExpectedAccount()
   const response = await fetch(apiUrl(path), {
     ...init,
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(account ? { 'X-Prompt-Account': encodeURIComponent(account) } : {}),
+      ...(init?.headers || {}),
+    },
   })
+  // El servidor compara la cuenta esperada con la sesión en la misma operación.
+  if (response.status === 412) {
+    window.dispatchEvent(new Event(accountChangedEvent))
+    throw new Error('account changed')
+  }
   if (!response.ok) throw new Error(`API ${response.status}`)
   return response.status === 204 ? (undefined as T) : (response.json() as Promise<T>)
 }
@@ -29,7 +42,6 @@ export const authMe = () => apiRequest<AuthState>('/api/auth/me')
 // La sesión es del navegador, no de la pestaña: otra pestaña puede haberla
 // cambiado. Se comprueba antes de enviar o guardar datos de una cuenta para no
 // mezclar los de dos personas en un ordenador compartido.
-export const accountChangedEvent = 'prompt:account-changed'
 export async function requireAccount(sub: string | undefined): Promise<void> {
   const { user } = await authMe()
   if (sub ? user?.sub === sub : sub === undefined && user === null) return
