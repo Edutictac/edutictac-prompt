@@ -3,6 +3,7 @@ import { templates } from './templates'
 import { translations } from './locales'
 import type { SavedPrompt } from './types'
 import { login, logout, type CentrePrompt } from './api'
+import { defaultCategories } from './prompts/defaultCategories'
 import { usePromptLibrary, type PromptLibraryEvent } from './prompts/usePromptLibrary'
 import { useAuth } from './app/useAuth'
 import { usePreferences } from './app/usePreferences'
@@ -84,18 +85,17 @@ export async function sharedValuesFromHash(hash: string): Promise<Record<string,
 }
 
 export default function App() {
-  const auth = useAuth()
+  const { workspace, ...auth } = useAuth()
   const pwa = usePwaUpdate()
-  return <Workspace key={auth.user ? `account:${auth.user.sub}` : 'local'} {...auth} {...pwa} />
+  return <Workspace key={workspace} {...auth} {...pwa} />
 }
 
 function Workspace({
   user,
   central,
-  checking,
   updateAvailable,
   applyUpdate,
-}: ReturnType<typeof useAuth> & ReturnType<typeof usePwaUpdate>) {
+}: Omit<ReturnType<typeof useAuth>, 'workspace'> & ReturnType<typeof usePwaUpdate>) {
   const { lang, setLang, themeMode, setThemeMode, darkMode } = usePreferences()
   useAccountPreferencesSync(user?.sub)
   const chipReady = useAccountChip()
@@ -111,7 +111,7 @@ function Workspace({
   const [notice, setNotice] = useState('')
   const library = usePromptLibrary({
     user,
-    defaultCategories: [t.planning, t.assessment, t.activities, t.digital],
+    defaultCategories: defaultCategories(t),
     onEvent: (event) => setNotice(t[eventNoticeKeys[event]]),
   })
   const { saved, categories, syncBusy } = library
@@ -145,11 +145,9 @@ function Workspace({
     }
     const hash = hashForView(view, selected.id)
     const url = location.pathname + location.search + hash
-    // Mantener el enlace compartido durante la primera consulta de la sesión.
-    if (checking && splitTemplateHash(location.hash).data) return
     history.replaceState(remember(snapshot), '', url)
     lastLocation.current = location.href
-  }, [view, selected.id, values, prompt, editingId, checking])
+  }, [view, selected.id, values, prompt, editingId])
 
   function navigate(next: View, templateId = selected.id) {
     const hash = hashForView(next, templateId)
@@ -442,6 +440,7 @@ function Workspace({
       )}
       {view === 'library' && (
         <Library
+          key={user?.sub || 'local'}
           t={t}
           saved={saved}
           categories={categories}

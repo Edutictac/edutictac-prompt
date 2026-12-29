@@ -37,7 +37,7 @@ afterEach(async () => {
 const page = () =>
   renderHook(() => {
     const { user } = useAuth()
-    return { user, library: usePromptLibrary({ user, defaultCategories: ['A'] }) }
+    return { user, library: usePromptLibrary({ user, defaultCategories: ['Evaluación'] }) }
   })
 const draft = { title: 'Privado de A', prompt: 'Texto', language: 'es' as const, tags: [], notes: '', favorite: false }
 

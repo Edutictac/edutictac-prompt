@@ -23,17 +23,34 @@ afterEach(async () => {
   await db.skillRevisions.clear()
   vi.restoreAllMocks()
 })
-const mount = (sub?: string) =>
-  render(
-    <SkillsView
-      sub={sub}
-      language="es"
-      prompts={[]}
-      copy={async () => true}
-      onSaveResult={vi.fn().mockResolvedValue(undefined)}
-    />,
-  )
+const view = (sub?: string) => (
+  <SkillsView
+    sub={sub}
+    language="es"
+    prompts={[]}
+    copy={async () => true}
+    onSaveResult={vi.fn().mockResolvedValue(undefined)}
+  />
+)
+const mount = (sub?: string) => render(view(sub))
 describe('Skills teacher workflows', () => {
+  it('keeps an open Skill when signing in and saves it as new in the account', async () => {
+    const t = skillLocales.es
+    const local = makeSkill()
+    await db.skills.add(local)
+    const user = userEvent.setup()
+    const { rerender } = mount()
+    await user.click(screen.getByRole('button', { name: t.mine }))
+    await user.click(await screen.findByRole('button', { name: t.details }))
+    await user.click(await screen.findByRole('button', { name: t.edit }))
+    rerender(view('a'))
+    await user.click(screen.getByRole('button', { name: t.save }))
+    await screen.findByText(t.saved)
+    const saved = await db.skills.toArray()
+    expect(saved.find((skill) => skill.id === local.id)).toEqual(local)
+    expect(saved.find((skill) => skill.id !== local.id)).toMatchObject({ ownerId: 'oidc:a', name: local.name })
+  })
+
   it('stops syncing when the account changes between skills', async () => {
     let sub = 'a'
     vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ user: { sub } }))

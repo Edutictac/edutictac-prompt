@@ -1,5 +1,6 @@
 import { db, uid } from '../db'
 import type { Category, SavedPrompt } from '../types'
+import { isDefaultCategory } from './defaultCategories'
 
 // Propietario de la biblioteca. El servidor de prompts identifica al usuario con
 // el `sub` de Authentik, sin prefijo; los prompts anónimos se quedan en el
@@ -10,28 +11,31 @@ export const belongsTo = (prompt: SavedPrompt, ownerId: string) => (prompt.owner
 
 // Las categorías antiguas no tienen propietario. Solo se reconocen por un
 // prompt propio que ya las use o por su nombre predeterminado.
-export async function listCategories(ownerId: string, defaults: string[] = []): Promise<Category[]> {
+export async function listCategories(ownerId: string): Promise<Category[]> {
   const mine = new Set((await listPrompts(ownerId)).map((prompt) => prompt.categoryId))
   return (await db.categories.toArray()).filter((category) =>
-    category.ownerId ? category.ownerId === ownerId : mine.has(category.id) || defaults.includes(category.name),
+    category.ownerId ? category.ownerId === ownerId : mine.has(category.id) || isDefaultCategory(category.name),
   )
 }
 
 // Mantiene el comportamiento anterior: solo se crean las categorías iniciales si
 // la base está vacía, para no reintroducirlas después de que el usuario las borre.
 export async function ensureDefaultCategories(names: string[]): Promise<Category[]> {
-  const existing = await db.categories.toArray()
-  if (existing.length) return existing
-  const created = names.map((name) => ({ id: uid(), name, createdAt: new Date().toISOString() }))
-  await db.categories.bulkAdd(created)
-  return created
+  // En una transacción: dos llamadas seguidas no deben crearlas dos veces.
+  return db.transaction('rw', db.categories, async () => {
+    const existing = await db.categories.toArray()
+    if (existing.length) return existing
+    const created = names.map((name) => ({ id: uid(), name, createdAt: new Date().toISOString() }))
+    await db.categories.bulkAdd(created)
+    return created
+  })
 }
 
-export async function getCategory(id: string, ownerId: string, defaults: string[] = []): Promise<Category | undefined> {
+export async function getCategory(id: string, ownerId: string): Promise<Category | undefined> {
   const category = await db.categories.get(id)
   if (!category) return
   if (category.ownerId) return category.ownerId === ownerId ? category : undefined
-  if (defaults.includes(category.name)) return category
+  if (isDefaultCategory(category.name)) return category
   const linked = await db.prompts
     .where('categoryId')
     .equals(id)

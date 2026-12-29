@@ -75,4 +75,9 @@ describe('repositorio local de prompts', () => {
     const added = await addCategory('C', 'user-a')
     expect((await findCategoryByName('c', 'user-a'))?.id).toBe(added.id)
   })
+
+  it('no crea dos veces las categorías iniciales si se piden a la vez', async () => {
+    await Promise.all([ensureDefaultCategories(['A', 'B']), ensureDefaultCategories(['A', 'B'])])
+    expect(await db.categories.count()).toBe(2)
+  })
 })

@@ -39,7 +39,7 @@ export default function SkillsView({
     [selected, setSelected] = useState<Skill | null>(null),
     [draft, setDraft] = useState<SkillDefinition | null>(null),
     [editorKey, setEditorKey] = useState(0),
-    [editing, setEditing] = useState<Skill | undefined>(),
+    [opened, setEditing] = useState<Skill | undefined>(),
     [imported, setImported] = useState(false),
     [notice, setNotice] = useState(''),
     [query, setQuery] = useState(''),
@@ -48,6 +48,8 @@ export default function SkillsView({
     [definitionLanguage, setDefinitionLanguage] = useState('all'),
     [sort, setSort] = useState('alphabetical'),
     [history, setHistory] = useState<SkillRevision[]>([])
+  // Una Skill abierta antes de entrar en la cuenta se guarda en ella como nueva.
+  const editing = opened?.ownerId === owner ? opened : undefined
   const refresh = async () => setItems(await listSkills(owner))
   const safe = async (work: () => Promise<void>) => {
     setNotice('')
