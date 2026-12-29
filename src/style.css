@@ -147,6 +147,7 @@ header{padding:0 max(24px,calc((100% - 1560px)/2))}
 [data-theme="dark"] .tool-icon,[data-theme="dark"] .hero-card span{color:#9cc0ff}
 [data-theme="dark"] .eyebrow,[data-theme="dark"] .search-hint,[data-theme="dark"] .hero-shortcut{color:#9fb3c8}
 [data-theme="dark"] .app-nav button,[data-theme="dark"] .back,[data-theme="dark"] .lead,[data-theme="dark"] .filters button,[data-theme="dark"] .page>p:not(.eyebrow),[data-theme="dark"] .library-account,[data-theme="dark"] .saved-card p,[data-theme="dark"] .guided-progress-text,[data-theme="dark"] .guided-help,[data-theme="dark"] .skip-link,[data-theme="dark"] .search-clear{color:#aebdcd}
+[data-theme="dark"] .app-nav button:hover,[data-theme="dark"] .app-nav button:focus-visible,[data-theme="dark"] .back:hover{background:#263a4a}
 [data-theme="dark"] .app-nav button:hover,[data-theme="dark"] .app-nav button:focus-visible,[data-theme="dark"] .back:hover,[data-theme="dark"] .skip-link:hover,[data-theme="dark"] .search-clear:hover,[data-theme="dark"] .hero-shortcut:hover{color:#e8eef5}
 [data-theme="dark"] .status-dot,[data-theme="dark"] .copy-status{color:#65d0a4}
 [data-theme="dark"] .mode-switch{background:#111b24}
