@@ -27,7 +27,14 @@ import { documentaryBrief } from './documentary'
 import { rubricChecks } from './rubricChecks'
 import { scormRequirements } from './scorm'
 
-export function generatePrompt(template: PromptTemplate, values: Record<string, string>, language: Language): string {
+// Sin decirlo, algunas IA mezclan formas valencianas y del catalán central.
+const answerInValencian =
+  'Respon en valencià, amb les formes valencianes («este», «cada una», «seua», «eixida»), llevat que l’encàrrec o el contingut demane una altra llengua.'
+
+export function generatePrompt(template: PromptTemplate, input: Record<string, string>, language: Language): string {
+  // La plantilla «qti» genera ahora Moodle XML; los prompts guardados conservan el formato antiguo.
+  const values =
+    template.id === 'qti' && input.outputFormat === 'QTI 2.1' ? { ...input, outputFormat: 'Moodle XML' } : input
   if (template.id === 'coloring-page') return coloringPagePrompt(values, language)
   if (template.id === 'rubric' && values.outputFormat === RUBRIC_CSV_FORMAT)
     return generateRubricCsv(values, language, template)
@@ -162,6 +169,7 @@ export function generatePrompt(template: PromptTemplate, values: Record<string, 
     ...(template.id === 'rubric' ? rubricChecks[language] : []),
     d.askIfMissing,
     ...educationalOptions(template, values, language),
+    ...(language === 'ca-valencia' && !asksOnlyForImagePrompt(template.id, tool) ? [answerInValencian] : []),
   ]
   lines.push(
     `## ${l.requirements}\n${checks.map((item) => `- ${item}`).join('\n')}`,

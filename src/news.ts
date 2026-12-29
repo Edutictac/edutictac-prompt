@@ -4,12 +4,22 @@ import type { Language } from './types'
 // usar). Cada una abre su herramienta o sección. Actualizar en cada versión con cambios
 // visibles para el profesorado; se muestran las tres primeras, de más reciente
 // a más antigua. El historial completo está en el CHANGELOG.
-export const newsVersion = '1.20.0'
+export const newsVersion = '1.21.0'
 export const changelogUrl = 'https://git.edutictac.es/Edutictac/edutictac-prompt/src/branch/master/CHANGELOG.md'
 
 export type NewsItem = ({ templateId: string } | { view: 'agents' | 'library' }) & { text: Record<Language, string> }
 
 export const news: NewsItem[] = [
+  {
+    templateId: 'qti',
+    text: {
+      es: 'Prompts más completos: 25 herramientas dicen ahora qué debe incluir la respuesta. Y las preguntas para Aules se generan en Moodle XML.',
+      'ca-valencia':
+        'Prompts més complets: 25 ferramentes diuen ara què ha d’incloure la resposta. I les preguntes per a Aules es generen en Moodle XML.',
+      ca: 'Prompts més complets: 25 eines diuen ara què ha d’incloure la resposta. I les preguntes per a Aules es generen en Moodle XML.',
+      en: 'More complete prompts: 25 tools now state what the answer must include. Questions for Aules are now generated in Moodle XML.',
+    },
+  },
   {
     templateId: 'word-search',
     text: {
@@ -38,16 +48,6 @@ export const news: NewsItem[] = [
         'Banc de prompts del centre: si el teu centre participa en la formació d’IA, compartix els teus prompts amb el professorat i copia els seus.',
       ca: 'Banc de prompts del centre: si el teu centre participa en la formació d’IA, comparteix els teus prompts amb el professorat i copia els seus.',
       en: 'School prompt bank: if your school takes part in the AI training, share your prompts with colleagues and copy theirs.',
-    },
-  },
-  {
-    templateId: 'support-plan',
-    text: {
-      es: 'Cinco herramientas nuevas: plan de apoyo individual, plan de recuperación, comentarios para familias, debate y tutoría de grupo.',
-      'ca-valencia':
-        'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
-      ca: 'Cinc eines noves: pla de suport individual, pla de recuperació, comentaris per a famílies, debat i tutoria de grup.',
-      en: 'Five new tools: individual support plan, recovery plan, family comments, debate and group tutoring.',
     },
   },
 ]

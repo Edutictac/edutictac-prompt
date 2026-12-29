@@ -59,6 +59,7 @@ Justificación y uso de fuentes.
 - Assenyala qualsevol dada, font o supòsit que haja de verificar la persona docent.
 - No inventes normativa, referències ni informació sobre l’alumnat.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
+- Respon en valencià, amb les formes valencianes («este», «cada una», «seua», «eixida»), llevat que l’encàrrec o el contingut demane una altra llengua.
 
 ## Format d’eixida
 Retorna el resultat en Text."
@@ -197,6 +198,7 @@ Opció múltiple · Vertader/Fals
 - Assenyala qualsevol dada, font o supòsit que haja de verificar la persona docent.
 - No inventes normativa, referències ni informació sobre l’alumnat.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
+- Respon en valencià, amb les formes valencianes («este», «cada una», «seua», «eixida»), llevat que l’encàrrec o el contingut demane una altra llengua.
 
 ## Format d’eixida
 Retorna el resultat en GIFT.
@@ -377,6 +379,7 @@ Genera directament la imatge. Si porta text, escriu-lo exactament igual que en l
 - Assenyala qualsevol dada, forma o relació que haja de verificar la persona docent.
 - Representa les persones amb diversitat i sense estereotips; no uses rostres reals.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
+- Respon en valencià, amb les formes valencianes («este», «cada una», «seua», «eixida»), llevat que l’encàrrec o el contingut demane una altra llengua.
 
 ## Format d’eixida
 Genera la imatge i entrega a banda els textos que l’acompanyen en Markdown. Si no pots generar imatges, digues-ho i entrega una descripció detallada preparada per a apegar-la en una ferramenta d’imatge."
@@ -601,6 +604,7 @@ Anticipa estes barreres en el disseny sense etiquetar ni identificar ningú.
 - Mantín el mateix objectiu i nivell d’exigència per a tot el grup.
 - Comprova que hi ha almenys dues maneres d’accedir al contingut i de demostrar el que s’ha aprés.
 - Si falta informació imprescindible per a fer-ho bé, pregunta’m abans de continuar; no la inventes.
+- Respon en valencià, amb les formes valencianes («este», «cada una», «seua», «eixida»), llevat que l’encàrrec o el contingut demane una altra llengua.
 
 ## Format d’eixida
 Retorna el resultat en Markdown."

@@ -72,6 +72,19 @@ describe('contenido que debe tener la respuesta', () => {
     expect(generatePrompt(template('bias-check'), {}, 'es')).not.toContain('todas las versiones')
   })
 
+  it('pide responder en valenciano solo en esa variante y no en los prompts de imagen', () => {
+    const line = 'Respon en valencià, amb les formes valencianes'
+    expect(generatePrompt(template('lesson'), {}, 'ca-valencia')).toContain(line)
+    for (const language of ['es', 'ca', 'en'] as Language[])
+      expect(generatePrompt(template('lesson'), {}, language)).not.toContain(line)
+    expect(generatePrompt(template('infographic'), { aiTool: 'Midjourney' }, 'ca-valencia')).not.toContain(line)
+  })
+
+  it('en la evaluación de producto pide rúbrica con niveles cuando se pone nota', () => {
+    expect(generatePrompt(template('product'), {}, 'es')).toContain('Una rúbrica con niveles descritos si')
+    expect(generatePrompt(template('product'), {}, 'ca-valencia')).toContain('Una rúbrica amb nivells descrits si')
+  })
+
   it('en H5P pide los textos para el editor, no un archivo', () => {
     const closing: Record<Language, string> = {
       es: 'listos para copiarlos y pegarlos',

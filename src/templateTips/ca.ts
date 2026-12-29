@@ -78,8 +78,8 @@ export const caTips: Record<string, TemplateTip> = {
     tip: 'Copia només el codi, desa’l com a .txt en UTF-8 i importa’l en el banc de preguntes. Revisa les respostes correctes.',
   },
   qti: {
-    use: 'Generar preguntes en format QTI 2.1 per a plataformes que l’admeten.',
-    tip: 'Per a Aules o Moodle sol ser més senzill GIFT; usa QTI si la teva plataforma ho demana.',
+    use: 'Generar preguntes en format Moodle XML per al banc de preguntes d’Aules o Moodle.',
+    tip: 'Permet retroacció i puntuació per pregunta. Si només necessites text senzill, fes servir GIFT.',
   },
   'common-cartridge': {
     use: 'Preparar un paquet Common Cartridge amb una activitat i els seus recursos per a importar-lo en una plataforma.',

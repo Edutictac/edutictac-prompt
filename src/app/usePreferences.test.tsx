@@ -15,8 +15,9 @@ describe('preferencias de idioma y tema', () => {
   it.each([
     ['ca-ES-valencia', 'ca-valencia'],
     ['ca-valencia', 'ca-valencia'],
-    ['ca-ES', 'ca'],
-    ['ca', 'ca'],
+    ['ca-ES', 'ca-valencia'],
+    ['ca', 'ca-valencia'],
+    ['ca-AD', 'ca'],
     ['es-ES', 'es'],
     ['en-GB', 'en'],
   ])('con el navegador en %s abre en %s', (browser, expected) => {

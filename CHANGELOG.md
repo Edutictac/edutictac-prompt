@@ -1,17 +1,19 @@
 # Changelog
 
-## Sense publicar
+## 1.21.0
 
 - Prompts: 25 plantilles que demanaven poc més que «Dissenya una activitat sobre…» ara indiquen què ha d’incloure la resposta (situació d’aprenentatge, sessió, seqüència, activitat competencial, projecte, repte, instruments d’avaluació, H5P, QTI, Common Cartridge, lectura fàcil, biaixos, glossari, famílies, tutoria i imatges).
 - El tutor per a l’alumnat i les analogies ja no perden el tema quan s’escriu un encàrrec propi, i les plantilles de conversa tenen una revisió pensada per a dialogar.
-- QTI 2.1 ja no diu que es puga importar en Moodle o Aules, que no l’admeten de sèrie.
+- Les preguntes QTI 2.1, que Moodle i Aules no importen de sèrie, passen a ser Moodle XML, a punt per al banc de preguntes. Els prompts guardats també canvien al nou format.
+- Avaluació de producte: demana una rúbrica amb nivells quan es vol posar nota.
+- En valencià, el prompt demana la resposta en valencià i amb formes valencianes.
 - Rol i context ben redactats («Matemàtiques d’ESO (2n)») i revisió docent sense nivells ni versions on no n’hi ha.
 - Contraccions correctes en els instruments d’avaluació («producte final del tema», no «de el tema»).
 - Accessibilitat: contrast AA, noms i estats dels botons, importació amb teclat, focus en el resultat generat, moviment reduït i portada sense desbordament a 320 px.
 - Biblioteca: abans de sincronitzar o compartir es comprova que el compte del navegador continua sent el mateix, i en tornar a la pàgina s’actualitza la sessió. Les categories que només usa un altre compte del mateix navegador ja no es mostren ni s’exporten.
 - Importació de la biblioteca: es descarten els camps opcionals amb un format incorrecte.
 - Mode fosc: el menú principal i el botó de tornar ja es poden llegir amb el ratolí damunt i amb el focus del teclat.
-- Un navegador configurat en valencià (`ca-ES-valencia`) obri l’aplicació en valencià, no en català central.
+- Un navegador configurat en valencià o en català (`ca-ES-valencia`, `ca` o `ca-ES`) obri l’aplicació en valencià; es pot canviar a català central.
 - H5P: el prompt acaba demanant els textos per a copiar en l’editor, no «el resultat en H5P».
 - Tipografies incloses en l’aplicació: funcionen sense connexió i no es demanen a Google. Icones PNG per a instal·lar la PWA, també en iPad i iPhone.
 

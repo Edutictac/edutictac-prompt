@@ -54,7 +54,7 @@ export const catalog2: PromptTemplate[] = [
       { id: 'subject', type: 'text' },
       { id: 'topic', type: 'text' },
       { id: 'objectives', type: 'textarea' },
-      { id: 'outputFormat', type: 'select', options: ['QTI 2.1'] },
+      { id: 'outputFormat', type: 'select', options: ['Moodle XML'] },
     ],
   },
   {

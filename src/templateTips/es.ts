@@ -78,8 +78,8 @@ export const esTips: Record<string, TemplateTip> = {
     tip: 'Copia solo el código, guárdalo como .txt en UTF-8 e impórtalo en el banco de preguntas. Revisa las respuestas correctas.',
   },
   qti: {
-    use: 'Generar preguntas en formato QTI 2.1 para plataformas que lo admiten.',
-    tip: 'Para Aules o Moodle suele ser más sencillo GIFT; usa QTI si tu plataforma lo pide.',
+    use: 'Generar preguntas en formato Moodle XML para el banco de preguntas de Aules o Moodle.',
+    tip: 'Permite retroalimentación y puntuación por pregunta. Si solo necesitas texto sencillo, usa GIFT.',
   },
   'common-cartridge': {
     use: 'Preparar un paquete Common Cartridge con una actividad y sus recursos para importarlo en una plataforma.',

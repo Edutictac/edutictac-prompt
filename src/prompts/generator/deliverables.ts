@@ -74,7 +74,7 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'Un espacio para el comentario formativo: un acierto, una mejora prioritaria y el siguiente paso.',
       ],
       product: [
-        'El instrumento que mejor encaje (rúbrica, escala o lista de cotejo), con una frase que justifique la elección.',
+        'Una rúbrica con niveles descritos si la persona docente quiere poner nota o indica pesos o puntos; si no, el instrumento que mejor encaje (escala o lista de cotejo), con una frase que justifique la elección.',
         'Una tabla limitada a los criterios aportados, con requisitos que se puedan comprobar en el producto y cómo comprobar cada uno.',
         'La separación entre lo que se observa en el producto final y lo que corresponde al proceso de trabajo.',
         'Un espacio para observaciones y propuestas de mejora.',
@@ -105,10 +105,11 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'No afirmes que has creado el archivo .h5p: el contenido se montará a mano en el editor.',
       ],
       qti: [
-        'Un archivo XML por pregunta (assessmentItem) y un imsmanifest.xml que los enlace. Si no se indica cuántas, crea 10.',
-        'Solo opción múltiple con una respuesta correcta (choiceInteraction) y respuesta corta (textEntryInteraction), con su responseDeclaration y su responseProcessing.',
-        'XML bien formado en UTF-8, con identificadores únicos y los caracteres especiales escapados.',
-        'Si puedes crear archivos, un .zip con el manifiesto en la raíz; si no, cada archivo completo en un bloque con su nombre.',
+        'Un único archivo XML con raíz <quiz> y una etiqueta <question> por pregunta. Si no se indica cuántas, crea 10.',
+        'Solo opción múltiple con una respuesta correcta (type="multichoice", <single>true</single>, fraction="100" en la correcta y "0" en las demás), verdadero o falso (type="truefalse") y respuesta corta (type="shortanswer").',
+        'En cada pregunta: <name>, <questiontext format="html">, <defaultgrade> y <feedback> breve en cada respuesta.',
+        'XML bien formado en UTF-8, con el HTML dentro de CDATA y los caracteres especiales escapados fuera de él. No añadas imágenes ni enlaces externos.',
+        'Si puedes crear archivos, un .xml; si no, el archivo completo en un solo bloque de código.',
         'Una tabla aparte con las preguntas y sus soluciones para revisarlas. No afirmes haber probado la importación.',
       ],
       'common-cartridge': [
@@ -241,7 +242,7 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'Un espai per al comentari formatiu: un encert, una millora prioritària i el pas següent.',
       ],
       product: [
-        'L’instrument que millor encaixe (rúbrica, escala o llista de verificació), amb una frase que justifique l’elecció.',
+        'Una rúbrica amb nivells descrits si la persona docent vol posar nota o indica pesos o punts; si no, l’instrument que millor encaixe (escala o llista de verificació), amb una frase que justifique l’elecció.',
         'Una taula limitada als criteris aportats, amb requisits que es puguen comprovar en el producte i com comprovar cada un.',
         'La separació entre el que s’observa en el producte final i el que correspon al procés de treball.',
         'Un espai per a observacions i propostes de millora.',
@@ -272,10 +273,11 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'No afirmes que has creat el fitxer .h5p: el contingut es muntarà a mà en l’editor.',
       ],
       qti: [
-        'Un fitxer XML per pregunta (assessmentItem) i un imsmanifest.xml que els enllace. Si no s’indica quantes, crea’n 10.',
-        'Només opció múltiple amb una resposta correcta (choiceInteraction) i resposta curta (textEntryInteraction), amb el responseDeclaration i el responseProcessing corresponents.',
-        'XML ben format en UTF-8, amb identificadors únics i els caràcters especials escapats.',
-        'Si pots crear fitxers, un .zip amb el manifest en l’arrel; si no, cada fitxer complet en un bloc amb el seu nom.',
+        'Un únic fitxer XML amb arrel <quiz> i una etiqueta <question> per pregunta. Si no s’indica quantes, crea’n 10.',
+        'Només opció múltiple amb una resposta correcta (type="multichoice", <single>true</single>, fraction="100" en la correcta i "0" en les altres), vertader o fals (type="truefalse") i resposta curta (type="shortanswer").',
+        'En cada pregunta: <name>, <questiontext format="html">, <defaultgrade> i <feedback> breu en cada resposta.',
+        'XML ben format en UTF-8, amb l’HTML dins de CDATA i els caràcters especials escapats fora d’este. No afegisques imatges ni enllaços externs.',
+        'Si pots crear fitxers, un .xml; si no, el fitxer complet en un sol bloc de codi.',
         'Una taula a banda amb les preguntes i les solucions per a revisar-les. No afirmes haver provat la importació.',
       ],
       'common-cartridge': [
@@ -408,7 +410,7 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'Un espai per al comentari formatiu: un encert, una millora prioritària i el pas següent.',
       ],
       product: [
-        'L’instrument que encaixi millor (rúbrica, escala o llista de verificació), amb una frase que justifiqui l’elecció.',
+        'Una rúbrica amb nivells descrits si la persona docent vol posar nota o indica pesos o punts; si no, l’instrument que encaixi millor (escala o llista de verificació), amb una frase que justifiqui l’elecció.',
         'Una taula limitada als criteris aportats, amb requisits que es puguin comprovar en el producte i com comprovar cadascun.',
         'La separació entre el que s’observa en el producte final i el que correspon al procés de treball.',
         'Un espai per a observacions i propostes de millora.',
@@ -439,10 +441,11 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'No afirmis que has creat el fitxer .h5p: el contingut es muntarà a mà a l’editor.',
       ],
       qti: [
-        'Un fitxer XML per pregunta (assessmentItem) i un imsmanifest.xml que els enllaci. Si no s’indica quantes, crea’n 10.',
-        'Només opció múltiple amb una resposta correcta (choiceInteraction) i resposta curta (textEntryInteraction), amb el responseDeclaration i el responseProcessing corresponents.',
-        'XML ben format en UTF-8, amb identificadors únics i els caràcters especials escapats.',
-        'Si pots crear fitxers, un .zip amb el manifest a l’arrel; si no, cada fitxer complet en un bloc amb el seu nom.',
+        'Un únic fitxer XML amb arrel <quiz> i una etiqueta <question> per pregunta. Si no s’indica quantes, crea’n 10.',
+        'Només opció múltiple amb una resposta correcta (type="multichoice", <single>true</single>, fraction="100" a la correcta i "0" a les altres), vertader o fals (type="truefalse") i resposta curta (type="shortanswer").',
+        'A cada pregunta: <name>, <questiontext format="html">, <defaultgrade> i <feedback> breu a cada resposta.',
+        'XML ben format en UTF-8, amb l’HTML dins de CDATA i els caràcters especials escapats fora d’aquest. No afegeixis imatges ni enllaços externs.',
+        'Si pots crear fitxers, un .xml; si no, el fitxer complet en un sol bloc de codi.',
         'Una taula a part amb les preguntes i les solucions per revisar-les. No afirmis haver provat la importació.',
       ],
       'common-cartridge': [
@@ -575,7 +578,7 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'A space for formative comments: one strength, one priority improvement and the next step.',
       ],
       product: [
-        'The tool that fits best (rubric, scale or checklist), with one sentence justifying the choice.',
+        'A rubric with described levels if the teacher wants to give a mark or states weights or points; otherwise, the tool that fits best (scale or checklist), with one sentence justifying the choice.',
         'A table limited to the supplied criteria, with requirements that can be checked in the product and how to check each one.',
         'A separation between what is observed in the final product and what belongs to the work process.',
         'A space for comments and suggested improvements.',
@@ -606,11 +609,12 @@ const deliverables: Record<Language, { intro: string; items: Record<string, stri
         'Do not claim to have created the .h5p file: the content will be assembled by hand in the editor.',
       ],
       qti: [
-        'One XML file per question (assessmentItem) and an imsmanifest.xml linking them. If no number is given, create 10.',
-        'Only multiple choice with one correct answer (choiceInteraction) and short answer (textEntryInteraction), each with its responseDeclaration and responseProcessing.',
-        'Well-formed UTF-8 XML, with unique identifiers and special characters escaped.',
-        'If you can create files, a .zip with the manifest at the root; otherwise, each complete file in a block with its name.',
-        'A separate table with the questions and answers for review. Do not claim to have tested the import.',
+        'A single XML file with a <quiz> root and one <question> tag per question. If no number is given, create 10.',
+        'Only multiple choice with one correct answer (type="multichoice", <single>true</single>, fraction="100" for the correct one and "0" for the rest), true/false (type="truefalse") and short answer (type="shortanswer").',
+        'In each question: <name>, <questiontext format="html">, <defaultgrade> and a brief <feedback> in every answer.',
+        'Well-formed UTF-8 XML, with the HTML inside CDATA and special characters escaped outside it. Do not add images or external links.',
+        'If you can create files, an .xml file; otherwise, the complete file in a single code block.',
+        'A separate table with the questions and answers for checking. Do not claim to have tested the import.',
       ],
       'common-cartridge': [
         'Common Cartridge 1.1 structure: imsmanifest.xml at the root and one folder per resource.',

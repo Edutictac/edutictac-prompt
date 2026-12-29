@@ -222,7 +222,8 @@ describe('generatePrompt', () => {
     expect(gift).toContain('Retorna el resultat en GIFT.')
 
     const qti = generatePrompt(template('qti'), { topic: 'el ciclo del agua', outputFormat: 'QTI 2.1' }, 'es')
-    expect(qti).toContain('QTI 2.1')
+    expect(qti).toContain('Moodle XML')
+    expect(qti).not.toContain('QTI')
     expect(qti).toContain('el ciclo del agua')
 
     const cc = generatePrompt(template('common-cartridge'), { outputFormat: 'Common Cartridge' }, 'en')

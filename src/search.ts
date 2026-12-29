@@ -28,7 +28,7 @@ const keywords: Record<string, string[]> = {
   scorm: ['scorm', 'paquete', 'aules', 'moodle'],
   'html-game': ['juego', 'videojuego', 'gamificacion', 'html', 'interactivo'],
   gift: ['gift', 'banco de preguntas', 'aules', 'moodle', 'test', 'examen'],
-  qti: ['qti', 'preguntas', 'estandar', 'aules'],
+  qti: ['moodle', 'xml', 'preguntas', 'cuestionario', 'aules', 'qti'],
   'common-cartridge': ['common cartridge', 'imscc', 'ims', 'paquete', 'cartucho'],
   feedback: ['feedback', 'retroalimentacion', 'comentarios', 'formativas'],
   'three-levels': ['tres niveles', 'multinivel', 'diversidad', 'niveles'],

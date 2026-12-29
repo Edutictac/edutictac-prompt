@@ -78,8 +78,8 @@ export const enTips: Record<string, TemplateTip> = {
     tip: 'Copy only the code, save it as a UTF-8 .txt file and import it into the question bank. Check the correct answers.',
   },
   qti: {
-    use: 'Generate questions in QTI 2.1 format for platforms that support it.',
-    tip: 'For Moodle, GIFT is usually simpler; use QTI if your platform requires it.',
+    use: 'Generate questions in Moodle XML format for the Aules or Moodle question bank.',
+    tip: 'It supports feedback and marks for each question. If plain text is enough, use GIFT.',
   },
   'common-cartridge': {
     use: 'Prepare a Common Cartridge package with an activity and its resources to import into a platform.',

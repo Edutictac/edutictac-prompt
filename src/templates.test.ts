@@ -53,7 +53,7 @@ describe('plantillas de prompts', () => {
       scorm: ['SCORM 1.2'],
       h5p: ['H5P'],
       gift: ['GIFT'],
-      qti: ['QTI 2.1'],
+      qti: ['Moodle XML'],
       'common-cartridge': ['Common Cartridge'],
       'html-game': ['HTML'],
       'explainer-video': ['HTML', 'Markdown'],

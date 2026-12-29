@@ -94,7 +94,11 @@ export function applyExtended2(translations: Record<Language, Record<string, str
             ? 'Banco de preguntas GIFT'
             : 'Banc de preguntes GIFT',
       templateQti:
-        language === 'en' ? 'QTI 2.1 questions' : language === 'es' ? 'Preguntas QTI 2.1' : 'Preguntes QTI 2.1',
+        language === 'en'
+          ? 'Moodle XML questions'
+          : language === 'es'
+            ? 'Preguntas Moodle XML'
+            : 'Preguntes Moodle XML',
       templateCommonCartridge:
         language === 'en'
           ? 'Common Cartridge package'
