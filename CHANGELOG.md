@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.1
+
+- Ordinadors compartits: el servidor comprova també de quin compte és cada petició. Si la sessió ha canviat en una altra pestanya, el canvi es rebutja i no afecta l’altre compte.
+
 ## 1.21.0
 
 - Prompts: 25 plantilles que demanaven poc més que «Dissenya una activitat sobre…» ara indiquen què ha d’incloure la resposta (situació d’aprenentatge, sessió, seqüència, activitat competencial, projecte, repte, instruments d’avaluació, H5P, QTI, Common Cartridge, lectura fàcil, biaixos, glossari, famílies, tutoria i imatges).
