@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Publica la compilación de producción en la rama pages, que EduTicTac Pages
-# sirve como raíz de https://pages.edutictac.es/Edutictac/edutictac-prompt/.
+# Publica la misma compilación en las dos direcciones:
+#  1. https://prompts.edutictac.es/, por rsync a PROMPT_WEB_TARGET (usuario@servidor:ruta,
+#     con PROMPT_WEB_SSH si ssh necesita opciones).
+#  2. https://pages.edutictac.es/Edutictac/edutictac-prompt/, la dirección anterior, en la
+#     rama pages. Allí la aplicación muestra el aviso de la mudanza.
 #
 # Para no publicar trabajo a medias (varias sesiones pueden compartir este
 # directorio), solo se publica exactamente lo que hay en edutictac/master:
@@ -25,6 +28,7 @@ fail() {
 }
 
 cd "$project_dir"
+[[ -n "${PROMPT_WEB_TARGET:-}" ]] || fail "Falta PROMPT_WEB_TARGET: el destino rsync de prompts.edutictac.es."
 
 if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
   git status --short >&2
@@ -54,8 +58,15 @@ if [[ "${PUBLISH_SKIP_CHECKS:-0}" != "1" ]]; then
   npm run -s format:check
   npx vitest run --reporter=dot
 fi
-npm run build
+VITE_PROMPT_MOVED=1 npm run build
 [[ -f dist/sw.js ]] && grep -q "edutictac-prompt-v${version}" dist/sw.js || fail "dist/sw.js no contiene la versión ${version}."
+
+# Primero los recursos y al final la página y el service worker, para que nadie reciba
+# una página que pide ficheros que aún no están. No se borran los de versiones anteriores.
+rsync -rt --chmod=D755,F644 -e "${PROMPT_WEB_SSH:-ssh}" --exclude=/index.html --exclude=/sw.js dist/ "${PROMPT_WEB_TARGET%/}/"
+rsync -t --chmod=F644 -e "${PROMPT_WEB_SSH:-ssh}" dist/index.html dist/sw.js "${PROMPT_WEB_TARGET%/}/"
+curl -fsS --max-time 20 https://prompts.edutictac.es/sw.js | grep -q "edutictac-prompt-v${version}" ||
+  fail "https://prompts.edutictac.es/ no sirve la v${version}. No se ha tocado la dirección anterior."
 
 cd "$project_dir"
 rmdir "$pages_dir"
@@ -69,4 +80,4 @@ git -c user.name="EduTicTac Pages" -c user.email="pages@edutictac.es" commit -q 
 expected_pages="$(git rev-parse edutictac/pages)"
 git push "--force-with-lease=refs/heads/pages:$expected_pages" edutictac HEAD:refs/heads/pages
 
-echo "Publicado v${version} en https://pages.edutictac.es/Edutictac/edutictac-prompt/"
+echo "Publicado v${version} en https://prompts.edutictac.es/ y, con el aviso, en la dirección anterior"

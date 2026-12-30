@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.0
+
+- EduTicTac Prompt es muda a https://prompts.edutictac.es/. L’adreça anterior continua funcionant, amb un avís i el botó «Porta la meua biblioteca», que copia prompts, categories, Skills, agents i preferències a l’adreça nova. No s’esborra res de l’anterior.
+- L’enllaç curt `prompt.edutictac.es` porta a l’adreça nova.
+- En eixir del compte es torna a l’adreça des d’on s’ha eixit.
+
 ## 1.21.1
 
 - Ordinadors compartits: el servidor comprova també de quin compte és cada petició. Si la sessió ha canviat en una altra pestanya, el canvi es rebutja i no afecta l’altre compte.

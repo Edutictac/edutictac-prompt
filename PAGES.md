@@ -1,14 +1,9 @@
-# Publicación en EduTicTac Pages
+# Publicación
 
-EduTicTac Pages sirve la raíz de la rama `pages` en:
-
-`https://pages.edutictac.es/Edutictac/edutictac-prompt/`
-
-La aplicación se compila con rutas relativas para funcionar bajo esa subruta. Cuando tengas permisos de escritura en Forgejo, desde este repositorio ejecuta:
+La aplicación se sirve en `https://prompts.edutictac.es/`, con la API en `/api/`. La dirección anterior, `https://pages.edutictac.es/Edutictac/edutictac-prompt/`, sigue publicada desde la rama `pages`: muestra el aviso de la mudanza y permite copiar la biblioteca. No la retires ni la redirijas mientras pueda quedar profesorado con datos guardados allí.
 
 ```bash
-chmod +x scripts/publish-pages.sh
-./scripts/publish-pages.sh
+PROMPT_WEB_TARGET=usuario@servidor:/ruta ./scripts/publish-pages.sh
 ```
 
-El script compila la PWA, prepara una rama `pages` con el contenido de `dist/` en su raíz y la publica en el remoto `edutictac`. No modifica la rama `master` ni el código fuente local.
+El script publica la misma compilación en las dos direcciones: primero la nueva y, si responde con la versión correcta, la rama `pages`. No modifica la rama `master`.

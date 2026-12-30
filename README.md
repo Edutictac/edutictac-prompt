@@ -39,8 +39,8 @@ El plan de refactor gradual y su seguimiento están en [docs/PLAN-REFACTOR.md](d
 
 ## Estat actual
 
-- Versió publicada de la PWA: **1.8.1** (alternatives d’expressió, aula virtual i ús crític de la IA).
-- Accés per a l’aula: [prompt.edutictac.es](https://prompt.edutictac.es/), amb HTTPS i redirecció a la [PWA publicada](https://pages.edutictac.es/Edutictac/edutictac-prompt/). Es conserva l’origen i la biblioteca local; [detalls del domini](docs/DOMINI-PROMPT.md).
+- Versió publicada de la PWA: la de `package.json`; canvis en [`CHANGELOG.md`](CHANGELOG.md).
+- Accés per a l’aula: [prompt.edutictac.es](https://prompt.edutictac.es/), amb HTTPS i redirecció a la [PWA publicada](https://prompts.edutictac.es/). L’adreça anterior en EduTicTac Pages continua activa, amb un avís per a copiar la biblioteca; [detalls de les adreces](docs/DOMINI-PROMPT.md).
 - La PWA funciona localment amb IndexedDB i continua disponible sense compte ni connexió.
 - Authentik està integrat mitjançant OIDC + PKCE. L’inici de sessió es fa des de `id.edutictac.es`.
 - La biblioteca remota és privada per usuari i està disponible en [prompts.edutictac.es](https://prompts.edutictac.es). La sincronització és automàtica en guardar, en iniciar sessió i en recuperar la connexió; el botó **Sincronitzar biblioteca** força la sincronització.
@@ -90,7 +90,7 @@ Los paquetes Agent Skills quedan en Compatibilidad y conservan su biblioteca.
 
 ## Enlace directo a una plantilla (0.28.0)
 
-`#template/<id>` abre directamente el formulario de una herramienta, p. ej. `https://pages.edutictac.es/Edutictac/edutictac-prompt/#template/coding-activity`. Un identificador desconocido deja la portada. Al abrir una herramienta, la dirección se actualiza con ese hash para poder copiarla.
+`#template/<id>` abre directamente el formulario de una herramienta, p. ej. `https://prompts.edutictac.es/#template/coding-activity`. Un identificador desconocido deja la portada. Al abrir una herramienta, la dirección se actualiza con ese hash para poder copiarla.
 
 ## Licencia
 
