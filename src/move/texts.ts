@@ -21,6 +21,11 @@ const es = {
   skipped: 'No se han podido copiar {skipped} elementos dañados. Siguen en la dirección anterior.',
   error: 'No se ha podido guardar la copia. En la dirección anterior no se ha perdido nada.',
   open: 'Ver mi biblioteca',
+  arrivalTitle: '¿Ya usabas EduTicTac Prompt?',
+  arrivalText:
+    'Lo que tenías guardado en este navegador sigue en la dirección anterior. Ábrela y pulsa «Llevar mi biblioteca». Si allí te avisa de una versión nueva, actualízala primero.',
+  arrivalGo: 'Ir a buscar mi biblioteca',
+  arrivalDismiss: 'No, gracias',
 }
 type Texts = typeof es
 
@@ -45,6 +50,11 @@ const valencian: Texts = {
   skipped: 'No s’han pogut copiar {skipped} elements danyats. Continuen en l’adreça anterior.',
   error: 'No s’ha pogut guardar la còpia. En l’adreça anterior no s’ha perdut res.',
   open: 'Mostra la meua biblioteca',
+  arrivalTitle: 'Ja usaves EduTicTac Prompt?',
+  arrivalText:
+    'El que tenies guardat en este navegador continua en l’adreça anterior. Obri-la i polsa «Porta la meua biblioteca». Si allí t’avisa d’una versió nova, actualitza-la primer.',
+  arrivalGo: 'Ves a buscar la meua biblioteca',
+  arrivalDismiss: 'No, gràcies',
 }
 
 const ca: Texts = {
@@ -62,6 +72,11 @@ const ca: Texts = {
   skipped: 'No s’han pogut copiar {skipped} elements danyats. Continuen a l’adreça anterior.',
   error: 'No s’ha pogut desar la còpia. A l’adreça anterior no s’ha perdut res.',
   open: 'Mostra la meva biblioteca',
+  arrivalTitle: 'Ja feies servir EduTicTac Prompt?',
+  arrivalText:
+    'El que tenies desat en aquest navegador continua a l’adreça anterior. Obre-la i prem «Porta la meva biblioteca». Si allà t’avisa d’una versió nova, actualitza-la primer.',
+  arrivalGo: 'Ves a buscar la meva biblioteca',
+  arrivalDismiss: 'No, gràcies',
 }
 
 const en: Texts = {
@@ -85,6 +100,11 @@ const en: Texts = {
   skipped: '{skipped} damaged items could not be copied. They are still at the previous address.',
   error: 'The copy could not be saved. Nothing has been lost at the previous address.',
   open: 'Show my library',
+  arrivalTitle: 'Already using EduTicTac Prompt?',
+  arrivalText:
+    'What you had saved in this browser is still at the previous address. Open it and press “Bring my library”. If it tells you there is a new version, update it first.',
+  arrivalGo: 'Go and get my library',
+  arrivalDismiss: 'No, thanks',
 }
 
 export const moveTexts: Record<Language, Texts> = { es, 'ca-valencia': valencian, ca, en }

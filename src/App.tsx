@@ -20,7 +20,7 @@ import { usePromptDraft } from './prompts/form/usePromptDraft'
 import { hasDraftContent } from './prompts/form/hasDraftContent'
 import { continuationValues } from './prompts/form/continueActivity'
 import { splitTemplateHash } from './shareHash'
-import { isMoveTarget, showMoveNotice } from './move/channel'
+import { isMoveTarget, showArrivalNotice, showMoveNotice } from './move/channel'
 import { readRecentTools, rememberRecentTool } from './recentTools'
 const SettingsView = lazy(() =>
   import('./components/SettingsView').then((module) => ({ default: module.SettingsView })),
@@ -28,6 +28,7 @@ const SettingsView = lazy(() =>
 const AgentsView = lazy(() => import('./agents/AgentsView'))
 const CreateView = lazy(() => import('./prompts/form/CreateView').then((module) => ({ default: module.CreateView })))
 const MoveNotice = lazy(() => import('./move/MoveNotice'))
+const ArrivalNotice = lazy(() => import('./move/ArrivalNotice'))
 const MoveReceiver = lazy(() => import('./move/MoveReceiver'))
 const HelpView = lazy(() => import('./components/HelpView').then((module) => ({ default: module.HelpView })))
 const eventNoticeKeys: Record<PromptLibraryEvent, string> = {
@@ -403,6 +404,11 @@ function Workspace({
       {showMoveNotice && (
         <Suspense fallback={null}>
           <MoveNotice language={lang} />
+        </Suspense>
+      )}
+      {!receiving && (view === 'home' || view === 'library') && showArrivalNotice() && (
+        <Suspense fallback={null}>
+          <ArrivalNotice language={lang} />
         </Suspense>
       )}
       {receiving && (

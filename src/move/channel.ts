@@ -6,12 +6,19 @@ import { collectMoveData, isMoveData, type MoveData, type MoveSummary } from './
 export const OLD_ORIGIN: string = import.meta.env.VITE_PROMPT_OLD_ORIGIN || 'https://pages.edutictac.es'
 export const NEW_URL: string = import.meta.env.VITE_PROMPT_NEW_URL || 'https://prompts.edutictac.es/'
 const NEW_ORIGIN = new URL(NEW_URL).origin
+export const OLD_URL: string = import.meta.env.VITE_PROMPT_OLD_URL || `${OLD_ORIGIN}/Edutictac/edutictac-prompt/`
 const MOVE_HASH = '#move'
 const WAIT = 20_000
 
 // El aviso se activa al compilar, cuando la dirección nueva ya funciona.
 const page = typeof window === 'undefined' ? undefined : window
 export const showMoveNotice = import.meta.env.VITE_PROMPT_MOVED === '1' && page?.location.origin === OLD_ORIGIN
+// En la nueva, quien llega por un enlace encuentra la biblioteca vacía: se le explica
+// dónde está la suya, hasta que la copia o cierra el aviso.
+const SEEN_KEY = 'edutictac-move-seen'
+export const showArrivalNotice = () =>
+  import.meta.env.VITE_PROMPT_MOVED === '1' && page?.location.origin === NEW_ORIGIN && !localStorage.getItem(SEEN_KEY)
+export const dismissArrivalNotice = () => localStorage.setItem(SEEN_KEY, '1')
 // Se lee al cargar: la navegación de la aplicación limpia después el fragmento.
 export const isMoveTarget =
   page?.location.origin === NEW_ORIGIN && page.location.hash === MOVE_HASH && Boolean(page.opener)

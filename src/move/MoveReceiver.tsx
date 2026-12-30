@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useDialogFocus } from '../components/useDialogFocus'
 import type { Language } from '../types'
-import { cancelMove, confirmMove, receiveLibrary } from './channel'
+import { cancelMove, confirmMove, dismissArrivalNotice, receiveLibrary } from './channel'
 import { fill, moveTexts } from './texts'
 import { importMoveData, type MoveData, type MoveSummary } from './transfer'
 
@@ -31,6 +31,7 @@ export default function MoveReceiver({ language, onClose }: { language: Language
       const result = await importMoveData(data!)
       setSummary(result)
       confirmMove(result)
+      dismissArrivalNotice()
     } catch {
       setError(true)
     } finally {
